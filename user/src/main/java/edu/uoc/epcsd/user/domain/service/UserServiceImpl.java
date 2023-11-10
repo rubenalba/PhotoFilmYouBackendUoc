@@ -39,4 +39,25 @@ public class UserServiceImpl implements UserService {
         return alertRepository.findAlertsByProductAndDate(productId, availableOnDate).stream().collect(Collectors.toList())
                 .stream().map(alert -> userRepository.findUserById(alert.getUserId()).get()).collect(Collectors.toSet());
     }
+    
+    public User authenticateUser(String username, String password) {
+        
+
+        
+    	User user = userRepository.findUserByEmail(username).get(); 
+
+        
+        
+
+        // Verifica si se encontró un usuario con el nombre de usuario y si la contraseña coincide
+        if (user != null && isPasswordValid(user, password)) {
+            return user; // Autenticación exitosa
+        }
+
+        return null; // La autenticación falló
+    }
+
+    private boolean isPasswordValid(User user, String password) {
+        return user.getPassword().equals(password);
+    }
 }

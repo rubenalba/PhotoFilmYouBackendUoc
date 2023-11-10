@@ -2,8 +2,8 @@ version: '3'
 services:
   # PostgreSQL para Producto
   postgres-producto:
-    image: postgres:latest
-    container_name: postgres-producto
+    image: postgres
+    container_name: productdb
     environment:
       POSTGRES_USER: product
       POSTGRES_PASSWORD: product
@@ -12,8 +12,8 @@ services:
 
   # PostgreSQL para Usuario
   postgres-usuario:
-    image: postgres:latest
-    container_name: postgres-usuario
+    image: postgres
+    container_name: userdb
     environment:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: user
@@ -38,8 +38,8 @@ services:
 
   # Microservicio Usuario
   user:
-    image: user-service:latest
-    container_name: user-service
+    build: ./user
+    container_name: user
     ports:
       - "8080:8080"
     depends_on:
@@ -47,9 +47,9 @@ services:
       - kafka
 
   # Microservicio Catálogo
-  catalogo:
-    image: catalogo-service:latest
-    container_name: catalogo-service
+  catalog:
+    build: ./catalog
+    container_name: catalog
     ports:
       - "8081:8081"
     depends_on:
@@ -58,8 +58,8 @@ services:
 
   # Microservicio Notificación
   notification:
-    image: notification-service:latest
-    container_name: notification-service
+    build: ./notification
+    container_name: notification
     ports:
       - "8082:8082"
     depends_on:
