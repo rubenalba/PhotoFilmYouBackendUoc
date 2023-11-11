@@ -4,10 +4,9 @@ stages:          # List of stages for jobs, and their order of execution
 
 build-job:       # This job runs in the build stage, which runs first.
   stage: build
-  before_script:
-    - 'which mvn || (curl -fL https://archive.apache.org/dist/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz | tar xz)'
+  image: maven:3.9.3-eclipse-temurin-17
   script:
     - echo "Compiling the code..."
-    - mvn clean install
+
     - mvn compile
     - echo "Compile complete."
