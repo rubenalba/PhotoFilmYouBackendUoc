@@ -3,7 +3,7 @@ stages:          # List of stages for jobs, and their order of execution
 
 
 build-job:       # This job runs in the build stage, which runs first.
-  image: maven:3-openjdk-17
+  image: adoptopenjdk/maven-openjdk11
   stage: build
   script:
     - mvn package -DskipTests=true
