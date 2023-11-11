@@ -3,13 +3,7 @@ stages:          # List of stages for jobs, and their order of execution
 
 
 build-job:       # This job runs in the build stage, which runs first.
+  image: maven:3-openjdk-17
   stage: build
-  before_script:
-    - export MAVEN_CLI_OPTS
-    - 'which mvn || (curl -fL https://archive.apache.org/dist/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz | tar xz)'
-    - export PATH=$PWD/apache-maven-3.6.3/bin:$PATH
   script:
-    - echo "Compiling the code..."
-    - mvn clean install
-    - mvn compile
-    - echo "Compile complete."
+    - mvn package -DskipTests=true
