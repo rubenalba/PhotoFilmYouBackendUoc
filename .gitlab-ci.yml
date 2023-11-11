@@ -7,5 +7,5 @@ build-job:       # This job runs in the build stage, which runs first.
   script:
     - echo "Compiling the code..."
     - mvn clean install
-    - mvn test-compile compile
+    - mvn compile
     - echo "Compile complete."
