@@ -1,8 +1,8 @@
 version: '3'
 services:
   # PostgreSQL para Producto
-  postgres-producto:
-    image: postgres
+  productdb:
+    image: postgres:16
     container_name: productdb
     environment:
       POSTGRES_USER: product
@@ -11,8 +11,8 @@ services:
       - "5432:5432"
 
   # PostgreSQL para Usuario
-  postgres-usuario:
-    image: postgres
+  userdb:
+    image: postgres:16
     container_name: userdb
     environment:
       POSTGRES_USER: user
@@ -22,7 +22,7 @@ services:
 
   # Kafka y ZooKeeper
   kafka:
-    image: confluentinc/cp-kafka:latest
+    image: confluentinc/cp-kafka:7.4.3
     container_name: kafka
     environment:
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
@@ -31,7 +31,7 @@ services:
       - "9092:9092"
 
   zookeeper:
-    image: confluentinc/cp-zookeeper:latest
+    image: confluentinc/cp-zookeeper:7.4.3
     container_name: zookeeper
     ports:
       - "2181:2181"
