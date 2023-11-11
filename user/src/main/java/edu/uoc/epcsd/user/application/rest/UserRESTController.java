@@ -70,4 +70,28 @@ public class UserRESTController {
 
         return ResponseEntity.created(uri).body(userId);
     }
+    
+    @PostMapping("/authenticate")
+    public ResponseEntity<String> authenticateUser(@RequestParam @NotNull String username, @RequestParam @NotNull String password) {
+        log.trace("authenticateUser");
+
+        
+        User authenticatedUser = userService.authenticateUser(username, password);
+
+        if (authenticatedUser != null) {
+        	
+            // Autenticación exitosa
+            return ResponseEntity.ok("Autenticación exitosa");
+        } else {
+            // La autenticación falló
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("La autenticación ha fallado");
+        }
+    }
+    
+    @RequestMapping(value = "/logout", method = RequestMethod.POST)
+    public String logout() {
+        // Cierra la sesión
+        //session.invalidate();
+        return "Sesión cerrada";
+    }
 }

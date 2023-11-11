@@ -12,4 +12,6 @@ public interface UserRepository {
     Optional<User> findUserById(Long id);
 
     Long createUser(User user);
+
+	Optional<User> findUserByEmail(String username);
 }

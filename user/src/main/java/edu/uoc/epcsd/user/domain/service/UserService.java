@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import javax.validation.constraints.NotNull;
+
 public interface UserService {
 
     List<User> findAllUsers();
@@ -16,4 +18,6 @@ public interface UserService {
     Set<User> getUsersToAlert(Long productId, LocalDate availableOnDate);
 
     Long createUser(User user);
+    
+    User authenticateUser(@NotNull String username, @NotNull String password);
 }

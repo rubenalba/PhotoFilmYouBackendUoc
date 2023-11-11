@@ -1,0 +1,66 @@
+version: '3'
+services:
+  # PostgreSQL para Producto
+  postgres-producto:
+    image: postgres
+    container_name: productdb
+    environment:
+      POSTGRES_USER: product
+      POSTGRES_PASSWORD: product
+    ports:
+      - "5432:5432"
+
+  # PostgreSQL para Usuario
+  postgres-usuario:
+    image: postgres
+    container_name: userdb
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: user
+    ports:
+      - "5433:5432"
+
+  # Kafka y ZooKeeper
+  kafka:
+    image: confluentinc/cp-kafka:latest
+    container_name: kafka
+    environment:
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+    ports:
+      - "9092:9092"
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:latest
+    container_name: zookeeper
+    ports:
+      - "2181:2181"
+
+  # Microservicio Usuario
+  user:
+    build: ./user
+    container_name: user
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres-usuario
+      - kafka
+
+  # Microservicio Catálogo
+  catalog:
+    build: ./catalog
+    container_name: catalog
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgres-producto
+      - kafka
+
+  # Microservicio Notificación
+  notification:
+    build: ./notification
+    container_name: notification
+    ports:
+      - "8082:8082"
+    depends_on:
+      - kafka
