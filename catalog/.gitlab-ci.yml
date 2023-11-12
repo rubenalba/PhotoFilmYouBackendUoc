@@ -16,7 +16,7 @@ build-job:
 unit-test:
   stage: test
   script:
-    - mvn clean test
+    - mvn -f catalog/ clean test
 
 integration-test:
   stage: test
