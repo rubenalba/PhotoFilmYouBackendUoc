@@ -3,6 +3,7 @@ stages:
   - test
   - code-quality
   - package
+
 variables:
   IMAGE_NAME: "NOTIFICATION"
   IMAGE_TAG: "1.0.0"
@@ -30,6 +31,7 @@ integration-test:
 
 sonarqube-check:
   image: maven:3.9.3-eclipse-temurin-17
+  stage: code-quality
   variables:
     SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
     GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
@@ -48,11 +50,11 @@ sonarqube-check:
 
 package-to-dockerHub:
   image: docker:latest
+  stage: package
   services:
     - docker:dind
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
-  stage: package
   before_script:
     - docker login -u $DOCKER_USER -p $DOCKER_PWD
   script:
