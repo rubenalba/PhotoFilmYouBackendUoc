@@ -11,28 +11,20 @@ build-job:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: build
   script:
-    - mvn -f catalog/ clean compile
+    - mvn -f catalog/ clean package -Dmaven.test.skip
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: test
-  services:
-    - docker:latest
-  before_script:
-    - apt-get install docker-compose
   script:
-    - docker-compose up -d
     - mvn -f catalog/ clean test
 
 integration-test:
-  image: adoptopenjdk/maven-openjdk11:latest
+  image: docker:latest
   stage: test
-  services:
-    - docker:latest
   before_script:
-    - apt-get install docker-compose
-  script:
     - docker-compose up -d
+  script:
     - mvn verify
 
 sonarqube-check:
