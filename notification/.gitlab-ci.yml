@@ -16,13 +16,19 @@ build-job:
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: test
+  services:
+    - docker:latest
   script:
+    - docker-compose up -d
     - mvn -f notification/ clean test
 
 integration-test:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: test
+  services:
+    - docker:latest
   script:
+    - docker-compose up -d
     - mvn verify
 
 sonarqube-check:
