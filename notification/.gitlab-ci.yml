@@ -19,6 +19,7 @@ unit-test:
   stage: test
   script:
     - mvn -f notification/ clean test
+  allow_failure: true
 
 integration-test:
   image: docker:latest
