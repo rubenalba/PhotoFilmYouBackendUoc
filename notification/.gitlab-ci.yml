@@ -14,11 +14,13 @@ build-job:
     - mvn -f notification/ clean compile
 
 unit-test:
+  image: adoptopenjdk/maven-openjdk11:latest
   stage: test
   script:
     - mvn -f notification/ clean test
 
 integration-test:
+  image: adoptopenjdk/maven-openjdk11:latest
   stage: test
   script:
     - mvn verify
