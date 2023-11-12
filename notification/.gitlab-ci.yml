@@ -45,7 +45,6 @@ package-to-dockerHub:
   image: docker:latest
   services:
     - docker:dind
-
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   stage: package
@@ -57,5 +56,3 @@ package-to-dockerHub:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       when: always
-  only:
-    - main
