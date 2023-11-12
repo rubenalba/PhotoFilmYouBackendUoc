@@ -19,7 +19,7 @@ unit-test:
   services:
     - docker:latest
   before_script:
-    - apt-get update && apt-get install docker-compose
+    - apt-get install docker-compose
   script:
     - docker-compose up -d
     - mvn -f user/ clean test
@@ -30,7 +30,7 @@ integration-test:
   services:
     - docker:latest
   before_script:
-    - apt-get update && apt-get install docker-compose
+    - apt-get install docker-compose
   script:
     - docker-compose up -d
     - mvn verify
