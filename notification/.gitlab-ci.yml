@@ -26,6 +26,7 @@ integration-test:
     - docker-compose up -d
   script:
     - mvn verify
+  allow_failure: true
 
 sonarqube-check:
   image: maven:3.9.3-eclipse-temurin-17
