@@ -1,4 +1,8 @@
+stages:
+  - microservices
+
 microservice_catalog:
+  stage: microservices
   trigger:
     include:
       - local: catalog/.gitlab-ci.yml
@@ -7,6 +11,7 @@ microservice_catalog:
     - changes: [catalog/*]
 
 microservice_notification:
+  stage: microservices
   trigger:
     include:
       - local: notification/.gitlab-ci.yml
@@ -15,6 +20,7 @@ microservice_notification:
     - changes: [notification/*]
 
 microservice_user:
+  stage: microservices
   trigger:
     include:
       - local: user/.gitlab-ci.yml

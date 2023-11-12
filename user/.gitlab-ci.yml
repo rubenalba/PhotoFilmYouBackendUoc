@@ -18,6 +18,8 @@ unit-test:
   stage: test
   services:
     - docker:latest
+  before_script:
+    - apt install docker-compose
   script:
     - docker-compose up -d
     - mvn -f user/ clean test
@@ -27,6 +29,8 @@ integration-test:
   stage: test
   services:
     - docker:latest
+  before_script:
+    - apt install docker-compose
   script:
     - docker-compose up -d
     - mvn verify
