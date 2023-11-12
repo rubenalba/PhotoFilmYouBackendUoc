@@ -26,7 +26,7 @@ integration-test:
   before_script:
     - docker-compose up -d
   script:
-    - mvn verify
+    - mvn -f notification/ verify
   allow_failure: true
 
 sonarqube-check:
@@ -43,8 +43,10 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - mvn verify sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectVersion=${CI_COMMIT_SHA}
+    - mvn -f notification/ verify sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectVersion=${CI_COMMIT_SHA}
   allow_failure: true
+  only:
+    - main
 
 package-to-dockerHub:
   image: docker:latest
