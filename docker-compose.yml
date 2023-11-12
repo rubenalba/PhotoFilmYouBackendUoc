@@ -43,7 +43,7 @@ services:
     ports:
       - "8080:8080"
     depends_on:
-      - postgres-usuario
+      - userdb
       - kafka
 
   # Microservicio Catálogo
@@ -53,7 +53,7 @@ services:
     ports:
       - "8081:8081"
     depends_on:
-      - postgres-producto
+      - productdb
       - kafka
 
   # Microservicio Notificación
