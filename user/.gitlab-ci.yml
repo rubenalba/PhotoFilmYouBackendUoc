@@ -11,7 +11,7 @@ build-job:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: build
   script:
-    - mvn compile
+    - mvn -f user/ clean compile
 
 unit-test:
   stage: test
