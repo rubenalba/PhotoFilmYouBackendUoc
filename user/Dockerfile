@@ -4,6 +4,9 @@ FROM adoptopenjdk/maven-openjdk11
 # Establece el directorio de trabajo dentro del contenedor
 WORKDIR /app
 
+# Genera el jar de la aplicación
+RUN mvn clean install
+
 # Copia el archivo JAR de la aplicación a la imagen
 COPY target/user-0.0.1-SNAPSHOT.jar /app/user.jar
 
@@ -12,4 +15,3 @@ COPY target/user-0.0.1-SNAPSHOT.jar /app/user.jar
 
 # Comando para iniciar la aplicación
 CMD ["java", "-jar", "user.jar"]
-
