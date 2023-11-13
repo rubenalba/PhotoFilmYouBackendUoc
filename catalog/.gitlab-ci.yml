@@ -6,19 +6,27 @@ stages:
 
 variables:
   IMAGE_NAME: "CATALOG"
-  IMAGE_TAG: "1.0.0"
+  IMAGE_TAG: "0.0.0"
 
 build-job:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: build
   script:
     - mvn -f catalog/ clean package -Dmaven.test.skip
+  artifacts:
+    paths:
+      - target/*.jar
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: test
+  services:
+    - docker:dind
   script:
     - mvn -f catalog/ clean test
+  artifacts:
+    paths:
+      - target/test_report/unit-test/
   allow_failure: true
 
 integration-test:
@@ -60,5 +68,5 @@ package-to-dockerHub:
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
     - docker push $IMAGE_NAME:$IMAGE_TAG
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "init-pipeline"
       when: always
