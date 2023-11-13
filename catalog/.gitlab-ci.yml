@@ -72,6 +72,3 @@ package-to-dockerHub:
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
     - docker push $IMAGE_NAME:$IMAGE_TAG
   allow_failure: true
-  rules:
-    - if: $CI_COMMIT_BRANCH == "init-pipeline"
-      when: always
