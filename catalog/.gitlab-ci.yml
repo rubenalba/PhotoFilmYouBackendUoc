@@ -69,6 +69,6 @@ package-to-dockerHub:
   before_script:
     - docker login -u $DOCKER_USER -p $DOCKER_PWD
   script:
-    - docker build -t $IMAGE_NAME:$IMAGE_TAG -f catalog/Dockerfile .
+    - docker build ./catalog -t $IMAGE_NAME:$IMAGE_TAG
     - docker push $IMAGE_NAME:$IMAGE_TAG
   allow_failure: true
