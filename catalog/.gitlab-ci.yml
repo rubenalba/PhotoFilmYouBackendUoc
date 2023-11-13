@@ -5,7 +5,7 @@ stages:
   - package
 
 variables:
-  IMAGE_NAME: "CATALOG"
+  IMAGE_NAME: "catalog"
   IMAGE_TAG: "0.0.0"
 
 build-job:
@@ -22,6 +22,8 @@ unit-test:
   stage: test
   services:
     - docker:dind
+  before_script:
+    - docker-compose up -d
   script:
     - mvn -f catalog/ clean test
   artifacts:
@@ -32,6 +34,8 @@ unit-test:
 integration-test:
   image: docker:latest
   stage: test
+  services:
+    - docker:dind
   before_script:
     - docker-compose up -d
   script:
@@ -67,6 +71,7 @@ package-to-dockerHub:
   script:
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
     - docker push $IMAGE_NAME:$IMAGE_TAG
+  allow_failure: true
   rules:
     - if: $CI_COMMIT_BRANCH == "init-pipeline"
       when: always
