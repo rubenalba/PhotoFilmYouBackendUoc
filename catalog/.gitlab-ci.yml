@@ -15,15 +15,11 @@ build-job:
     - mvn -f catalog/ clean package -Dmaven.test.skip
   artifacts:
     paths:
-      - catalog/
+      - catalog/target/
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: test
-  services:
-    - docker:dind
-  before_script:
-    - docker compose -f /catalog up -d
   script:
     - mvn -f catalog/ clean test
   artifacts:
@@ -36,6 +32,8 @@ integration-test:
   stage: test
   services:
     - docker:dind
+    - spring:latest
+    - maven:latest
   before_script:
     - docker compose -f stack.yml up -d
   script:
