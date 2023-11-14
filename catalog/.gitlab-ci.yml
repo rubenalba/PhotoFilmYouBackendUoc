@@ -15,7 +15,7 @@ build-job:
     - mvn -f catalog/ clean package -Dmaven.test.skip
   artifacts:
     paths:
-      - target/*.jar
+      - /catalog/build/*.jar
     expire_in: 1 hour
 
 unit-test:
