@@ -11,4 +11,4 @@ COPY catalog/target/*.jar /app/catalog/catalog-0.0.0.jar
 #EXPOSE 8080
 
 # Comando para iniciar la aplicación
-CMD ["java", "-jar", "/app/catalog/catalog-0.0.0.jar"]
+ENTRYPOINT ["java", "-jar", "catalog-0.0.0.jar"]
