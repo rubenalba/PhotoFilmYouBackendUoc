@@ -2,7 +2,7 @@
 FROM adoptopenjdk/maven-openjdk11
 
 # Copia el archivo JAR de la aplicación a la imagen
-COPY /catalog/build/*.jar /app/catalog/catalog-0.0.0.jar
+COPY catalog/*.jar /app/catalog/catalog-0.0.0.jar
 
 # Establece el directorio de trabajo dentro del contenedor
 WORKDIR /app/catalog/
