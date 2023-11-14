@@ -16,7 +16,6 @@ build-job:
   artifacts:
     paths:
       - /catalog/build/*.jar
-    expire_in: 1 hour
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
