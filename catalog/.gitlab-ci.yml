@@ -15,7 +15,8 @@ build-job:
     - mvn -f catalog/ clean package -Dmaven.test.skip
   artifacts:
     paths:
-      - catalog/target/*.jar
+      - target/*.jar
+    expire_in: 1 hour
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
