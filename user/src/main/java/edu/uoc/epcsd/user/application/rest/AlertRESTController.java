@@ -60,7 +60,7 @@ public class AlertRESTController {
 
         return alertService.findAlertsByUserAndInterval(userId, fromDate, toDate);
     }
-    
+
     @CrossOrigin(origins = "*") // Esto permite solicitudes desde cualquier origen
     @PostMapping
     public ResponseEntity<Long> createAlert(@RequestBody @Valid CreateAlertRequest createAlertRequest) {
