@@ -59,8 +59,6 @@ sonarqube-check:
   script:
     - sonar-scanner -f catalog/ -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -PCoverage
   allow_failure: true
-  only:
-    - "main"
 
 package-to-dockerHub:
   image: docker:latest
