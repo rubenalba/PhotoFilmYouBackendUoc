@@ -5,8 +5,7 @@ stages:
   - package
 
 variables:
-  IMAGE_NAME: "catalog"
-  IMAGE_TAG: "0.0.0"
+  IMAGE_TAG: "catalog-0.0.0"
 
 build-job:
   image: adoptopenjdk/maven-openjdk11:latest
@@ -15,7 +14,7 @@ build-job:
     - mvn -f catalog/ clean package -Dmaven.test.skip
   artifacts:
     paths:
-      - catalog/target/
+      - catalog/target/*
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
@@ -54,7 +53,7 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - mvn -f catalog/ verify sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA}
+    - mvn -f catalog/ verify sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -PCoverage
   allow_failure: true
 
 package-to-dockerHub:
@@ -65,10 +64,10 @@ package-to-dockerHub:
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   before_script:
-    - docker login -u $DOCKER_USER -p $DOCKER_PWD
+    - docker login -u $DOCKER_USER -p $DOCKER_PWD docker.io
   script:
-    - docker build ./catalog -t $IMAGE_NAME:$IMAGE_TAG
-    - docker push $IMAGE_NAME:$IMAGE_TAG
+    - docker build --build-arg JAR_FILE=catalog/target/*.jar --build-arg IMAGE_TAG=$IMAGE_TAG -t grupoa1/grupoa1:$IMAGE_TAG .
+    - docker push grupoa1/grupoa1:$IMAGE_TAG
   allow_failure: true
     # rules:
     # - if: $CI_COMMIT_BRANCH == "main"

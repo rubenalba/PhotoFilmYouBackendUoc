@@ -1,8 +1,11 @@
 # Usa una imagen base de Java
 FROM adoptopenjdk/maven-openjdk11
 
+# Argumentos a recibir del comando docker build (--build-arg)
+ARG JAR_FILE
+ARG IMAGE_TAG
 # Copia el archivo JAR de la aplicación a la imagen
-COPY catalog/target/*.jar /app/catalog/catalog-0.0.0.jar
+COPY ${JAR_FILE} /app/catalog/${JAR_FILE}.jar
 
 # Establece el directorio de trabajo dentro del contenedor
 WORKDIR /app/catalog/
