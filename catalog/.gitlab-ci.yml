@@ -25,6 +25,8 @@ unit-test:
     paths:
       - target/test_report/unit-test/
   allow_failure: true
+  only:
+    - "main"
 
 integration-test:
   image: docker:latest
@@ -38,9 +40,11 @@ integration-test:
   script:
     - mvn -f catalog/ verify
   allow_failure: true
+  only:
+    - "main"
 
 sonarqube-check:
-  image: maven:3.9.3-eclipse-temurin-17
+  image: sonarsource/sonar-scanner-cli:latest
   stage: code-quality
   variables:
     SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
@@ -53,8 +57,10 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - mvn -f catalog/ verify sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -PCoverage
+    - sonar-scanner -f catalog/ -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -PCoverage
   allow_failure: true
+  only:
+    - "main"
 
 package-to-dockerHub:
   image: docker:latest
