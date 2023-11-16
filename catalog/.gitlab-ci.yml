@@ -11,6 +11,7 @@ build-job:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: build
   script:
+    - mkdir catalog/target/
     - mvn -f catalog/ clean package -Dmaven.test.skip
   artifacts:
     paths:
@@ -72,7 +73,7 @@ package-to-dockerHub:
   before_script:
     - docker login -u $DOCKER_USER -p $DOCKER_PWD docker.io
   script:
-    - docker build --build-arg JAR_FILE=catalog/target/*.jar --build-arg IMAGE_TAG=$IMAGE_TAG -t grupoa1/grupoa1:$IMAGE_TAG ./catalog
+    - docker build --build-arg IMAGE_TAG=$IMAGE_TAG -t grupoa1/grupoa1:$IMAGE_TAG ./catalog
     - docker push grupoa1/grupoa1:$IMAGE_TAG
   allow_failure: true
     # rules:
