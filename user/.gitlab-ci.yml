@@ -5,33 +5,46 @@ stages:
   - package
 
 variables:
-  IMAGE_NAME: "USER"
-  IMAGE_TAG: "1.0.0"
+  IMAGE_TAG: "user-0.0.0"
 
 build-job:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: build
   script:
     - mvn -f user/ clean package -Dmaven.test.skip
+  artifacts:
+    paths:
+      - user/target/*
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: test
   script:
     - mvn -f user/ clean test
+  artifacts:
+    paths:
+      - target/test_report/unit-test/
   allow_failure: true
+  only:
+    - "main"
 
 integration-test:
   image: docker:latest
   stage: test
+  services:
+    - docker:dind
+    - spring:latest
+    - maven:latest
   before_script:
-    - docker-compose up -d
+    - docker compose -f stack.yml up -d
   script:
     - mvn -f user/ verify
   allow_failure: true
+  only:
+    - "main"
 
 sonarqube-check:
-  image: maven:3.9.3-eclipse-temurin-17
+  image: sonarsource/sonar-scanner-cli:latest
   stage: code-quality
   variables:
     SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
@@ -44,8 +57,10 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - mvn -f user/ verify sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHA}
+    - sonar-scanner -f user/ -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHA} -PCoverage
   allow_failure: true
+  only:
+    - "main"
 
 package-to-dockerHub:
   image: docker:latest
@@ -55,10 +70,11 @@ package-to-dockerHub:
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   before_script:
-    - docker login -u $DOCKER_USER -p $DOCKER_PWD
+    - docker login -u $DOCKER_USER -p $DOCKER_PWD docker.io
   script:
-    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
-    - docker push $IMAGE_NAME:$IMAGE_TAG
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-      when: always
+    - docker build --build-arg IMAGE_TAG=$IMAGE_TAG -t grupoa1/grupoa1:$IMAGE_TAG ./user
+    - docker push grupoa1/grupoa1:$IMAGE_TAG
+  allow_failure: true
+  # rules:
+  # - if: $CI_COMMIT_BRANCH == "main"
+  #   when: always

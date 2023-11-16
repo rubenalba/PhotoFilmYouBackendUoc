@@ -1,15 +1,17 @@
 # Usa una imagen base de Java
 FROM adoptopenjdk/maven-openjdk11
 
-# Establece el directorio de trabajo dentro del contenedor
-WORKDIR /app
+# Argumentos a recibir del comando docker build (--build-arg)
+ARG IMAGE_TAG
 
 # Copia el archivo JAR de la aplicación a la imagen
-COPY target/user-0.0.1-SNAPSHOT.jar /app/user.jar
+COPY target/*.jar /app/user/${IMAGE_TAG}.jar
+
+# Establece el directorio de trabajo dentro del contenedor
+WORKDIR /app/user/
 
 # Expone el puerto en el que se ejecutará la aplicación
 #EXPOSE 8080
 
 # Comando para iniciar la aplicación
-CMD ["java", "-jar", "user.jar"]
-
+ENTRYPOINT ["java", "-jar"]
