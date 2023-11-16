@@ -5,7 +5,7 @@ FROM adoptopenjdk/maven-openjdk11
 ARG JAR_FILE
 ARG IMAGE_TAG
 # Copia el archivo JAR de la aplicación a la imagen
-COPY ${JAR_FILE} /app/catalog/${JAR_FILE}.jar
+COPY ${JAR_FILE} /app/catalog/${IMAGE_TAG}.jar
 
 # Establece el directorio de trabajo dentro del contenedor
 WORKDIR /app/catalog/
@@ -14,4 +14,4 @@ WORKDIR /app/catalog/
 #EXPOSE 8080
 
 # Comando para iniciar la aplicación
-ENTRYPOINT ["java", "-jar", "catalog-0.0.0.jar"]
+ENTRYPOINT ["java", "-jar"]
