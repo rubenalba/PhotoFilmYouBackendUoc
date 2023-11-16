@@ -1,14 +1,17 @@
 # Usa una imagen base de Java
 FROM adoptopenjdk/maven-openjdk11
 
-# Establece el directorio de trabajo dentro del contenedor
-WORKDIR /app
+# Argumentos a recibir del comando docker build (--build-arg)
+ARG IMAGE_TAG
 
 # Copia el archivo JAR de la aplicación a la imagen
-COPY target/notification-0.0.1-SNAPSHOT.jar /app/notification.jar
+COPY target/*.jar /app/notification/${IMAGE_TAG}.jar
+
+# Establece el directorio de trabajo dentro del contenedor
+WORKDIR /app/notification/
 
 # Expone el puerto en el que se ejecutará la aplicación
 #EXPOSE 8080
 
 # Comando para iniciar la aplicación
-CMD ["java", "-jar", "notification.jar"]
+ENTRYPOINT ["java", "-jar"]
