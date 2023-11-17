@@ -1,0 +1,1904 @@
+{
+	"info": {
+		"_postman_id": "78db9ce8-2832-4a7a-b1bc-43d44fcb3896",
+		"name": "epcsd-spring-2023",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "PRODUCTO",
+			"item": [
+				{
+					"name": "getAllProducts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18081/products/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"products",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAllProducts",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18081/products/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"products",
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:08:18 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Canon 500D\",\n        \"description\": \"Cámara de fotos Canon 500D\",\n        \"dailyPrice\": 100,\n        \"brand\": \"Canon\",\n        \"model\": \"500D\",\n        \"category\": {\n            \"id\": 2,\n            \"name\": \"Cámaras de Fotos\",\n            \"description\": \"Cámaras de Fotos\",\n            \"parent\": {\n                \"id\": 1,\n                \"name\": \"Cámaras\",\n                \"description\": \"Cámaras\",\n                \"parent\": null\n            }\n        }\n    },\n    {\n        \"id\": 2,\n        \"name\": \"Canon EOS R8\",\n        \"description\": \"Cámara de fotos Canon EOS R8\",\n        \"dailyPrice\": 200,\n        \"brand\": \"Canon\",\n        \"model\": \"EOS R8\",\n        \"category\": {\n            \"id\": 2,\n            \"name\": \"Cámaras de Fotos\",\n            \"description\": \"Cámaras de Fotos\",\n            \"parent\": {\n                \"id\": 1,\n                \"name\": \"Cámaras\",\n                \"description\": \"Cámaras\",\n                \"parent\": null\n            }\n        }\n    },\n    {\n        \"id\": 3,\n        \"name\": \"Canon EOS R5 C\",\n        \"description\": \"Cámara de video Canon EOS R5 C\",\n        \"dailyPrice\": 250,\n        \"brand\": \"Canon\",\n        \"model\": \"EOS R5 C\",\n        \"category\": {\n            \"id\": 3,\n            \"name\": \"Cámaras de Video\",\n            \"description\": \"Cámaras de Video\",\n            \"parent\": {\n                \"id\": 1,\n                \"name\": \"Cámaras\",\n                \"description\": \"Cámaras\",\n                \"parent\": null\n            }\n        }\n    },\n    {\n        \"id\": 4,\n        \"name\": \"Foco Phillips 120L\",\n        \"description\": \"Foco LED Phillips de luz blanca 120W. Sin difusor\",\n        \"dailyPrice\": 80,\n        \"brand\": \"Phillips\",\n        \"model\": \"120L\",\n        \"category\": {\n            \"id\": 2,\n            \"name\": \"Cámaras de Fotos\",\n            \"description\": \"Cámaras de Fotos\",\n            \"parent\": {\n                \"id\": 1,\n                \"name\": \"Cámaras\",\n                \"description\": \"Cámaras\",\n                \"parent\": null\n            }\n        }\n    },\n    {\n        \"id\": 5,\n        \"name\": \"Foco Phillips 220L\",\n        \"description\": \"Foco LED Phillips de luz blanca 220W. Sin difusor\",\n        \"dailyPrice\": 120,\n        \"brand\": \"Phillips\",\n        \"model\": \"220L\",\n        \"category\": {\n            \"id\": 2,\n            \"name\": \"Cámaras de Fotos\",\n            \"description\": \"Cámaras de Fotos\",\n            \"parent\": {\n                \"id\": 1,\n                \"name\": \"Cámaras\",\n                \"description\": \"Cámaras\",\n                \"parent\": null\n            }\n        }\n    },\n    {\n        \"id\": 6,\n        \"name\": \"reflex 666\",\n        \"description\": \"Es una camara con alta definición\",\n        \"dailyPrice\": 500,\n        \"brand\": \"Nikkon\",\n        \"model\": \"666\",\n        \"category\": {\n            \"id\": 1,\n            \"name\": \"Cámaras\",\n            \"description\": \"Cámaras\",\n            \"parent\": null\n        }\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "createProduct",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"reflex 666\",\n    \"description\": \"Es una camara con alta definición\",\n    \"categoryId\": 1,\n    \"dailyPrice\": 500.0,\n    \"brand\": \"Nikkon\",\n    \"model\": \"666\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:18081/products/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"products",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "createProduct",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"reflex 666\",\n    \"description\": \"Es una camara con alta definición\",\n    \"categoryId\": 1,\n    \"dailyPrice\": 500.0,\n    \"brand\": \"Nikkon\",\n    \"model\": \"666\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:18081/products/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"products",
+										""
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Location",
+									"value": "http://localhost:18081/products/7"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:18:24 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "7"
+						}
+					]
+				},
+				{
+					"name": "getProductById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18081/products/6",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"products",
+								"6"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getProductById",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18081/products/7",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"products",
+										"7"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:11:21 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 7,\n    \"name\": \"reflex 666\",\n    \"description\": \"Es una camara con alta definición\",\n    \"dailyPrice\": 500,\n    \"brand\": \"Nikkon\",\n    \"model\": \"666\",\n    \"categoryName\": \"Cámaras\"\n}"
+						}
+					]
+				},
+				{
+					"name": "getProductByName",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18081/products/name?name=reflex 666",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"products",
+								"name"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "reflex 666"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getProductByName",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18081/products/name?name=reflex 666",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"products",
+										"name"
+									],
+									"query": [
+										{
+											"key": "name",
+											"value": "reflex 666"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:11:39 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 6,\n        \"name\": \"reflex 666\",\n        \"description\": \"Es una camara con alta definición\",\n        \"dailyPrice\": 500,\n        \"brand\": \"Nikkon\",\n        \"model\": \"666\",\n        \"categoryName\": \"Cámaras\"\n    },\n    {\n        \"id\": 7,\n        \"name\": \"reflex 666\",\n        \"description\": \"Es una camara con alta definición\",\n        \"dailyPrice\": 500,\n        \"brand\": \"Nikkon\",\n        \"model\": \"666\",\n        \"categoryName\": \"Cámaras\"\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "deleteProduct",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18081/products/?productId=6",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"products",
+								""
+							],
+							"query": [
+								{
+									"key": "productId",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "deleteProduct",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18081/products/?productId=7",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"products",
+										""
+									],
+									"query": [
+										{
+											"key": "productId",
+											"value": "7"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "plain",
+							"header": [
+								{
+									"key": "Content-Length",
+									"value": "0"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:11:54 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": null
+						}
+					]
+				},
+				{
+					"name": "getProductByIdCategory",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18081/products/category?categoryId=2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"products",
+								"category"
+							],
+							"query": [
+								{
+									"key": "categoryId",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getProductByIdCategory",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18081/products/category?categoryId=2",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"products",
+										"category"
+									],
+									"query": [
+										{
+											"key": "categoryId",
+											"value": "2"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:33:55 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Canon 500D\",\n        \"description\": \"Cámara de fotos Canon 500D\",\n        \"dailyPrice\": 100,\n        \"brand\": \"Canon\",\n        \"model\": \"500D\",\n        \"categoryName\": \"Cámaras de Fotos\"\n    },\n    {\n        \"id\": 2,\n        \"name\": \"Canon EOS R8\",\n        \"description\": \"Cámara de fotos Canon EOS R8\",\n        \"dailyPrice\": 200,\n        \"brand\": \"Canon\",\n        \"model\": \"EOS R8\",\n        \"categoryName\": \"Cámaras de Fotos\"\n    },\n    {\n        \"id\": 4,\n        \"name\": \"Foco Phillips 120L\",\n        \"description\": \"Foco LED Phillips de luz blanca 120W. Sin difusor\",\n        \"dailyPrice\": 80,\n        \"brand\": \"Phillips\",\n        \"model\": \"120L\",\n        \"categoryName\": \"Cámaras de Fotos\"\n    },\n    {\n        \"id\": 5,\n        \"name\": \"Foco Phillips 220L\",\n        \"description\": \"Foco LED Phillips de luz blanca 220W. Sin difusor\",\n        \"dailyPrice\": 120,\n        \"brand\": \"Phillips\",\n        \"model\": \"220L\",\n        \"categoryName\": \"Cámaras de Fotos\"\n    }\n]"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "CATEGORIA",
+			"item": [
+				{
+					"name": "GetAllCategories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18081/categories/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"categories",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "GetAllCategories",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18081/categories/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"categories",
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:34:32 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Cámaras\",\n        \"description\": \"Cámaras\",\n        \"parent\": null\n    },\n    {\n        \"id\": 2,\n        \"name\": \"Cámaras de Fotos\",\n        \"description\": \"Cámaras de Fotos\",\n        \"parent\": {\n            \"id\": 1,\n            \"name\": \"Cámaras\",\n            \"description\": \"Cámaras\",\n            \"parent\": null\n        }\n    },\n    {\n        \"id\": 3,\n        \"name\": \"Cámaras de Video\",\n        \"description\": \"Cámaras de Video\",\n        \"parent\": {\n            \"id\": 1,\n            \"name\": \"Cámaras\",\n            \"description\": \"Cámaras\",\n            \"parent\": null\n        }\n    },\n    {\n        \"id\": 4,\n        \"name\": \"Iluminación\",\n        \"description\": \"Todo tipo de accesorios de iluminación\",\n        \"parent\": null\n    },\n    {\n        \"id\": 5,\n        \"name\": \"Focos\",\n        \"description\": \"Focos direccionales, omnidireccionales, etc.\",\n        \"parent\": {\n            \"id\": 4,\n            \"name\": \"Iluminación\",\n            \"description\": \"Todo tipo de accesorios de iluminación\",\n            \"parent\": null\n        }\n    },\n    {\n        \"id\": 6,\n        \"name\": \"Difusores\",\n        \"description\": \"Difusores para focos\",\n        \"parent\": {\n            \"id\": 4,\n            \"name\": \"Iluminación\",\n            \"description\": \"Todo tipo de accesorios de iluminación\",\n            \"parent\": null\n        }\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "createCategory",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\":\"nueva\",\n    \"description\":\"una nueva categoría\",\n    \"parentId\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:18081/categories/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"categories",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "createCategory",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\":\"nueva\",\n    \"description\":\"una nueva categoría\",\n    \"parentId\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:18081/categories/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"categories",
+										""
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Location",
+									"value": "http://localhost:18081/categories/7"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:35:45 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "7"
+						}
+					]
+				},
+				{
+					"name": "GetCategoriesByName",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18081/categories/name?name=nueva",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"categories",
+								"name"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "nueva"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "GetCategoriesByName",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18081/categories/name?name=nueva",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"categories",
+										"name"
+									],
+									"query": [
+										{
+											"key": "name",
+											"value": "nueva"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:36:01 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 7,\n        \"name\": \"nueva\",\n        \"description\": \"una nueva categoría\",\n        \"parent\": {\n            \"id\": 1,\n            \"name\": \"Cámaras\",\n            \"description\": \"Cámaras\",\n            \"parent\": null\n        }\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "GetCategoriesByDescription",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18081/categories/description?description=una nueva categoría",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"categories",
+								"description"
+							],
+							"query": [
+								{
+									"key": "description",
+									"value": "una nueva categoría"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "GetCategoriesByDescription",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18081/categories/description?description=una nueva categoría",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"categories",
+										"description"
+									],
+									"query": [
+										{
+											"key": "description",
+											"value": "una nueva categoría"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:36:13 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 7,\n        \"name\": \"nueva\",\n        \"description\": \"una nueva categoría\",\n        \"parent\": {\n            \"id\": 1,\n            \"name\": \"Cámaras\",\n            \"description\": \"Cámaras\",\n            \"parent\": null\n        }\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "GetCategoriesByParentId",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18081/categories/parent?parentId=1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"categories",
+								"parent"
+							],
+							"query": [
+								{
+									"key": "parentId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "GetCategoriesByParentId",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18081/categories/parent?parentId=1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"categories",
+										"parent"
+									],
+									"query": [
+										{
+											"key": "parentId",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:36:24 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 2,\n        \"name\": \"Cámaras de Fotos\",\n        \"description\": \"Cámaras de Fotos\",\n        \"parent\": {\n            \"id\": 1,\n            \"name\": \"Cámaras\",\n            \"description\": \"Cámaras\",\n            \"parent\": null\n        }\n    },\n    {\n        \"id\": 3,\n        \"name\": \"Cámaras de Video\",\n        \"description\": \"Cámaras de Video\",\n        \"parent\": {\n            \"id\": 1,\n            \"name\": \"Cámaras\",\n            \"description\": \"Cámaras\",\n            \"parent\": null\n        }\n    },\n    {\n        \"id\": 7,\n        \"name\": \"nueva\",\n        \"description\": \"una nueva categoría\",\n        \"parent\": {\n            \"id\": 1,\n            \"name\": \"Cámaras\",\n            \"description\": \"Cámaras\",\n            \"parent\": null\n        }\n    }\n]"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "ALERTA",
+			"item": [
+				{
+					"name": "CreateAlert",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"productId\": 1,\n    \"userId\": 1,\n    \"from\": \"2023-05-05\",\n    \"to\": \"2023-08-06\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:18082/alerts/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18082",
+							"path": [
+								"alerts",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "CreateAlert",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"productId\": 1,\n    \"userId\": 1,\n    \"from\": \"2023-05-05\",\n    \"to\": \"2023-08-06\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:18082/alerts/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18082",
+									"path": [
+										"alerts",
+										""
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Location",
+									"value": "http://localhost:18082/alerts/1"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:36:49 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "1"
+						}
+					]
+				},
+				{
+					"name": "getAllAlerts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18082/alerts/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18082",
+							"path": [
+								"alerts",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAllAlerts",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18082/alerts/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18082",
+									"path": [
+										"alerts",
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:36:57 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"from\": \"05-05-2023\",\n        \"to\": \"06-08-2023\",\n        \"productId\": 1,\n        \"user\": {\n            \"id\": 1,\n            \"fullName\": \"Juan Palomo\",\n            \"email\": \"juanpa@gmail.com\",\n            \"password\": \"12345\",\n            \"phoneNumber\": \"654233521\"\n        }\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "getAlertById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18082/alerts/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18082",
+							"path": [
+								"alerts",
+								"1"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAlertById",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18082/alerts/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18082",
+									"path": [
+										"alerts",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:37:03 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"from\": \"05-05-2023\",\n    \"to\": \"06-08-2023\",\n    \"productId\": 1,\n    \"user\": {\n        \"id\": 1,\n        \"fullName\": \"Juan Palomo\",\n        \"email\": \"juanpa@gmail.com\",\n        \"password\": \"12345\",\n        \"phoneNumber\": \"654233521\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "alertUserDate",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18082/alerts/alertUserDate/?id=1&date=2023-07-03",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18082",
+							"path": [
+								"alerts",
+								"alertUserDate",
+								""
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1"
+								},
+								{
+									"key": "date",
+									"value": "2023-07-03"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "toAlert",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18082/alerts/alertUserDate/?userId=1&date=2023-07-03",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18082",
+									"path": [
+										"alerts",
+										"alertUserDate",
+										""
+									],
+									"query": [
+										{
+											"key": "userId",
+											"value": "1"
+										},
+										{
+											"key": "date",
+											"value": "2023-07-03"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:37:09 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"from\": \"05-05-2023\",\n        \"to\": \"06-08-2023\",\n        \"productId\": 1,\n        \"user\": {\n            \"id\": 1,\n            \"fullName\": \"Juan Palomo\",\n            \"email\": \"juanpa@gmail.com\",\n            \"password\": \"12345\",\n            \"phoneNumber\": \"654233521\"\n        }\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "getAlertsByProductDate",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18082/alerts/alertByProductDate/?productId=1&date=2023-07-03",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18082",
+							"path": [
+								"alerts",
+								"alertByProductDate",
+								""
+							],
+							"query": [
+								{
+									"key": "productId",
+									"value": "1"
+								},
+								{
+									"key": "date",
+									"value": "2023-07-03"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAlertsByProductDate",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18082/alerts/alertByProductDate/?productId=1&date=2023-07-03",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18082",
+									"path": [
+										"alerts",
+										"alertByProductDate",
+										""
+									],
+									"query": [
+										{
+											"key": "productId",
+											"value": "1"
+										},
+										{
+											"key": "date",
+											"value": "2023-07-03"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:37:15 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"from\": \"05-05-2023\",\n        \"to\": \"06-08-2023\",\n        \"productId\": 1,\n        \"user\": {\n            \"id\": 1,\n            \"fullName\": \"Juan Palomo\",\n            \"email\": \"juanpa@gmail.com\",\n            \"password\": \"12345\",\n            \"phoneNumber\": \"654233521\"\n        }\n    }\n]"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "USUARIO",
+			"item": [
+				{
+					"name": "getAllUsers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18082/users/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18082",
+							"path": [
+								"users",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getAllUsers",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18082/users/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18082",
+									"path": [
+										"users",
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:37:33 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"fullName\": \"Juan Palomo\",\n        \"email\": \"juanpa@gmail.com\",\n        \"password\": \"12345\",\n        \"phoneNumber\": \"654233521\"\n    },\n    {\n        \"id\": 2,\n        \"fullName\": \"Francisco Pérez\",\n        \"email\": \"fperez@gmail.com\",\n        \"password\": \"blabla\",\n        \"phoneNumber\": \"612446666\"\n    },\n    {\n        \"id\": 3,\n        \"fullName\": \"José Manuel García\",\n        \"email\": \"jmgarcia@terra.es\",\n        \"password\": \"manue\",\n        \"phoneNumber\": \"608721126\"\n    },\n    {\n        \"id\": 4,\n        \"fullName\": \"Carles Vidal\",\n        \"email\": \"vidal_c@gmail.com\",\n        \"password\": \"admin\",\n        \"phoneNumber\": \"654233521\"\n    },\n    {\n        \"id\": 5,\n        \"fullName\": \"Nil Carbonell\",\n        \"email\": \"neil@gmail.com\",\n        \"password\": \"root\",\n        \"phoneNumber\": \"654233521\"\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "getUserById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18082/users/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18082",
+							"path": [
+								"users",
+								"1"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getUserById",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18082/users/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18082",
+									"path": [
+										"users",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:37:38 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"fullName\": \"Juan Palomo\",\n    \"email\": \"juanpa@gmail.com\",\n    \"phoneNumber\": \"654233521\"\n}"
+						}
+					]
+				},
+				{
+					"name": "createUser",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": " {\n    \"fullName\": \"Víctor Berezo\",\n    \"email\": \"vberezo@uoc.edu\",\n    \"password\": \"9999999\",\n    \"phoneNumber\": \"66666666\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:18082/users/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18082",
+							"path": [
+								"users",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "createUser",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"fullName\": \"Víctor Berezo\",\n    \"email\": \"vberezo@uoc.edu\",\n    \"password\": \"9999999\",\n    \"phoneNumber\": \"66666666\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:18082/users/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18082",
+									"path": [
+										"users",
+										""
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Location",
+									"value": "http://localhost:18082/users/7"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 25 May 2023 05:43:43 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "7"
+						}
+					]
+				},
+				{
+					"name": "getUsersToAlert",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18082/users/toAlert/?productId=1&availableOnDate=2023-05-05",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18082",
+							"path": [
+								"users",
+								"toAlert",
+								""
+							],
+							"query": [
+								{
+									"key": "productId",
+									"value": "1"
+								},
+								{
+									"key": "availableOnDate",
+									"value": "2023-05-05"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getUsersToAlert",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18082/users/toAlert/?productId=1&availableOnDate=2023-05-05",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18082",
+									"path": [
+										"users",
+										"toAlert",
+										""
+									],
+									"query": [
+										{
+											"key": "productId",
+											"value": "1"
+										},
+										{
+											"key": "availableOnDate",
+											"value": "2023-05-05"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:37:53 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"fullName\": \"Juan Palomo\",\n        \"email\": \"juanpa@gmail.com\",\n        \"phoneNumber\": \"654233521\"\n    }\n]"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "ITEM",
+			"item": [
+				{
+					"name": "CreateItem",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"productId\": 1,\n    \"serialNumber\": \"1234\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:18081/items/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"items",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "CreateItem",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"productId\": 1,\n    \"serialNumber\": \"1234\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:18081/items/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"items",
+										""
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "plain",
+							"header": [
+								{
+									"key": "Location",
+									"value": "http://localhost:18081/items/1234"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain;charset=UTF-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "4"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:38:04 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "1234"
+						}
+					]
+				},
+				{
+					"name": "GetAllItem",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18081/items/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"items",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "GetAllItem",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18081/items/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"items",
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:38:08 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"serialNumber\": \"1234\",\n        \"status\": \"OPERATIONAL\",\n        \"product\": {\n            \"id\": 1,\n            \"name\": \"Canon 500D\",\n            \"description\": \"Cámara de fotos Canon 500D\",\n            \"dailyPrice\": 100,\n            \"brand\": \"Canon\",\n            \"model\": \"500D\",\n            \"category\": {\n                \"id\": 2,\n                \"name\": \"Cámaras de Fotos\",\n                \"description\": \"Cámaras de Fotos\",\n                \"parent\": {\n                    \"id\": 1,\n                    \"name\": \"Cámaras\",\n                    \"description\": \"Cámaras\",\n                    \"parent\": null\n                }\n            }\n        }\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "GetItem",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:18081/items/1234",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"items",
+								"1234"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "GetItem",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:18081/items/1234",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"items",
+										"1234"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:38:28 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"serialNumber\": \"1234\",\n    \"status\": \"OPERATIONAL\",\n    \"product\": {\n        \"id\": 1,\n        \"name\": \"Canon 500D\",\n        \"description\": \"Cámara de fotos Canon 500D\",\n        \"dailyPrice\": 100,\n        \"brand\": \"Canon\",\n        \"model\": \"500D\",\n        \"category\": {\n            \"id\": 2,\n            \"name\": \"Cámaras de Fotos\",\n            \"description\": \"Cámaras de Fotos\",\n            \"parent\": {\n                \"id\": 1,\n                \"name\": \"Cámaras\",\n                \"description\": \"Cámaras\",\n                \"parent\": null\n            }\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "setOperational",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"serialNumber\": \"1234\",\n    \"itemStatus\": \"NON_OPERATIONAL\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:18081/items/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "18081",
+							"path": [
+								"items",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "setOperational",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"serialNumber\": \"1234\",\n    \"itemStatus\": \"NON_OPERATIONAL\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:18081/items/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "18081",
+									"path": [
+										"items",
+										""
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "plain",
+							"header": [
+								{
+									"key": "Location",
+									"value": "http://localhost:18081/items/1234"
+								},
+								{
+									"key": "Content-Length",
+									"value": "0"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 24 May 2023 20:38:31 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": null
+						}
+					]
+				}
+			]
+		}
+	]
+}
