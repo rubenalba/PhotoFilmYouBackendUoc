@@ -2,7 +2,7 @@ package edu.uoc.epcsd.catalog;
 
 import edu.uoc.epcsd.catalog.domain.Item;
 import edu.uoc.epcsd.catalog.domain.ItemStatus;
-import edu.uoc.epcsd.catalog.unitTests.util.*;
+import edu.uoc.epcsd.catalog.unitTests.util.TestUtils;
 
 import org.junit.jupiter.api.Test;
 
