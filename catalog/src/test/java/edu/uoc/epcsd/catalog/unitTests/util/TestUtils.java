@@ -1,4 +1,4 @@
-package edu.uoc.epcsd.catalog.unitTests.util;
+package edu.uoc.epcsd.catalog;
 
 import java.util.Random;
 
