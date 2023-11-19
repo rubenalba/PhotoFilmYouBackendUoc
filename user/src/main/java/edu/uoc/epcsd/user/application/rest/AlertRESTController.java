@@ -20,6 +20,7 @@ import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
 
+@CrossOrigin(origins = "*") // Esto permite solicitudes desde cualquier origen
 @Log4j2
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @RestController
@@ -28,6 +29,7 @@ public class AlertRESTController {
 
     private final AlertService alertService;
 
+    
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public List<Alert> getAllAlerts() {
@@ -36,6 +38,7 @@ public class AlertRESTController {
         return alertService.findAllAlerts();
     }
 
+    
     @GetMapping("/{alertId}")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<Alert> getAlertById(@PathVariable @NotNull Long alertId) {
@@ -45,6 +48,7 @@ public class AlertRESTController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    
     @GetMapping("/byProductAndDate")
     @ResponseStatus(HttpStatus.OK)
     public List<Alert> getAlertsByProductAndDate(@RequestParam @NotNull Long productId, @RequestParam @NotNull @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate availableOnDate) {
@@ -53,6 +57,7 @@ public class AlertRESTController {
         return alertService.findAlertsByProductAndDate(productId, availableOnDate);
     }
 
+    
     @GetMapping("/byUserAndInterval")
     @ResponseStatus(HttpStatus.OK)
     public List<Alert> getAlertsByUserAndInterval(@RequestParam @NotNull Long userId, @RequestParam @NotNull @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate, @RequestParam @NotNull @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate toDate) {
@@ -60,8 +65,16 @@ public class AlertRESTController {
 
         return alertService.findAlertsByUserAndInterval(userId, fromDate, toDate);
     }
+    
+    @GetMapping("/byUserId")
+    @ResponseStatus(HttpStatus.OK)
+    public List<Alert> getAlertsByUserId(@RequestParam @NotNull Long userId) {
+        log.trace("getAlertsByUserId");
 
-    @CrossOrigin(origins = "*") // Esto permite solicitudes desde cualquier origen
+        return alertService.findAlertsByUserId(userId);
+    }
+    
+    
     @PostMapping
     public ResponseEntity<Long> createAlert(@RequestBody @Valid CreateAlertRequest createAlertRequest) {
         log.trace("createAlert");
@@ -84,6 +97,22 @@ public class AlertRESTController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The specified userId " + createAlertRequest.getUserId() + " does not exist.", e);
         } catch (RestClientException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The specified productId " + createAlertRequest.getProductId() + " does not exist.", e);
+        }
+    }
+    
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteAlert(@PathVariable Long id) {
+        log.trace("deleteAlert");
+
+        try {
+            // Lógica para borrar la alerta con el ID proporcionado
+            alertService.deleteAlert(id);
+
+            return ResponseEntity.ok("Alerta eliminada con éxito");
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Alerta no encontrada", e);
+        } catch (RestClientException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error al eliminar la alerta", e);
         }
     }
 }
