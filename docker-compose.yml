@@ -67,7 +67,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://userdb:5432/user
     ports:
-      - "8080:8080"
+      - "18082:18082"
     depends_on:
       - userdb
 
@@ -78,7 +78,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://productdb:5432/product
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
     ports:
-      - "8081:8081"
+      - "18081:18081"
     depends_on:
       - productdb
       - kafka
@@ -90,7 +90,7 @@ services:
     environment:
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
     ports:
-      - "8082:8082"
+      - "18083:18083"
     depends_on:
       - kafka
       - catalog
