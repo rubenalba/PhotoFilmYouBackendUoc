@@ -1,17 +1,13 @@
-# Usa una imagen base de Java
+# Usa una imagen base de Java con maven
 FROM adoptopenjdk/maven-openjdk11
 
-# Establece el directorio de trabajo dentro del contenedor
 WORKDIR /app
 
-# Genera el jar de la aplicación
-RUN mvn clean install
+#Copia el código del proyecto
+COPY . /app
 
-# Copia el archivo JAR de la aplicación a la imagen
-COPY target/notification-0.0.1-SNAPSHOT.jar /app/notification.jar
+#genera el jar
+RUN mvn clean package -DskipTests
 
-# Expone el puerto en el que se ejecutará la aplicación
-#EXPOSE 8080
-
-# Comando para iniciar la aplicación
-CMD ["java", "-jar", "notification.jar"]
+#levanta la aplicacion
+CMD ["mvn", "spring-boot:run"]
