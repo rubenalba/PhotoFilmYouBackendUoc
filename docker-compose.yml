@@ -28,19 +28,6 @@ services:
       KAFKA_DELETE_TOPIC_ENABLE: "true"
       KAFKA_ADVERTISED_HOST_NAME:
 
-  kafdrop:
-    image: obsidiandynamics/kafdrop:latest
-    container_name: kafdrop
-    restart: unless-stopped
-    depends_on:
-      - zookeeper
-      - kafka
-    ports:
-      - 8085:9000
-    environment:
-      KAFKA_BROKERCONNECT: kafka:29092
-    healthcheck:
-      test: "curl -f kafdrop:9000/actuator/health || exit 1"
 
   userdb:
     image: postgres:16
@@ -60,11 +47,11 @@ services:
     ports:
       - "5432:5432"
 
-
   user:
     build: ./user
     container_name: user
     environment:
+      PRODUCTSERVICE_GETPRODUCTDETAILS_URL: http://catalog:18081/products/{productId}
       SPRING_DATASOURCE_URL: jdbc:postgresql://userdb:5432/user
     ports:
       - "18082:18082"
@@ -83,12 +70,13 @@ services:
       - productdb
       - kafka
 
-
   notification:
     build: ./notification
     container_name: notification
     environment:
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      PRODUCTSERVICE_GETPRODUCTDETAILS_URL: http://catalog:18081/products/{productId}
+      USER_SERVICE_GETUSERSTOALERT_URL: http://user:18082/users/toAlert?productId={productId}&availableOnDate={availableOnDate}
     ports:
       - "18083:18083"
     depends_on:
