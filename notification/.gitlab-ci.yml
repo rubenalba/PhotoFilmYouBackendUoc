@@ -31,7 +31,8 @@ integration-test:
   stage: test
   services:
     - docker:dind
-    - adoptopenjdk/maven-openjdk11:latest
+    - spring:latest
+    - maven:latest
   before_script:
     - mvn -f notification/ clean install
     - docker-compose -f notification/stack.yml up -d
