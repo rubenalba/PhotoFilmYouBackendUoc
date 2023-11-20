@@ -16,8 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import edu.uoc.epcsd.user.domain.User;
-import edu.uoc.epcsd.user.domain.repository.UserRepository;
+
 
 public class NotificationServiceUnitTest {
 
