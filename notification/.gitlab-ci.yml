@@ -58,8 +58,8 @@ sonarqube-check:
   script:
     - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_NOTIFICATION" -Dsonar.projectName="PDS_2023_A1_NOTIFICATION" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.sources=notification/src/main -Dsonar.tests=notification/src/test -Dsonar.java.binaries=notification/ -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.coverage.jacoco.xmlReportPaths=notification/target/reports/jacoco.xml
   allow_failure: true
-  #only:
-  # - "main"
+  only:
+   - init-pipeline
 
 package-to-dockerHub:
   image: docker:latest

@@ -57,8 +57,8 @@ sonarqube-check:
   script:
     - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.binaries=catalog/ -Dsonar.sources=catalog/src/main -Dsonar.tests=catalog/src/test -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.coverage.jacoco.xmlReportPaths=catalog/target/reports/jacoco.xml
   allow_failure: true
-  #only:
-     #- main
+  only:
+    - init-pipeline
 
 package-to-dockerHub:
   image: docker:latest
