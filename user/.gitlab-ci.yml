@@ -33,8 +33,7 @@ integration-test:
   stage: test
   services:
     - docker:dind
-    - spring:latest
-    - maven:latest
+    - adoptopenjdk/maven-openjdk11:latest
   before_script:
     - docker compose -f stack.yml up -d
   script:
