@@ -35,10 +35,11 @@ integration-test:
     - adoptopenjdk/maven-openjdk11:latest
   before_script:
     - mvn -f notification/ clean install
-    - docker compose -f stack.yml up -d
+    - docker-compose -f notification/stack.yml up -d
   script:
-    - mvn -f notification/ clean -Dtest=edu.uoc.epcsd.notification.integrationTests.** verify
+    - mvn -f notification/ verify
   allow_failure: true
+
 
 
 sonarqube-check:
