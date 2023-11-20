@@ -20,7 +20,7 @@ unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: test
   script:
-    - mvn -f catalog/ clean -Dtest=catalog/src/test/java/edu/uoc/epcsd/catalog/unitTests/** test
+    - mvn -f catalog/ clean -Dtest=edu.uoc.epcsd.catalog.unitTests.** test
   artifacts:
     paths:
       - catalog/target/test_report/unitTests/

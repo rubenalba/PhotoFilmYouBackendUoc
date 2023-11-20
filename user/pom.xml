@@ -80,7 +80,7 @@
                         <phase>initialize</phase>
                         <configuration>
                             <target>
-                                <mkdir dir="./target" />
+                                <mkdir dir="user/target" />
                             </target>
                         </configuration>
                         <goals>

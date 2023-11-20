@@ -1,4 +1,4 @@
-package edu.uoc.epcsd.catalog;
+package edu.uoc.epcsd.catalog.unitTests;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
