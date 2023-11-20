@@ -20,13 +20,13 @@ unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: test
   script:
-    - mvn -f user/ clean test
+    - mvn -f user/ clean -Dtest=edu.uoc.epcsd.user.unitTests.** test
   artifacts:
     paths:
       - target/test_report/unit-test/
   allow_failure: true
-  only:
-    - "main"
+  #only:
+   # - "main"
 
 integration-test:
   image: docker:latest
@@ -40,8 +40,8 @@ integration-test:
   script:
     - mvn -f user/ verify
   allow_failure: true
-  only:
-    - "main"
+  #only:
+   # - "main"
 
 sonarqube-check:
   image: sonarsource/sonar-scanner-cli:latest
@@ -59,6 +59,8 @@ sonarqube-check:
   script:
     - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.binaries=./user/
   allow_failure: true
+  #only:
+  # - "main"
 
 package-to-dockerHub:
   image: docker:latest

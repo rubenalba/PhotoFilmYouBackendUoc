@@ -25,6 +25,8 @@ unit-test:
     paths:
       - catalog/target/test_report/unitTests/
   allow_failure: true
+  #only:
+  # - "main"
 
 integration-test:
   image: docker:latest
@@ -41,6 +43,8 @@ integration-test:
     paths:
       - catalog/target/test_report/integrationTests/
   allow_failure: true
+  #only:
+  # - "main"
 
 sonarqube-check:
   image: sonarsource/sonar-scanner-cli:latest
@@ -58,6 +62,8 @@ sonarqube-check:
   script:
     - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.binaries=catalog -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.coverage.jacoco.xmlReportPaths=catalog/target/reports/jacoco.xml
   allow_failure: true
+  #only:
+  # - "main"
 
 package-to-dockerHub:
   image: docker:latest
