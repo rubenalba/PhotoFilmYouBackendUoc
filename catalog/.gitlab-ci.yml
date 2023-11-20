@@ -23,7 +23,7 @@ unit-test:
     - mvn -f catalog/ clean -Dtest=edu.uoc.epcsd.catalog.unitTests.** test
   artifacts:
     paths:
-      - catalog/target/test_report/unitTests/
+      - catalog/target/test_report/unit-test/
   allow_failure: true
 
 integration-test:
