@@ -19,7 +19,7 @@ import org.mockito.MockitoAnnotations;
 import edu.uoc.epcsd.user.domain.User;
 import edu.uoc.epcsd.user.domain.repository.UserRepository;
 
-public class UserServiceUnitTest {
+public class NotificationServiceUnitTest {
 
 
     @InjectMocks
