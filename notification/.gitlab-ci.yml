@@ -34,6 +34,7 @@ integration-test:
     - docker:dind
     - adoptopenjdk/maven-openjdk11:latest
   before_script:
+    - mvn -f/ clean
     - docker compose -f stack.yml up -d
   script:
     - mvn -f notification/ -Dtest=edu.uoc.epcsd.notification.integrationTests.** verify
