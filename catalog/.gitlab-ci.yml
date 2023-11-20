@@ -57,22 +57,4 @@ sonarqube-check:
   script:
     - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.binaries=catalog/ -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.coverage.jacoco.xmlReportPaths=catalog/target/reports/jacoco.xml
   allow_failure: true
-  only:
-    - init-pipeline
 
-package-to-dockerHub:
-  image: docker:latest
-  stage: package
-  services:
-    - docker:dind
-  variables:
-    DOCKER_TLS_CERTDIR: "/certs"
-  before_script:
-    - docker login -u $DOCKER_USER -p $DOCKER_PWD docker.io
-  script:
-    - docker build --build-arg IMAGE_TAG=$IMAGE_TAG -t grupoa1/grupoa1:$IMAGE_TAG ./catalog
-    - docker push grupoa1/grupoa1:$IMAGE_TAG
-  allow_failure: true
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-      when: always
