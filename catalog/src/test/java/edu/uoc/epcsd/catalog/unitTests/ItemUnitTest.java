@@ -1,4 +1,4 @@
-package edu.uoc.epcsd.catalog.unitTests;
+package edu.uoc.epcsd.catalog;
 
 import edu.uoc.epcsd.catalog.domain.Item;
 import edu.uoc.epcsd.catalog.domain.ItemStatus;

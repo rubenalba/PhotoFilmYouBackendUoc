@@ -1,4 +1,4 @@
-package edu.uoc.epcsd.catalog.unitTests;
+package edu.uoc.epcsd.catalog;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
