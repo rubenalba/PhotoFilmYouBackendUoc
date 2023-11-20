@@ -35,9 +35,11 @@ integration-test:
     - maven:latest
   before_script:
     - mvn -f notification/ clean install
+    - echo "$CI_JOB_TOKEN" | docker login -u $DOCKER_USER -p $DOCKER_PWD
     - docker-compose -f notification/stack.yml up -d
     - sleep 10  # Ajustado para dar tiempo a que los servicios Docker inicien completamente
     - docker-compose -f notification/stack.yml ps  # Imprimir los logs de los servicios
+
   script:
     - mvn -f notification/ verify
   allow_failure: true
