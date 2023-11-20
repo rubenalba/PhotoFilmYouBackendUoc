@@ -1,4 +1,4 @@
-package edu.uoc.epcsd.catalog;
+package edu.uoc.epcsd.catalog.integrationTests;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

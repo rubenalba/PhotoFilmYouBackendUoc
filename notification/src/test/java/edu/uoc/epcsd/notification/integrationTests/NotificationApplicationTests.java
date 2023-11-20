@@ -1,4 +1,4 @@
-package edu.uoc.epcsd.notification;
+package edu.uoc.epcsd.notification.integrationTests;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

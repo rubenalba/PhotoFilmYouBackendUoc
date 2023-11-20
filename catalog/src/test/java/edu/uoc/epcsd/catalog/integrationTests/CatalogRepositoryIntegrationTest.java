@@ -1,4 +1,4 @@
-package edu.uoc.epcsd.catalog;
+package edu.uoc.epcsd.catalog.integrationTests;
 
 import edu.uoc.epcsd.catalog.domain.Category;
 import edu.uoc.epcsd.catalog.domain.repository.CategoryRepository;
