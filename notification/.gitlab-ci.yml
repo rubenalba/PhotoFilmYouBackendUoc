@@ -37,7 +37,7 @@ integration-test:
     - mvn -f notification/ clean install
     - docker compose -f stack.yml up -d
   script:
-    - mvn -f notification/ -Dtest=edu.uoc.epcsd.notification.integrationTests.** verify
+    - mvn -f notification/ clean -Dtest=edu.uoc.epcsd.notification.integrationTests.** verify
   allow_failure: true
 
 
