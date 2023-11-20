@@ -56,7 +56,8 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectName="PDS_2023_A1_BACKEND" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.binaries=./catalog/ -Pcoverage
+    - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_BACKEND" -Dsonar.projectName="PDS_2023_A1_BACKEND" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.binaries=./catalog/ -Dsonar.coverage.jacoco.xmlReportPaths=build/reports/jacoco/test/jacocoTestReport.xml
+
   allow_failure: true
 
 package-to-dockerHub:
