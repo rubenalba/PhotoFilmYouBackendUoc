@@ -36,7 +36,7 @@ integration-test:
   before_script:
     - docker compose -f stack.yml up -d
   script:
-    - mvn -f catalog/ verify
+    - mvn -f catalog/ clean verify
   artifacts:
     paths:
       - catalog/target/test_report/integrationTests/
