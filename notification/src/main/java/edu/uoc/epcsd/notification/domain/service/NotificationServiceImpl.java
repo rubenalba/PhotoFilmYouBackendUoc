@@ -33,7 +33,7 @@ public class NotificationServiceImpl implements NotificationService {
 
         GetUserResponse[] usersToAlert = new RestTemplate().getForEntity(userServiceUrl, GetUserResponse[].class, productMessage.getProductId(), LocalDate.now()).getBody();
         System.out.println("Sending an email to user");  
-         
+        // sendEmail("a1pruebas@yopmail.com", "¡¡¡Aviso!!! disponibilidad de tu producto", "prueba test"); 
         for (GetUserResponse user : usersToAlert) {
             log.info("Sending an email to user " + user.getFullName() + " at \"" + user.getEmail() + "\" to notify new units available on product \"" + product.getName() + "\".");  
             String cuerpo = "Sending an email to user " + user.getFullName() + " at \"" + user.getEmail() + "\" to notify new units available on product \"" + product.getName() + "\".";
@@ -44,11 +44,9 @@ public class NotificationServiceImpl implements NotificationService {
    
 
         public static void sendEmail(String to, String subject, String body) {
-            final String username = "grupoa1pds@gmail.com";
-            final String password = "yvzu zypt vvxn qaln";
+            final String username = System.getenv("EMAIL_USERNAME");
+            final String password = System.getenv("EMAIL_PASSWORD");
             
-            
-
             Properties prop = new Properties();
             prop.put("mail.smtp.host", "smtp.gmail.com");
             prop.put("mail.smtp.port", "587");
