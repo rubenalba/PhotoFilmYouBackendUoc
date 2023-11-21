@@ -32,7 +32,7 @@ integration-test:
   services:
     - docker:dind
   before_script:
-    - apt-get update && apt-get install -y adoptopenjdk/maven-openjdk11
+    - apt update && apt install -y adoptopenjdk/maven-openjdk11
     - docker-compose -f stack.yml up -d
   script:
     - mvn -f catalog/ -Dtest=edu.uoc.epcsd.catalog.integrationTests.** verify
