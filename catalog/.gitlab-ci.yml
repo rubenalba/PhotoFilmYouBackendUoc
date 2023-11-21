@@ -31,8 +31,8 @@ integration-test:
   stage: test
   services:
     - docker:dind
+    - adoptopenjdk/maven-openjdk11:latest
   before_script:
-    - apk update && apk install adoptopenjdk/maven-openjdk11
     - docker-compose -f stack.yml up -d
   script:
     - mvn -f catalog/ -Dtest=edu.uoc.epcsd.catalog.integrationTests.** verify
