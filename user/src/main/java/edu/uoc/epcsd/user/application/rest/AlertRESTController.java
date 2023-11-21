@@ -20,7 +20,7 @@ import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
 
-@CrossOrigin(origins = "*") // Esto permite solicitudes desde cualquier origen
+//@CrossOrigin(origins = "*") // Esto permite solicitudes desde cualquier origen
 @Log4j2
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @RestController
