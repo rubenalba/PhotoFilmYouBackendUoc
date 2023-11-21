@@ -27,11 +27,13 @@ unit-test:
   allow_failure: true
 
 integration-test:
-  image: adoptopenjdk/maven-openjdk11:latest
+  image: docker:latest
   stage: test
+  services:
+    - docker:dind
   before_script:
-    - apt-get update && apt-get install -y docker-compose
-    - docker-compose -f docker-compose.yml up -d
+    - apt-get update && apt-get install -y adoptopenjdk/maven-openjdk11
+    - docker-compose -f stack.yml up -d
   script:
     - mvn -f catalog/ -Dtest=edu.uoc.epcsd.catalog.integrationTests.** verify
   artifacts:
