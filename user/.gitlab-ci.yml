@@ -23,17 +23,15 @@ unit-test:
     - mvn -f user/ clean -Dtest=edu.uoc.epcsd.user.unitTests.** test
   artifacts:
     paths:
-      - target/test_report/unit-test/
+      - user/target/test_report/unit-test/
   allow_failure: true
-
-
 
 integration-test:
   image: maven:3-openjdk-11
   stage: test
   script:
-    - cd notification
-    - mvn clean verify -Dtest=edu.uoc.epcsd.notification.integrationTests.**
+    - cd user
+    - mvn clean verify -Dtest=edu.uoc.epcsd.user.integrationTests.**
   allow_failure: true
 
 sonarqube-check:
@@ -50,6 +48,6 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.binaries=catalog/target/ -Dsonar.sources=catalog/src/main -Dsonar.tests=catalog/src/test -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.coverage.jacoco.xmlReportPaths=catalog/target/reports/jacoco.xml
+    - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_USER" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.binaries=user/target/ -Dsonar.sources=user/src/main -Dsonar.tests=user/src/test -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.coverage.jacoco.xmlReportPaths=user/target/reports/jacoco.xml
   allow_failure: true
 

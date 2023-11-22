@@ -30,8 +30,8 @@ integration-test:
   image: maven:3-openjdk-11
   stage: test
   script:
-    - cd notification
-    - mvn clean verify -Dtest=edu.uoc.epcsd.notification.integrationTests.**
+    - cd catalog
+    - mvn clean verify -Dtest=edu.uoc.epcsd.catalog.integrationTests.**
   allow_failure: true
 
 sonarqube-check:
