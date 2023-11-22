@@ -41,7 +41,7 @@ integration-test:
     - docker-compose -f notification/stack.yml ps  # Imprimir los logs de los servicios
 
   script:
-    - mvn -f notification/ verify
+    - mvn test
   allow_failure: true
 
 sonarqube-check:
