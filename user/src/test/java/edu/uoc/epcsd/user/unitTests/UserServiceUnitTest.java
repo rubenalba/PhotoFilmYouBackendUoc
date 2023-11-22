@@ -21,14 +21,14 @@ import edu.uoc.epcsd.user.domain.repository.UserRepository;
 
 public class UserServiceUnitTest {
 
-    @Mock
-    private UserRepository userRepository;
-
-    @InjectMocks
-    private USerServiceImplt userService;
-
-    @BeforeEach
-    public void setUp() {
-        MockitoAnnotations.openMocks(this);
-    }
+//    @Mock
+//    private UserRepository userRepository;
+//
+////    @InjectMocks
+////    private UserServiceImplt userService;
+//
+//    @BeforeEach
+//    public void setUp() {
+//        MockitoAnnotations.openMocks(this);
+//    }
 }
