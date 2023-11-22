@@ -1,4 +1,4 @@
-package edu.uoc.epcsd.notification.application.kafka;
+package edu.uoc.epcsd.notification.infrastructure.kafka;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
