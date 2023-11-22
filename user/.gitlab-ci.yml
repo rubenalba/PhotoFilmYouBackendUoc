@@ -20,10 +20,10 @@ unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: test
   script:
-    - mvn -f user/ clean -Dtest=edu.uoc.epcsd.user.unitTests.** test
+    - mvn -f user/ clean test
   artifacts:
     paths:
-      - user/target/test_report/unit-test/
+      - user/target/surefire-reports/
   allow_failure: true
 
 integration-test:
