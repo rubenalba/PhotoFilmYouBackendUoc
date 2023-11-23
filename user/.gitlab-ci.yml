@@ -56,7 +56,7 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - mvn -f catalog/ clean verify sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_USER" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.sources=user/src/main -Dsonar.tests=user/src/test -Dsonar.core.codeCoveragePlugin=jacoco -PCoverage
+    - mvn -f catalog/ clean verify sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_USER" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.sources=user/src/main -Dsonar.tests=user/src/test -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home
   allow_failure: true
   only:
     - main
