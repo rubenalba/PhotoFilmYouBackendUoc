@@ -1,4 +1,4 @@
-# Dockerfile 3 estados: build -> test -> production
+# Dockerfile 3 stages: build -> test -> production
 
 # Stage: build
 # Usa una imagen base de Java
@@ -25,7 +25,7 @@ RUN mvn clean package -Dmaven.test.skip
 FROM build as test
 
 # Ejecuta los tests
-RUN mvn clean -Dtest=edu.uoc.epcsd.catalog.unitTests.** test
+RUN mvn clean -Dtest=edu.uoc.epcsd.catalog.integrationTests.** test
 
 # Stage: production / run
 FROM eclipse-temurin:17-jre-jammy as production
