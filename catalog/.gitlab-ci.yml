@@ -32,6 +32,7 @@ integration-test:
   services:
     - docker:dind
   before_script:
+    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./catalog
     - docker-compose -f stack.yml up -d
   script:
     - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test ./catalog
@@ -58,7 +59,7 @@ sonarqube-check:
     - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.binaries=catalog/target/ -Dsonar.sources=catalog/src/main -Dsonar.tests=catalog/src/test -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.coverage.jacoco.xmlReportPaths=catalog/target/reports/jacoco.xml
   allow_failure: true
   only:
-    - main
+    - init-pipeline
 
 package-to-dockerHub:
   image: docker:latest
