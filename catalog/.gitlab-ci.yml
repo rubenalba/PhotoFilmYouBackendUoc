@@ -15,7 +15,7 @@ build-job:
   artifacts:
     paths:
       - ./*
-    allow_failure: true
+  allow_failure: true
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
