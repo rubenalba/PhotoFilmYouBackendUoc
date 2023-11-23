@@ -109,7 +109,7 @@
                         <phase>initialize</phase>
                         <configuration>
                             <target>
-                                <mkdir dir="catalog/target" />
+                                <mkdir dir="./target" />
                             </target>
                         </configuration>
                         <goals>

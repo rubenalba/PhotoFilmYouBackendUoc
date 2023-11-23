@@ -14,7 +14,7 @@ build-job:
     - mvn -f catalog/ clean package -Dmaven.test.skip
   artifacts:
     paths:
-      - ./catalog/target/*
+      - ./*
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
@@ -23,7 +23,7 @@ unit-test:
     - mvn -f catalog/ clean -Dtest=edu.uoc.epcsd.catalog.unitTests.** test
   artifacts:
     paths:
-      - ./catalog/target/test_report/unitTests/
+      - ./*
   allow_failure: true
 
 integration-test:
@@ -37,7 +37,7 @@ integration-test:
     - docker build --build-arg IMAGE_TAG=$IMAGE_TAG -t grupoa1/grupoa1:$IMAGE_TAG --target test ./catalog
   artifacts:
     paths:
-      - ./catalog/target/test_report/integrationTests/
+      - ./*
   allow_failure: true
 
 sonarqube-check:
@@ -64,12 +64,12 @@ package-to-dockerHub:
   stage: package
   services:
     - docker:dind
+  dependencies:
+    - integration-test
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   before_script:
     - docker login -u $DOCKER_USER -p $DOCKER_PWD docker.io
-  dependencies:
-    - integration-test
   script:
     - docker push grupoa1/grupoa1:$IMAGE_TAG
   allow_failure: true
