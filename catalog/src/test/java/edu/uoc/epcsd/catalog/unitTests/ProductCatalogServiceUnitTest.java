@@ -33,8 +33,8 @@ public class ProductCatalogServiceUnitTest {
 	}
 
 	@Test
-	public void testGetAllProducts() {
-		// Simular los datos de prueba
+	public void testFindAllProducts() {
+		// Simulate new products
 		List<Product> productList = new ArrayList<>();
 		Product producto = new Product();
 		producto.setId(1L);
@@ -48,49 +48,49 @@ public class ProductCatalogServiceUnitTest {
 		producto2.setDescription("Description 2");
 		productList.add(producto2);
 
-		// Simular el comportamiento del repositorio
+		// Simulate repository to return created 2 products
 		when(productCatalogRepository.findAllProducts()).thenReturn(productList);
 
-		// Llamar al método que se va a probar
+		// Call service method
 		List<Product> result = productCatalogService.findAllProducts();
 
-		// Verificar el resultado
+		// Verify result of service with simulated repository
 		assertEquals(2, result.size());
 		assertEquals("Product 1", result.get(0).getName());
 		assertEquals("Description 2", result.get(1).getDescription());
 	}
 
 	@Test
-	public void testGetProductById() {
-		// Simular el ID del producto
+	public void testFindProductById() {
+		// Simulate ID of new product
 		long productId = 1L;
 
-		// Simular el producto de prueba
+		// Simulate new product
 		Product product = new Product();
 		product.setId(productId);
 		product.setName("Product 1");
 		product.setDescription("Description 1");
 
-		// Simular el comportamiento del repositorio
+		// Simulate repository to retun created product
 		when(productCatalogRepository.findProductById(productId)).thenReturn(Optional.of(product));
 
-		// Llamar al método que se va a probar
+		// Call service method
 		Optional<Product> result = productCatalogService.findProductById(productId);
 
-		// Verificar el resultado
+		// Verify result of service with simulated repository
 		assertEquals("Product 1", result.get().getName());
 		assertEquals("Description 1", result.get().getDescription());
 	}
 
 	@Test
-	public void testGetProductByIdNonexistent() {
-		// Simular el ID del producto inexistente
+	public void testFindProductByIdNonexistent() {
+		// Simulate ID of nonexistent product
 		long productId = 3L;
 
-		// Simular el comportamiento del repositorio
+		// Simulate repository
 		when(productCatalogRepository.findProductById(productId)).thenReturn(Optional.empty());
 
-		// Verificar que se lanza una excepción al buscar un producto inexistente
+		// Verify exception is thrown
 		/*assertThrows(IllegalArgumentException.class, () -> {
 			productCatalogService.findProductById(productId);
 		});*/

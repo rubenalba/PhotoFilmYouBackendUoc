@@ -48,22 +48,22 @@ public class CategoryControllerUnitTest {
 
 	@Test
 	public void testFindAllCategories() throws Exception {
-		// Simular el comportamiento del CategoryService
+		// Simulate repository
 		when(categoryService.findAllCategories()).thenReturn(categories);
 
-		// Realizar la solicitud GET a /categories y verificar la respuesta
+		// Make GET request to /categories and verify response
 		MvcResult result = mockMvc.perform(get("/categories"))
 				.andExpect(status().isOk())
 				.andExpect(content().contentType(MediaType.APPLICATION_JSON))
 				.andExpect(jsonPath("$", hasSize(2)))
 				.andReturn();
 
-		// Convertir la respuesta JSON a una lista de objetos Category
+		// Transform JSON response to a list of Category objects
 		ObjectMapper mapper = new ObjectMapper();
 		List<Category> actual = mapper.readValue(result.getResponse().getContentAsString(),
 				new TypeReference<List<Category>>() {});
 
-		// Verificar que la lista devuelta por el controlador es igual a la lista simulada
+		// Verify the result with simulated categories
 		assertTrue(actual.containsAll(categories));
 		assertTrue(categories.containsAll(actual));
 	}
