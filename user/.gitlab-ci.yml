@@ -14,7 +14,7 @@ build-job:
     - mvn -f user/ clean package -Dmaven.test.skip
   artifacts:
     paths:
-      - user/target/*
+      - ./*
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
@@ -23,24 +23,24 @@ unit-test:
     - mvn -f user/ clean -Dtest=edu.uoc.epcsd.user.unitTests.** test
   artifacts:
     paths:
-      - target/test_report/unit-test/
+      - ./*
   allow_failure: true
-  #only:
-   # - "main"
+
 
 integration-test:
   image: docker:latest
   stage: test
   services:
     - docker:dind
-    - adoptopenjdk/maven-openjdk11:latest
   before_script:
-    - docker compose -f stack.yml up -d
+    - docker-compose -f stack.yml up -d
   script:
-    - mvn -f user/ -Dtest=edu.uoc.epcsd.user.integrationTests.** verify
+    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test ./user
+    - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG
+  artifacts:
+    paths:
+      - ./*
   allow_failure: true
-  #only:
-   # - "main"
 
 sonarqube-check:
   image: sonarsource/sonar-scanner-cli:latest
@@ -56,22 +56,24 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_USER" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.binaries=user/ -Dsonar.sources=user/src/ -Dsonar.tests=user/src/test -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.coverage.jacoco.xmlReportPaths=user/target/reports/jacoco.xml
+    - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_USER" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.binaries=user/ -Dsonar.sources=user/src/main -Dsonar.tests=user/src/test -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.coverage.jacoco.xmlReportPaths=user/target/reports/jacoco.xml
   allow_failure: true
   only:
-    - init-pipeline
+    - main
 
 package-to-dockerHub:
   image: docker:latest
   stage: package
   services:
     - docker:dind
+  dependencies:
+    - integration-test
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   before_script:
     - docker login -u $DOCKER_USER -p $DOCKER_PWD docker.io
   script:
-    - docker build --build-arg IMAGE_TAG=$IMAGE_TAG -t grupoa1/grupoa1:$IMAGE_TAG ./user
+    - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
   allow_failure: true
   rules:

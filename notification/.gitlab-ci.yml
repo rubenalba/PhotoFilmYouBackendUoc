@@ -14,7 +14,7 @@ build-job:
     - mvn -f notification/ clean package -Dmaven.test.skip
   artifacts:
     paths:
-      - notification/target/*
+      - ./*
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
@@ -23,24 +23,24 @@ unit-test:
     - mvn -f notification/ clean -Dtest=edu.uoc.epcsd.notification.unitTests.** test
   artifacts:
     paths:
-      - target/test_report/unit-test/
+      - ./*
   allow_failure: true
-  #only:
-   # - "main"
+
 
 integration-test:
   image: docker:latest
   stage: test
   services:
     - docker:dind
-    - adoptopenjdk/maven-openjdk11:latest
   before_script:
-    - docker compose -f stack.yml up -d
+    - docker-compose -f stack.yml up -d
   script:
-    - mvn -f notification/ -Dtest=edu.uoc.epcsd.notification.integrationTests.** verify
+    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test ./notification
+    - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG
+  artifacts:
+    paths:
+      - ./*
   allow_failure: true
-  #only:
-   # - "main"
 
 sonarqube-check:
   image: sonarsource/sonar-scanner-cli:latest
@@ -66,12 +66,14 @@ package-to-dockerHub:
   stage: package
   services:
     - docker:dind
+  dependencies:
+    - integration-test
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   before_script:
     - docker login -u $DOCKER_USER -p $DOCKER_PWD docker.io
   script:
-    - docker build --build-arg IMAGE_TAG=$IMAGE_TAG -t grupoa1/grupoa1:$IMAGE_TAG ./notification
+    - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
   allow_failure: true
   rules:

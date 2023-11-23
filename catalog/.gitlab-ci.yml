@@ -34,7 +34,7 @@ integration-test:
   before_script:
     - docker-compose -f stack.yml up -d
   script:
-    - docker build --build-arg IMAGE_TAG=$IMAGE_TAG -t grupoa1/grupoa1:$IMAGE_TAG --target test ./catalog
+    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test ./catalog
     - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG
   artifacts:
     paths:
