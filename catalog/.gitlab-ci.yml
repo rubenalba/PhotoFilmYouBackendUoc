@@ -31,11 +31,10 @@ integration-test:
   stage: test
   services:
     - docker:dind
-    - adoptopenjdk/maven-openjdk11:latest
   before_script:
     - docker-compose -f stack.yml up -d
   script:
-    - mvn -f catalog/ -Dtest=edu.uoc.epcsd.catalog.integrationTests.** verify
+    - docker build --build-arg IMAGE_TAG=$IMAGE_TAG -t grupoa1/grupoa1:$IMAGE_TAG --target test ./catalog
   artifacts:
     paths:
       - catalog/target/test_report/integrationTests/
@@ -69,10 +68,13 @@ package-to-dockerHub:
     DOCKER_TLS_CERTDIR: "/certs"
   before_script:
     - docker login -u $DOCKER_USER -p $DOCKER_PWD docker.io
+  dependencies:
+    - integration-test
   script:
-    - docker build --build-arg IMAGE_TAG=$IMAGE_TAG -t grupoa1/grupoa1:$IMAGE_TAG ./catalog
     - docker push grupoa1/grupoa1:$IMAGE_TAG
   allow_failure: true
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-      when: always
+  #rules:
+  #  - if: $CI_COMMIT_BRANCH == "main"
+   #   when: always
+  only:
+    - init-pipeline
