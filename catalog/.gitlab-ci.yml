@@ -35,6 +35,7 @@ integration-test:
     - docker-compose -f stack.yml up -d
   script:
     - docker build --build-arg IMAGE_TAG=$IMAGE_TAG -t grupoa1/grupoa1:$IMAGE_TAG --target test ./catalog
+    - docker save grupoa1/grupoa1:$IMAGE_TAG
   artifacts:
     paths:
       - ./*
@@ -71,7 +72,7 @@ package-to-dockerHub:
   before_script:
     - docker login -u $DOCKER_USER -p $DOCKER_PWD docker.io
   script:
-    - docker push grupoa1/grupoa1:$IMAGE_TAG
+    - docker push $IMAGE_TAG
   allow_failure: true
   #rules:
   #  - if: $CI_COMMIT_BRANCH == "main"
