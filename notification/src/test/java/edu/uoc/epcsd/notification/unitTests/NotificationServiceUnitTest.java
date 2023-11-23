@@ -13,7 +13,6 @@ import edu.uoc.epcsd.notification.domain.service.NotificationService;
 import edu.uoc.epcsd.notification.domain.service.NotificationServiceImpl;
 import edu.uoc.epcsd.notification.application.rest.dtos.GetProductResponse;
 import edu.uoc.epcsd.notification.application.rest.dtos.GetUserResponse;
-import edu.uoc.epcsd.user.domain.User;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
