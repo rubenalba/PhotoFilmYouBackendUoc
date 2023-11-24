@@ -33,6 +33,7 @@ integration-test:
   services:
     - docker:dind
   before_script:
+    - docker-compose down
     - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./catalog
     - docker-compose -f stack.yml up -d
   script:
