@@ -1,4 +1,4 @@
-# Dockerfile 3 stages: build -> test -> production
+# Dockerfile 3 stages: build -> test -> production/run
 
 # Stage: build
 # Usa una imagen base de Java
