@@ -15,6 +15,7 @@ build-job:
   artifacts:
     paths:
       - ./*
+    expire_in: 1 days
   allow_failure: true
 
 unit-test:
@@ -25,7 +26,10 @@ unit-test:
   artifacts:
     paths:
       - ./*
+    expire_in: 1 days
   allow_failure: true
+  only:
+    - init-pipeline
 
 integration-test:
   image: docker:latest
@@ -42,6 +46,7 @@ integration-test:
   artifacts:
     paths:
       - ./*
+    expire_in: 1 days
   allow_failure: true
   only:
     - init-pipeline
@@ -70,7 +75,6 @@ package-to-dockerHub:
   stage: package
   services:
     - docker:dind
-    - postgres
   dependencies:
     - integration-test
   variables:
