@@ -10,7 +10,7 @@ WORKDIR /app/catalog
 COPY pom.xml ./
 
 # Descargar dependencias
-RUN mvn dependency:resolve
+RUN mvn -B dependency:resolve
 
 # Copia el archivo JAR de la aplicación a la imagen
 COPY ./src ./src

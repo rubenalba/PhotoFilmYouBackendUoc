@@ -20,7 +20,7 @@ unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: test
   script:
-    - mvn -f notification/ clean -Dtest=edu.uoc.epcsd.notification.unitTests.** test
+    - mvn -f notification/ clean test -Dtest=edu.uoc.epcsd.notification.unitTests.** -DfailIfNoTests=false
   artifacts:
     paths:
       - ./*
