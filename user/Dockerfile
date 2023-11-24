@@ -16,13 +16,13 @@ RUN mvn -B dependency:resolve
 COPY ./src ./src
 
 # Compilación sin tests
-RUN mvn clean package -Dmaven.test.skip
+RUN mvn package -Dmaven.test.skip
 
 # Stage: test
 FROM build as test
 
 # Ejecuta los tests
-RUN mvn clean test -Dtest=edu.uoc.epcsd.user.integrationTests.** -DfailIfNoTests=false
+RUN mvn verify -Dtest=edu.uoc.epcsd.user.integrationTests.** -DfailIfNoTests=false -Pcoverage
 
 # Stage: production / run
 FROM eclipse-temurin:17-jre-jammy as production
