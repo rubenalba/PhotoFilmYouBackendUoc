@@ -15,6 +15,7 @@ build-job:
   artifacts:
     paths:
       - ./*
+    expire_in: 2 hours
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
@@ -24,6 +25,7 @@ unit-test:
   artifacts:
     paths:
       - ./*
+    expire_in: 2 hours
   allow_failure: true
 
 
@@ -33,14 +35,20 @@ integration-test:
   services:
     - docker:dind
   before_script:
+    - docker-compose down
+    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./user
     - docker-compose -f stack.yml up -d
   script:
-    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test ./user
+    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test --network=host ./user
     - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG
   artifacts:
     paths:
       - ./*
+    expire_in: 2 hours
   allow_failure: true
+  only:
+    - init-pipeline
+
 
 sonarqube-check:
   image: maven:3.9.3-eclipse-temurin-17
