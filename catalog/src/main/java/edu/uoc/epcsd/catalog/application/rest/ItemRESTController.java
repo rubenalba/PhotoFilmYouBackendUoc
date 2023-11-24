@@ -19,7 +19,6 @@ import javax.validation.constraints.NotNull;
 import java.net.URI;
 import java.util.List;
 
-//@CrossOrigin(origins = "*") // Esto permite solicitudes desde cualquier origen
 @Log4j2
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @RestController
