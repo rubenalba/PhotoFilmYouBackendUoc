@@ -22,7 +22,7 @@ RUN mvn clean package -Dmaven.test.skip
 FROM build as test
 
 # Ejecuta los tests
-RUN mvn clean test -Dtest=edu.uoc.epcsd.notification.integrationTests.** -DfailIfNoTests=false
+RUN mvn clean verify -Dtest=edu.uoc.epcsd.notification.integrationTests.** -DfailIfNoTests=false
 
 # Stage: production / run
 FROM eclipse-temurin:17-jre-jammy as production

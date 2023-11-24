@@ -28,8 +28,7 @@ unit-test:
       - ./*
     expire_in: 2 hours
   allow_failure: true
-  only:
-    - init-pipeline
+
 
 integration-test:
   image: docker:latest
@@ -48,8 +47,7 @@ integration-test:
       - ./*
     expire_in: 2 hours
   allow_failure: true
-  only:
-    - init-pipeline
+
 
 sonarqube-check:
   image: maven:3.9.3-eclipse-temurin-17
@@ -68,7 +66,7 @@ sonarqube-check:
     - mvn -f catalog/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Pcoverage
   allow_failure: true
   only:
-    - init-pipeline
+    - main
 
 package-to-dockerHub:
   image: docker:latest
@@ -85,8 +83,6 @@ package-to-dockerHub:
     - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
   allow_failure: true
-  #rules:
-   # - if: $CI_COMMIT_BRANCH == "main"
-    #  when: always
-  only:
-    - init-pipeline
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: always
