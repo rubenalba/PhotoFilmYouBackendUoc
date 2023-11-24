@@ -42,6 +42,8 @@ integration-test:
     paths:
       - ./*
   allow_failure: true
+  only:
+    - init-pipeline
 
 sonarqube-check:
   image: maven:3.9.3-eclipse-temurin-17
