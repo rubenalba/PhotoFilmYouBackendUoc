@@ -15,6 +15,7 @@ build-job:
   artifacts:
     paths:
       - ./*
+    expire_in: 2 hours
 
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
@@ -24,6 +25,7 @@ unit-test:
   artifacts:
     paths:
       - ./*
+    expire_in: 2 hours
   allow_failure: true
 
 
@@ -33,14 +35,20 @@ integration-test:
   services:
     - docker:dind
   before_script:
+    - docker-compose down
+    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./notification
     - docker-compose -f stack.yml up -d
   script:
-    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test ./notification
+    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test --network=host ./notification
     - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG
   artifacts:
     paths:
       - ./*
+    expire_in: 2 hours
   allow_failure: true
+  only:
+    - init-pipeline
+
 
 sonarqube-check:
   image: maven:3.9.3-eclipse-temurin-17
@@ -56,7 +64,7 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - mvn -f notification/ clean verify sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_NOTIFICATION" -Dsonar.projectName="PDS_2023_A1_NOTIFICATION" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.sources=./src/main -Dsonar.tests=./src/test -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home
+    - mvn -f notification/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_NOTIFICATION" -Dsonar.projectName="PDS_2023_A1_NOTIFICATION" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.sources=./src/main -Dsonar.tests=./src/test -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Pcoverage
   allow_failure: true
   only:
    - init-pipeline
