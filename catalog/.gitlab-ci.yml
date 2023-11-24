@@ -32,21 +32,11 @@ integration-test:
   stage: test
   services:
     - docker:dind
-    - postgres
-  variables:
-    DOCKER_HOST: tcp://docker:2375/
-    POSTGRES_DB: product
-    POSTGRES_USER: product
-    POSTGRES_PASSWORD: product
-    DB_PORT: 5432
-    POSTGRES_HOST_AUTH_METHOD: trust
-    SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/product
   before_script:
     - docker-compose down
-    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./catalog
     - docker-compose -f stack.yml up -d
   script:
-    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test ./catalog
+    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test --network=host ./catalog
     - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG
   artifacts:
     paths:
