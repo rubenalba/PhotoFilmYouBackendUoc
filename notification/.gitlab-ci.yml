@@ -18,7 +18,6 @@ build-job:
     expire_in: 2 hours
   allow_failure: true
 
-
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: test
@@ -26,7 +25,8 @@ unit-test:
     - mvn -f notification/ clean test -Dtest=edu.uoc.epcsd.notification.unitTests.** -DfailIfNoTests=false
   artifacts:
     paths:
-      - ./*
+      - ./notification/target/site/
+      - ./notification/target/surefire-reports/
     expire_in: 2 hours
   allow_failure: true
 
@@ -36,16 +36,20 @@ integration-test:
   stage: test
   services:
     - docker:dind
-  before_script:
+  needs:            # Esperar a que termine unit-test
+    - job: unit-test
+      artifacts: false
+  before_script:      # Crear imagen del microservicio (--target build del Dockerfile) y levantar stack
     - docker-compose down
     - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./notification
     - docker-compose -f stack.yml up -d
-  script:
-    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test --network=host ./notification
-    - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG
+  script:       # Testear el microservicio (--target test-export) y exportar los test reports
+    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./notification/ --network=host ./notification
+    - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
   artifacts:
     paths:
-      - ./*
+      - ./notification/target/*
+      - $IMAGE_TAG
     expire_in: 2 hours
   allow_failure: true
 
@@ -63,11 +67,15 @@ sonarqube-check:
     key: "${CI_JOB_NAME}"
     paths:
       - .sonar/cache
+  dependencies:
+    - build-job
+    - unit-test
+    - integration-test
   script:
-    - mvn -f notification/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_NOTIFICATION" -Dsonar.projectName="PDS_2023_A1_NOTIFICATION" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.sources=./src/main -Dsonar.tests=./src/test -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Pcoverage
+    - mvn -f notification/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_NOTIFICATION-${CI_COMMIT_BRANCH}" -Dsonar.projectName="PDS_2023_A1_NOTIFICATION" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
   allow_failure: true
   only:
-   - main
+    - init-pipeline
 
 package-to-dockerHub:
   image: docker:latest
@@ -75,7 +83,7 @@ package-to-dockerHub:
   services:
     - docker:dind
   dependencies:
-    - integration-test
+    - integration-test          # Recupera la imagen docker guardada
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   before_script:
@@ -84,6 +92,8 @@ package-to-dockerHub:
     - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
   allow_failure: true
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-      when: always
+    #rules:
+    # - if: $CI_COMMIT_BRANCH == "main"
+  #  when: always
+  only:
+    - init-pipeline

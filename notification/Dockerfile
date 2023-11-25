@@ -1,4 +1,4 @@
-# Dockerfile 3 stages: build -> test -> production
+# Dockerfile 4 stages: build -> test -> test-export -> production
 
 # Stage: build
 # Usa una imagen base de Java
@@ -22,10 +22,17 @@ RUN mvn clean package -Dmaven.test.skip
 FROM build as test
 
 # Ejecuta los tests
-RUN mvn clean verify -Dtest=edu.uoc.epcsd.notification.integrationTests.** -DfailIfNoTests=false
+RUN mvn verify -DfailIfNoTests=false
+
+# Stage: test-export    (exporta los test reports obtenidos)
+FROM scratch as test-export
+COPY --from=test /app/notification/target/site/jacoco/jacoco.xml ./target/site/jacoco-it/
+COPY --from=test /app/notification/target/surefire-reports/*.xml ./target/surefire-reports/
+COPY --from=test /app/notification/target/failsafe-reports/*.xml ./target/failsafe-reports/
 
 # Stage: production / run
 FROM eclipse-temurin:17-jre-jammy as production
+
 # Expone el puerto en el que se ejecutará la aplicación
 # EXPOSE 8080
 
@@ -33,4 +40,4 @@ FROM eclipse-temurin:17-jre-jammy as production
 COPY --from=build /app/notification/*.jar /notification.jar
 
 # Comando para iniciar la aplicación
-ENTRYPOINT ["java", "-jar", "notification.jar"]
+CMD ["java", "-jar", "notification.jar"]
