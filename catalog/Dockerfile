@@ -26,9 +26,9 @@ RUN mvn verify -DfailIfNoTests=false
 
 # Stage: test-export    (exporta los test reports obtenidos)
 FROM scratch as test-export
-COPY --from=test /app/catalog/target/site/jacoco/jacoco.xml ./target/sonar/
-COPY --from=test /app/catalog/target/surefire-reports/*.xml ./target/sonar/
-COPY --from=test /app/catalog/target/failsafe-reports/*.xml ./target/sonar/
+COPY --from=test /app/catalog/target/site/jacoco/jacoco.xml ./target/site/jacoco-it/
+COPY --from=test /app/catalog/target/surefire-reports/*.xml ./target/surefire-reports/
+COPY --from=test /app/catalog/target/failsafe-reports/*.xml ./target/failsafe-reports/
 
 # Stage: production / run
 FROM eclipse-temurin:17-jre-jammy as production
