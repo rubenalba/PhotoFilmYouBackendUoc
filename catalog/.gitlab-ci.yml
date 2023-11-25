@@ -37,7 +37,8 @@ integration-test:
   services:
     - docker:dind
   needs:
-    - unit-test
+    - job: unit-test
+      artifacts: false
   before_script:
     - docker-compose down
     - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./catalog
@@ -48,7 +49,7 @@ integration-test:
   artifacts:
     paths:
       - ./target/*
-      - ./**.tar
+      - $IMAGE_TAG
     expire_in: 2 hours
   allow_failure: true
 
@@ -70,7 +71,7 @@ sonarqube-check:
     - unit-test
     - integration-test
   script:
-    - mvn -f catalog/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG-${CI_COMMIT_BRANCH}" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Pcoverage -Dsonar.sources=./src/ -Dsonar.java.binaries=**/target/classes
+    - mvn -f catalog/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG-${CI_COMMIT_BRANCH}" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Pcoverage -Dsonar.java.binaries=**/target/classes
   allow_failure: true
   only:
     - init-pipeline
@@ -80,7 +81,7 @@ package-to-dockerHub:
   stage: package
   services:
     - docker:dind
-  needs:
+  dependencies:
     - integration-test
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
