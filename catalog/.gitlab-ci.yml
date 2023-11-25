@@ -38,17 +38,17 @@ integration-test:
     - docker:dind
   needs:
     - job: unit-test
-      artifacts: false
+      artifacts: true
   before_script:
     - docker-compose down
     - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./catalog
     - docker-compose -f stack.yml up -d
   script:
-    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./target/int/ --network=host ./catalog
+    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./catalog/target/int/ --network=host ./catalog
     - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG
   artifacts:
     paths:
-      - ./target/*
+      - ./*
       - $IMAGE_TAG
     expire_in: 2 hours
   allow_failure: true
