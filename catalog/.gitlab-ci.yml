@@ -23,10 +23,12 @@ unit-test:
   stage: test
   script:
     - mvn -f catalog/ clean test -Dtest=edu.uoc.epcsd.catalog.unitTests.** -DfailIfNoTests=false
+    - mkdir ./catalog/target/sonar/junit/
+    - cp ./catalog/target/site/jacoco/jacoco.xml  ./catalog/target/sonar/junit/jacoco.xml
+    - cp ./catalog//target/surefire-reports/*  ./catalog/target/sonar/junit/*
   artifacts:
     paths:
-      - ./catalog/target/site/jacoco/jacoco.xml
-      - ./catalog/target/surefire-reports/*
+      - ./catalog/target/sonar/junit/*
     expire_in: 2 hours
   allow_failure: true
 
@@ -48,7 +50,7 @@ integration-test:
     - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
   artifacts:
     paths:
-      - ./catalog/**
+      - ./catalog/target/*
       - $IMAGE_TAG
     expire_in: 2 hours
   allow_failure: true
@@ -68,10 +70,11 @@ sonarqube-check:
     paths:
       - .sonar/cache
   dependencies:
+    - build-job
     - unit-test
     - integration-test
   script:
-    - mvn -f catalog/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG-${CI_COMMIT_BRANCH}" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
+    - mvn -f catalog/ sonar:sonar -Dmaven.test.skip -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG-${CI_COMMIT_BRANCH}" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
   allow_failure: true
   only:
     - init-pipeline

@@ -22,12 +22,13 @@ RUN mvn clean package -Dmaven.test.skip
 FROM build as test
 
 # Ejecuta los tests
-RUN mvn clean test -Dtest=edu.uoc.epcsd.catalog.integrationTests.**  -DfailIfNoTests=false
+RUN mvn clean verify -DfailIfNoTests=false
 
 # Stage: test-export    (exporta los test reports obtenidos)
 FROM scratch as test-export
 COPY --from=test /app/catalog/target/site/jacoco/jacoco.xml ./target/sonar/jacoco.xml
 COPY --from=test /app/catalog/target/surefire-reports/*.xml ./target/sonar/surefire-reports/*
+COPY --from=test /app/catalog/target/failsafe-reports/*.xml ./target/sonar/failsafe-reports/*
 
 # Stage: production / run
 FROM eclipse-temurin:17-jre-jammy as production
