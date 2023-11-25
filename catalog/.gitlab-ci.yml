@@ -23,7 +23,7 @@ unit-test:
   stage: test
   script:
     - mvn -f catalog/ clean test -Dtest=edu.uoc.epcsd.catalog.unitTests.** -DfailIfNoTests=false
-    - mkdir ./catalog/target/sonar/junit/
+    - ln -s ./catalog/target/sonar/junit/
     - cp ./catalog/target/site/jacoco/jacoco.xml  ./catalog/target/sonar/junit/jacoco.xml
     - cp ./catalog//target/surefire-reports/*  ./catalog/target/sonar/junit/*
   artifacts:
