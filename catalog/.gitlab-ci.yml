@@ -44,11 +44,12 @@ integration-test:
     - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./catalog
     - docker-compose -f stack.yml up -d
   script:
-    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test --output ./ --network=host ./catalog
+    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./catalog/target/ --network=host ./catalog
     - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG
   artifacts:
     paths:
       - ./*
+      - $IMAGE_TAG
     expire_in: 2 hours
   allow_failure: true
 
@@ -69,8 +70,10 @@ sonarqube-check:
   needs:
     - job: integration-test
       artifacts: true
+    - job: build
+      artifacts: true
   script:
-    - mvn -f catalog/ sonar:sonar -Dmaven.test.skip -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG-${CI_COMMIT_BRANCH}" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
+    - mvn -f catalog/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG-${CI_COMMIT_BRANCH}" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
   allow_failure: true
   only:
     - init-pipeline
