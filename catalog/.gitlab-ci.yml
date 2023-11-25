@@ -44,11 +44,11 @@ integration-test:
     - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./catalog
     - docker-compose -f stack.yml up -d
   script:       # Testear el microservicio (--target test-export) y exportar los test reports
-    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./catalog/target/sonar/ --network=host ./catalog
+    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./catalog/ --network=host ./catalog
     - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
   artifacts:
     paths:
-      - ./catalog/target/sonar/**
+      - ./catalog/**
       - $IMAGE_TAG
     expire_in: 2 hours
   allow_failure: true
