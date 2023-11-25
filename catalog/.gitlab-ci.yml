@@ -24,8 +24,9 @@ unit-test:
   script:
     - mvn -f catalog/ clean test -Dtest=edu.uoc.epcsd.catalog.unitTests.** -DfailIfNoTests=false
     - ln -s ./catalog/target/sonar/junit/
-    - cp ./catalog/target/site/jacoco/jacoco.xml  ./catalog/target/sonar/junit/jacoco.xml
-    - cp ./catalog//target/surefire-reports/*  ./catalog/target/sonar/junit/*
+    - cd ../catalog
+    - cp /target/site/jacoco/jacoco.xml  /target/sonar/junit/jacoco.xml
+    - cp /target/surefire-reports/*  /target/sonar/junit/*
   artifacts:
     paths:
       - ./catalog/target/sonar/junit/*
