@@ -7,8 +7,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -42,6 +44,11 @@ public class AlertServiceImpl implements AlertService {
     public List<Alert> findAlertsByUserAndInterval(Long userId, LocalDate fromDate, LocalDate toDate) {
         return alertRepository.findAlertsByUserAndInterval(userId, fromDate, toDate);
     }
+    
+    @Override
+    public List<Alert> findAlertsByUserId(Long userId) {
+        return alertRepository.findAlertsByUserId(userId);
+    }
 
     public Long createAlert(Alert alert) {
 
@@ -49,5 +56,14 @@ public class AlertServiceImpl implements AlertService {
         new RestTemplate().getForEntity(productServiceUrl, GetProductResponse.class, alert.getProductId()).getBody();
 
         return alertRepository.createAlert(alert);
+    }
+    
+    public void deleteAlert(Long id) {
+        // Verificar si la alerta existe antes de intentar eliminarla
+        if (alertRepository.findAlertById(id) != null) {
+            alertRepository.deleteAlertById(id);
+        } else {
+        	throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Alerta no encontrada");
+        }
     }
 }

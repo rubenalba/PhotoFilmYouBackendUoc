@@ -27,6 +27,7 @@ public class UserRESTController {
 
     private final UserService userService;
 
+    
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public List<User> getAllUsers() {
@@ -35,6 +36,7 @@ public class UserRESTController {
         return userService.findAllUsers();
     }
 
+    
     @GetMapping("/{userId}")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<GetUserResponse> getUserById(@PathVariable @NotNull Long userId) {
@@ -44,6 +46,7 @@ public class UserRESTController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+   
     @GetMapping("/toAlert")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<GetUserResponse[]> getUsersToAlert(@RequestParam @NotNull Long productId, @RequestParam @NotNull @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate availableOnDate) {
@@ -52,6 +55,7 @@ public class UserRESTController {
         return ResponseEntity.ok().body(userService.getUsersToAlert(productId, availableOnDate).stream().map(user -> GetUserResponse.fromDomain(user)).toArray(GetUserResponse[]::new));
     }
 
+    
     @PostMapping
     public ResponseEntity<Long> createUser(@RequestBody @Valid CreateUserRequest createUserRequest) {
         log.trace("createUser");
@@ -71,6 +75,7 @@ public class UserRESTController {
         return ResponseEntity.created(uri).body(userId);
     }
     
+    
     @PostMapping("/authenticate")
     public ResponseEntity<String> authenticateUser(@RequestParam @NotNull String username, @RequestParam @NotNull String password) {
         log.trace("authenticateUser");
@@ -88,6 +93,7 @@ public class UserRESTController {
         }
     }
     
+   
     @RequestMapping(value = "/logout", method = RequestMethod.POST)
     public String logout() {
         // Cierra la sesión

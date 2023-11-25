@@ -59,6 +59,20 @@ public class ProductRESTController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The specified product category " + findProductsCriteria.getCategoryId() + " does not exist.", e);
         }
     }
+    
+    @GetMapping("/searchByCId")
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<List<Product>> findProductsByCaregoryId(Long categoryId) {
+        log.trace("findProductsByCriteria");
+
+        try {
+            return ResponseEntity.ok(productService.findProductsByExample(Product.builder()                    
+                    .categoryId(categoryId)
+                    .build()));
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The specified product category " + categoryId + " does not exist.", e);
+        }
+    }
 
     @PostMapping
     public ResponseEntity<Long> createProduct(@RequestBody @NotNull @Valid CreateProductRequest createProductRequest) {
