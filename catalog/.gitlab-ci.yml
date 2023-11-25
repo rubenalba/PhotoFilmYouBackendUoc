@@ -71,7 +71,7 @@ sonarqube-check:
     - unit-test
     - integration-test
   script:
-    - mvn -f catalog/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG-${CI_COMMIT_BRANCH}" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.sources=./src/main -Dsonar.tests=./src/test -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Pcoverage
+    - mvn -f catalog/ verify sonar:sonar -Dmaven.test.skip -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG-${CI_COMMIT_BRANCH}" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Pcoverage
   allow_failure: true
   only:
     - init-pipeline
