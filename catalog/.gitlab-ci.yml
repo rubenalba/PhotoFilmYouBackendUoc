@@ -23,13 +23,10 @@ unit-test:
   stage: test
   script:
     - mvn -f catalog/ clean test -Dtest=edu.uoc.epcsd.catalog.unitTests.** -DfailIfNoTests=false
-    - ln -s /builds/UOC/pdp-pds/pds_2023_2024/pds_2023_2024_a1/photoFilmYouBackend/catalog/target/sonar/junit/
-    - cd /builds/UOC/pdp-pds/pds_2023_2024/pds_2023_2024_a1/photoFilmYouBackend/catalog/target/
-    - cp /builds/UOC/pdp-pds/pds_2023_2024/pds_2023_2024_a1/photoFilmYouBackend/catalog/target/site/jacoco/jacoco.xml  /builds/UOC/pdp-pds/pds_2023_2024/pds_2023_2024_a1/photoFilmYouBackend/catalog/target/sonar/junit/
-    - cp /builds/UOC/pdp-pds/pds_2023_2024/pds_2023_2024_a1/photoFilmYouBackend/catalog/target/surefire-reports/*  /builds/UOC/pdp-pds/pds_2023_2024/pds_2023_2024_a1/photoFilmYouBackend/catalog/target/sonar/junit/
   artifacts:
     paths:
-      - ./catalog/target/sonar/junit/*
+      - ./catalog/target/site/
+      - ./catalog/target/surefire-reports/
     expire_in: 2 hours
   allow_failure: true
 
