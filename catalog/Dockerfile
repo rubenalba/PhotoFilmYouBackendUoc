@@ -22,7 +22,7 @@ RUN mvn clean package -Dmaven.test.skip
 FROM build as test
 
 # Ejecuta los tests
-RUN mvn clean verify -DfailIfNoTests=false
+RUN mvn verify -DfailIfNoTests=false
 
 # Stage: test-export    (exporta los test reports obtenidos)
 FROM scratch as test-export
