@@ -25,7 +25,8 @@ unit-test:
     - mvn -f catalog/ clean test -Dtest=edu.uoc.epcsd.catalog.unitTests.** -DfailIfNoTests=false
   artifacts:
     paths:
-      - ./*
+      - ./target/site/jacoco.xml
+      - ./target/surefire-reports/*
     expire_in: 2 hours
   allow_failure: true
 
@@ -40,11 +41,11 @@ integration-test:
     - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./catalog
     - docker-compose -f stack.yml up -d
   script:
-    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test --network=host ./catalog
+    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./target --network=host ./catalog
     - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG
   artifacts:
     paths:
-      - ./*
+      - ./target/*
     expire_in: 2 hours
   allow_failure: true
 
@@ -63,10 +64,10 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - mvn -f catalog/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Pcoverage
+    - mvn -f catalog/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG-${CI_COMMIT_BRANCH}" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Pcoverage
   allow_failure: true
   only:
-    - main
+    - $CI_COMMIT_BRANCH
 
 package-to-dockerHub:
   image: docker:latest

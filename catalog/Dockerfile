@@ -1,4 +1,4 @@
-# Dockerfile 3 stages: build -> test -> production
+# Dockerfile 4 stages: build -> test -> test-export -> production
 
 # Stage: build
 # Usa una imagen base de Java
@@ -22,7 +22,12 @@ RUN mvn clean package -Dmaven.test.skip
 FROM build as test
 
 # Ejecuta los tests
-RUN mvn clean verify -Dtest=edu.uoc.epcsd.catalog.integrationTests.** -DfailIfNoTests=false
+RUN mvn clean test -Dtest=edu.uoc.epcsd.catalog.integrationTests.** -DfailIfNoTests=false
+
+# Stage: test-export    (exporta los test reports obtenidos)
+FROM scratch as test-export
+COPY --from=test /app/catalog/target/site/jacoco/jacoco.xml .
+COPY --from=test /app/catalog/target/surefire-reports/*.xml .
 
 # Stage: production / run
 FROM eclipse-temurin:17-jre-jammy as production
