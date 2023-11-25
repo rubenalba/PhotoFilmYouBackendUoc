@@ -48,7 +48,7 @@ integration-test:
     - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
   artifacts:
     paths:
-      - ./catalog/target/*
+      - ./sonar/catalog/target/**
       - $IMAGE_TAG
     expire_in: 2 hours
   allow_failure: true
