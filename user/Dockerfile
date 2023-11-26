@@ -39,5 +39,8 @@ FROM eclipse-temurin:17-jre-jammy as production
 # Copia el jar del estado build
 COPY --from=build /app/user/*.jar /user.jar
 
+# Levanta la aplicacion
+CMD ["mvn", "spring-boot:run"]
+
 # Comando para iniciar la aplicación
-CMD ["java", "-jar", "user.jar"]
+ENTRYPOINT ["java", "-jar", "user.jar"]

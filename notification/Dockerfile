@@ -39,5 +39,8 @@ FROM eclipse-temurin:17-jre-jammy as production
 # Copia el jar del estado build
 COPY --from=build /app/notification/*.jar /notification.jar
 
+# Levanta la aplicacion
+CMD ["mvn", "spring-boot:run"]
+
 # Comando para iniciar la aplicación
-CMD ["java", "-jar", "notification.jar"]
+ENTRYPOINT ["java", "-jar", "notification.jar"]
