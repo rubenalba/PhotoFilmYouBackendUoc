@@ -42,5 +42,5 @@ COPY --from=build /app/notification/*.jar /notification.jar
 # Levanta la aplicacion
 CMD ["mvn", "spring-boot:run"]
 
-# Comando para iniciar la aplicación
+# Comando para acceder a la aplicación
 ENTRYPOINT ["java", "-jar", "notification.jar"]

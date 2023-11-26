@@ -42,5 +42,5 @@ COPY --from=build /app/user/*.jar /user.jar
 # Levanta la aplicacion
 CMD ["mvn", "spring-boot:run"]
 
-# Comando para iniciar la aplicación
+# Comando para acceder a la aplicación
 ENTRYPOINT ["java", "-jar", "user.jar"]
