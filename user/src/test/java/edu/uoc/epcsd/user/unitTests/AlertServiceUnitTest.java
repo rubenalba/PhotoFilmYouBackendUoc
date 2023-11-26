@@ -1,96 +1,100 @@
 package edu.uoc.epcsd.user.unitTests;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
-import edu.uoc.epcsd.user.domain.service.AlertService;
-import edu.uoc.epcsd.user.domain.service.AlertServiceImpl;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+
 import edu.uoc.epcsd.user.domain.Alert;
 import edu.uoc.epcsd.user.domain.repository.AlertRepository;
+import edu.uoc.epcsd.user.domain.service.AlertService;
+import edu.uoc.epcsd.user.domain.service.AlertServiceImpl;
+
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 
 public class AlertServiceUnitTest {
-
-    @Mock
-    private AlertRepository alertRepository;
-
-    @InjectMocks
-    private AlertServiceImpl alertService;
-
-    @BeforeEach
-    public void setUp() {
-        MockitoAnnotations.openMocks(this);
-    }
+	
     @Test
-    public void testFindAllalerts() {
-        // Simulte new alerts
-        List<Alert> alertList = new ArrayList<>();
-        Alert alert1 = Alert.builder()
-                .id(1L)
-                .from(LocalDate.of(2022, 10, 10))
-                .to(LocalDate.of(2023, 10, 10))
-                .productId(1L)
-                .userId(1L)
-                .build();
-        alertList.add(alert1);
+    public void testFindAllAlerts() {
+        // Mock AlertRepository
+        AlertRepository alertRepository = mock(AlertRepository.class);
 
-        Alert alert2 = Alert.builder()
-                .id(2L)
-                .from(LocalDate.of(2022, 11, 10))
-                .to(LocalDate.of(2023, 12, 20))
-                .productId(1L)
-                .userId(2L)
-                .build();
-        alertList.add(alert2);
+        // Setup test data
+        List<Alert> mockAlerts = Arrays.asList(new Alert(), new Alert());
+        when(alertRepository.findAllAlerts()).thenReturn(mockAlerts);
 
-        // Simulate repository to return created 2 alerts
-        when(alertRepository.findAllAlerts()).thenReturn(alertList);
+        // Create AlertService with the mocked repository
+        AlertService alertService = new AlertServiceImpl(alertRepository);
 
-        // Call service method
+        // Call the method to test
         List<Alert> result = alertService.findAllAlerts();
 
-        // Verify result of service with simulated repository
-        assertEquals(2, result.size());
-        assertEquals(1L, result.get(0).getUserId());
-        assertEquals(2L, result.get(1).getUserId());
+        // Verify the result
+        assertEquals(mockAlerts, result);
+    }
+       
+    @Test
+    public void testFindAlertsByProductAndDate() {   	
+    	AlertRepository alertRepository = mock(AlertRepository.class);
+    	
+        Long productId = (long) 1;
+        LocalDate date = LocalDate.now();
+        List<Alert> mockAlerts = new ArrayList<>();
+        when(alertRepository.findAlertsByProductAndDate(
+                productId, date)).thenReturn(mockAlerts);
+        		
+        AlertService alertService = new AlertServiceImpl(alertRepository);
+        List<Alert> result = alertService.findAlertsByProductAndDate(productId, date);
+
+        assertEquals(mockAlerts, result);
+        
     }
 
     @Test
-    public void testFindAlertById() {
-        // Simulate id of alert to find
-        long alertId = 1L;
+    public void testFindAlertsByUserAndInterval() {
+    	AlertRepository alertRepository = mock(AlertRepository.class);
+    	
+        Long userId = (long) 1;
+        LocalDate fromDate = LocalDate.now();
+        LocalDate toDate = LocalDate.now().plusDays(1);
+        List<Alert> mockAlerts = new ArrayList<>();
+        when(alertRepository.findAlertsByUserAndInterval(
+        		userId, fromDate, toDate)).thenReturn(mockAlerts);
+        
+        AlertService alertService = new AlertServiceImpl(alertRepository);
+        List<Alert> result = alertService.findAlertsByUserAndInterval(userId, fromDate, toDate);
 
-        // Simulate alert to find
-        Alert alert1 = Alert.builder()
-                .id(1L)
-                .from(LocalDate.of(2022, 10, 10))
-                .to(LocalDate.of(2023, 10, 10))
-                .productId(1L)
-                .userId(1L)
-                .build();
-
-        // Simulate repository function to return created alert1
-        when(alertRepository.findAlertById(alertId)).thenReturn(Optional.of(alert1));
-
-        // Call method of service
-        Optional<Alert> result = alertService.findAlertById(alertId);
-
-        // Verify result of service with simulated repository
-        assertEquals(1L, result.get().getProductId());
-        assertEquals(LocalDate.of(2022, 10, 10).toString(), result.get().getFrom().toString());
+        assertEquals(mockAlerts, result);
     }
 
+    @Test
+    public void testDeleteAlert() {
+    	AlertRepository alertRepository = mock(AlertRepository.class);
+    	
+        Long alertId = (long) 1;
 
+        AlertService alertService = new AlertServiceImpl(alertRepository);
+        alertService.deleteAlert(alertId);
+
+        verify(alertRepository).deleteAlertById(alertId);
+    }
+
+    @Test
+    public void testFindAlertsByUserId() {
+    	AlertRepository alertRepository = mock(AlertRepository.class);
+    	
+        Long userId = (long) 1;
+        List<Alert> mockAlerts = new ArrayList<>();
+        when(alertRepository.findAlertsByUserId(userId)).thenReturn(mockAlerts);
+        
+        AlertService alertService = new AlertServiceImpl(alertRepository);
+        List<Alert> result = alertService.findAlertsByUserId(userId);
+
+        assertEquals(mockAlerts, result);
+    }
+        
 }

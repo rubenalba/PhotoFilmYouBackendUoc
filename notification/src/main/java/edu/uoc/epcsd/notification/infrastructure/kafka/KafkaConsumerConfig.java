@@ -1,4 +1,4 @@
-package edu.uoc.epcsd.notification.application.kafka;
+package edu.uoc.epcsd.notification.infrastructure.kafka;
 
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;

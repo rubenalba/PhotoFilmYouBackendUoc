@@ -1,4 +1,4 @@
-package edu.uoc.epcsd.notification.application.rest.dtos;
+package edu.uoc.epcsd.notification.infrastructure.rest.dtos;
 
 import lombok.*;
 

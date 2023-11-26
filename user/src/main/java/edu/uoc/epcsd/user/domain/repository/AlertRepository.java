@@ -18,4 +18,8 @@ public interface AlertRepository {
     List<Alert> findAlertsByUserAndInterval(Long userId, LocalDate fromDate, LocalDate toDate);
 
     Long createAlert(Alert alert);
+
+	void deleteAlertById(Long id);
+
+	List<Alert> findAlertsByUserId(Long userId);
 }
