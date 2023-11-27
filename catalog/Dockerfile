@@ -20,6 +20,7 @@ RUN mvn clean package -Dmaven.test.skip
 
 # Stage: run-mvn
 FROM build as run-mvn
+
 # Levanta la aplicacion
 CMD ["mvn", "spring-boot:run"]
 
