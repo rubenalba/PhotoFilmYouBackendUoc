@@ -1,13 +1,13 @@
-package edu.uoc.epcsd.catalog;
-
+package edu.uoc.epcsd.notification.integrationTests;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class CatalogApplicationTest {
+class NotificationApplicationTests {
 
     @Test
     void contextLoads() {
     }
+
 }
