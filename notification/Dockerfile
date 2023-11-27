@@ -1,4 +1,4 @@
-# Dockerfile 4 stages: build -> test -> test-export -> production
+# Dockerfile 5 stages: build -> run-mvn -> test -> test-export -> production
 
 # Stage: build
 # Usa una imagen base de Java
@@ -17,6 +17,12 @@ COPY ./src ./src
 
 # Compilación sin tests
 RUN mvn clean package -Dmaven.test.skip
+
+# Stage: spring-run
+FROM build as run-mvn
+
+# Levanta la aplicacion
+CMD ["mvn", "spring-boot:run"]
 
 # Stage: test
 FROM build as test
@@ -37,10 +43,7 @@ FROM eclipse-temurin:17-jre-jammy as production
 # EXPOSE 8080
 
 # Copia el jar del estado build
-COPY --from=build /app/notification/*.jar /notification.jar
-
-# Levanta la aplicacion
-CMD ["mvn", "spring-boot:run"]
+COPY --from=build /app/notification/*.jar notification.jar
 
 # Comando para acceder a la aplicación
 ENTRYPOINT ["java", "-jar", "notification.jar"]

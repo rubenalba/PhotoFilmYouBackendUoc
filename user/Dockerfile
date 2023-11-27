@@ -1,4 +1,4 @@
-# Dockerfile 4 stages: build -> test -> test-export -> production
+# Dockerfile 5 stages: build -> run-mvn -> test -> test-export -> production
 
 # Stage: build
 # Usa una imagen base de Java
@@ -17,6 +17,12 @@ COPY ./src ./src
 
 # Compilación sin tests
 RUN mvn clean package -Dmaven.test.skip
+
+# Stage: run-mvn
+FROM build as run-mvn
+
+# Levanta la aplicacion
+CMD ["mvn", "spring-boot:run"]
 
 # Stage: test
 FROM build as test
