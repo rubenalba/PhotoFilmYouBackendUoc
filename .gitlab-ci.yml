@@ -1,10 +1,6 @@
 stages:
   - microservices
 
-workflow:
-  rules:
-    - when: always
-
 microservice_catalog:
   stage: microservices
   trigger:
