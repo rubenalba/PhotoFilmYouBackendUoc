@@ -4,6 +4,11 @@ stages:
   - code-quality
   - package
 
+workflow:
+  rules:
+    - if: $CI_MERGE_REQUEST_IID
+    - if: $CI_COMMIT_BRANCH
+
 variables:
   IMAGE_TAG: "notification-0.0.0"
 

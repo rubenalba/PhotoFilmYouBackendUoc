@@ -1,6 +1,7 @@
 stages:
   - microservices
 
+
 microservice_catalog:
   stage: microservices
   trigger:
@@ -9,6 +10,9 @@ microservice_catalog:
     strategy: depend
   rules:
     - changes: [catalog/*]
+    - if: $CI_COMMIT_TAG == null
+    - when: never
+
 
 microservice_notification:
   stage: microservices
@@ -18,6 +22,8 @@ microservice_notification:
     strategy: depend
   rules:
     - changes: [notification/*]
+    - if: $CI_COMMIT_TAG == null
+    - when: never
 
 microservice_user:
   stage: microservices
@@ -27,3 +33,5 @@ microservice_user:
     strategy: depend
   rules:
     - changes: [user/*]
+    - if: $CI_COMMIT_TAG == null
+    - when: never
