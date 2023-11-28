@@ -42,8 +42,8 @@ integration-test:
     - docker-compose down
     - docker-compose up --build -d
   script:       # Testear el microservicio (--target test-export) y exportar los test reports
-    - DOCKER_BUILDKIT=1 docker build -t $IMAGE_TAG --target test-export --output ./catalog/ --network=host ./catalog
-    - docker save $IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
+    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./catalog/ --network=host ./catalog
+    - docker save catalog > $IMAGE_TAG       # Guardar imagen docker en pipeline
   artifacts:
     paths:
       - ./catalog/target/*
@@ -89,5 +89,7 @@ package-to-dockerHub:
     - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
   rules:
-    - if: $CI_COMMIT_BRANCH == "main" || '$CI_COMMIT_TITLE =~ "Merge branch" && $CI_BUILD_REF_NAME == "main"'
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: always
+    - if: $CI_COMMIT_TITLE =~ "Merge branch" &&
       when: always
