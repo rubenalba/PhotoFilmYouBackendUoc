@@ -43,7 +43,7 @@ integration-test:
     - docker-compose up --build -d
   script:       # Testear el microservicio (--target test-export) y exportar los test reports
     - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./catalog/ --network=host ./catalog
-    - docker save catalog > $IMAGE_TAG       # Guardar imagen docker en pipeline
+    - docker save -i docker.io/library/photofilmyoubackend-catalog > $IMAGE_TAG       # Guardar imagen docker en pipeline
   artifacts:
     paths:
       - ./catalog/target/*
