@@ -85,7 +85,7 @@ services:
     environment:
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       PRODUCTSERVICE_GETPRODUCTDETAILS_URL: http://catalog:18081/products/{productId}
-      USER_SERVICE_GETUSERSTOALERT_URL: http://user:18082/users/toAlert?productId={productId}&availableOnDate={availableOnDate}
+      USERSERVICE_GETUSERSTOALERT_URL: http://user:18082/users/toAlert?productId={productId}&availableOnDate={availableOnDate}
     ports:
       - "18083:18083"
     depends_on:
