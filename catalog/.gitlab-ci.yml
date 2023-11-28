@@ -4,8 +4,18 @@ stages:
   - code-quality
   - package
 
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_PIPELINE_SOURCE == "push"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
 variables:
   IMAGE_TAG: "catalog-0.0.0"
+
 
 build-job:
   image: adoptopenjdk/maven-openjdk11:latest
@@ -38,12 +48,13 @@ integration-test:
   needs:            # Esperar a que termine unit-test
     - job: unit-test
       artifacts: false
-  before_script:      # Crear imagen del microservicio (--target build del Dockerfile) y levantar stack
+  before_script:      # Crear imagen del microservicio (--target build del Dockerfile) y levantar todos los servicios
     - docker-compose down
     - docker-compose up --build -d
   script:       # Testear el microservicio (--target test-export) y exportar los test reports
     - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./catalog/ --network=host ./catalog
-    - docker save docker.io/library/photofilmyoubackend-catalog > $IMAGE_TAG       # Guardar imagen docker en pipeline
+    - docker image tag docker.io/library/photofilmyoubackend-catalog grupoa1/grupoa1:$IMAGE_TAG       # Renombrar imagen
+    - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
   artifacts:
     paths:
       - ./catalog/target/*
