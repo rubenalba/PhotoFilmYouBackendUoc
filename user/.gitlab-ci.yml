@@ -40,8 +40,7 @@ integration-test:
       artifacts: false
   before_script:      # Crear imagen del microservicio (--target build del Dockerfile) y levantar stack
     - docker-compose down
-    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./user
-    - docker-compose -f stack.yml up -d
+    - docker-compose up --build -d
   script:       # Testear el microservicio (--target test-export) y exportar los test reports
     - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./user/ --network=host ./user
     - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
