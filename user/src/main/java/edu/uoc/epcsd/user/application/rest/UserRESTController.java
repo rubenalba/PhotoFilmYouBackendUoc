@@ -77,20 +77,25 @@ public class UserRESTController {
     
     
     @PostMapping("/authenticate")
-    public ResponseEntity<String> authenticateUser(@RequestParam @NotNull String username, @RequestParam @NotNull String password) {
+    public ResponseEntity<User> authenticateUser(@RequestParam @NotNull String username, @RequestParam @NotNull String password) {
         log.trace("authenticateUser");
 
         
         User authenticatedUser = userService.authenticateUser(username, password);
 
-        if (authenticatedUser != null) {
+
+        return ResponseEntity.ok(authenticatedUser);
+
+
+/*        if (authenticatedUser != null) {
         	
             // Autenticación exitosa
             return ResponseEntity.ok("Autenticación exitosa");
+
         } else {
             // La autenticación falló
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("La autenticación ha fallado");
-        }
+        }*/
     }
     
    
