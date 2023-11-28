@@ -43,7 +43,7 @@ FROM eclipse-temurin:17-jre-jammy as production
 # EXPOSE 8080
 
 # Copia el jar del estado build
-COPY --from=build /app/catalog/*.jar catalog.jar
+COPY --from=build /app/catalog/target/*.jar catalog.jar
 
 # Comando para acceder a la aplicación
 ENTRYPOINT ["java", "-jar", "catalog.jar"]

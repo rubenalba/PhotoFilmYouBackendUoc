@@ -92,5 +92,5 @@ package-to-dockerHub:
     - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "main" || '$CI_COMMIT_TITLE =~ "Merge branch" && $CI_BUILD_REF_NAME == "main"'
       when: always

@@ -48,7 +48,10 @@ services:
       - "5432:5432"
 
   user:
-    build: ./user
+    build:
+      context: ./user
+      dockerfile: Dockerfile
+      target: run-mvn
     container_name: user
     environment:
       PRODUCTSERVICE_GETPRODUCTDETAILS_URL: http://catalog:18081/products/{productId}
@@ -59,7 +62,10 @@ services:
       - userdb
 
   catalog:
-    build: ./catalog
+    build:
+      context: ./catalog
+      dockerfile: Dockerfile
+      target: run-mvn
     container_name: catalog
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://productdb:5432/product
@@ -71,7 +77,10 @@ services:
       - kafka
 
   notification:
-    build: ./notification
+    build:
+      context: ./notification
+      dockerfile: Dockerfile
+      target: run-mvn
     container_name: notification
     environment:
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092

@@ -43,7 +43,7 @@ FROM eclipse-temurin:17-jre-jammy as production
 # EXPOSE 8080
 
 # Copia el jar del estado build
-COPY --from=build /app/notification/*.jar notification.jar
+COPY --from=build /app/notification/target/*.jar notification.jar
 
 # Comando para acceder a la aplicación
 ENTRYPOINT ["java", "-jar", "notification.jar"]

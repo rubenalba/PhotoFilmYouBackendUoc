@@ -43,10 +43,7 @@ FROM eclipse-temurin:17-jre-jammy as production
 # EXPOSE 8080
 
 # Copia el jar del estado build
-COPY --from=build /app/user/*.jar /user.jar
-
-# Levanta la aplicacion
-CMD ["mvn", "spring-boot:run"]
+COPY --from=build /app/user/target/*.jar /user.jar
 
 # Comando para acceder a la aplicación
 ENTRYPOINT ["java", "-jar", "user.jar"]
