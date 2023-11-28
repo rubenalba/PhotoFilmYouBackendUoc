@@ -9,10 +9,8 @@ microservice_catalog:
       - local: catalog/.gitlab-ci.yml
     strategy: depend
   rules:
-    - if: $CI_MERGE_REQUEST_IID
-      changes: [catalog/*]
-    - if: $CI_COMMIT_BRANCH
-      changes: [catalog/*]
+    - changes: [catalog/*]
+      when: always
 
 
 microservice_notification:
@@ -22,10 +20,8 @@ microservice_notification:
       - local: notification/.gitlab-ci.yml
     strategy: depend
   rules:
-    - if: $CI_MERGE_REQUEST_IID
-      changes: [notification/*]
-    - if: $CI_COMMIT_BRANCH
-      changes: [notification/*]
+    - changes: [notification/*]
+      when: always
 
 
 microservice_user:
@@ -35,7 +31,5 @@ microservice_user:
       - local: user/.gitlab-ci.yml
     strategy: depend
   rules:
-    - if: $CI_MERGE_REQUEST_IID
-      changes: [user/*]
-    - if: $CI_COMMIT_BRANCH
-      changes: [user/*]
+    - changes: [user/*]
+      when: always
