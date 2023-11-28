@@ -10,7 +10,9 @@ microservice_catalog:
     strategy: depend
   rules:
     - changes: [catalog/*]
-      when: always
+    - if: $CI_COMMIT_TAG == null
+    - when: never
+
 
 
 microservice_notification:
@@ -21,7 +23,9 @@ microservice_notification:
     strategy: depend
   rules:
     - changes: [notification/*]
-      when: always
+    - if: $CI_COMMIT_TAG == null
+    - when: never
+
 
 
 microservice_user:
@@ -32,4 +36,5 @@ microservice_user:
     strategy: depend
   rules:
     - changes: [user/*]
-      when: always
+    - if: $CI_COMMIT_TAG == null
+    - when: never
