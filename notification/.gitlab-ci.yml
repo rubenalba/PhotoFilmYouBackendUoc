@@ -44,7 +44,7 @@ integration-test:
     - docker-compose up --build -d
   script:       # Testear el microservicio (--target test-export) y exportar los test reports
     - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./notification/ --network=host ./notification
-    - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
+    - docker save docker.io/library/photofilmyoubackend-notification > $IMAGE_TAG       # Guardar imagen docker en pipeline
   artifacts:
     paths:
       - ./notification/target/*
@@ -71,10 +71,13 @@ sonarqube-check:
     - unit-test
     - integration-test
   script:
-    - mvn -f notification/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_NOTIFICATION-${CI_COMMIT_BRANCH}" -Dsonar.projectName="PDS_2023_A1_NOTIFICATION" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
+    - mvn -f notification/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_NOTIFICATION-new" -Dsonar.projectName="PDS_2023_A1_NOTIFICATION" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
   allow_failure: true
-  only:
-    - main
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: always
+    - if: $CI_COMMIT_TITLE =~ "Merge branch"
+      when: always
 
 package-to-dockerHub:
   image: docker:latest
