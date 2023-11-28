@@ -91,5 +91,5 @@ package-to-dockerHub:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       when: always
-    - if: $CI_COMMIT_TITLE =~ "Merge branch" &&
+    - if: $CI_COMMIT_TITLE =~ "Merge branch"
       when: always
