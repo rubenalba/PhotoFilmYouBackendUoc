@@ -20,12 +20,15 @@ public final class GetUserResponse {
 
     private final String phoneNumber;
 
+    private final String role;
+
     public static GetUserResponse fromDomain(User user) {
         return GetUserResponse.builder()
                 .id(user.getId())
                 .fullName(user.getFullName())
                 .email(user.getEmail())
                 .phoneNumber(user.getPhoneNumber())
+                .role(user.getRole())
                 .build();
     }
 }

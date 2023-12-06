@@ -65,7 +65,8 @@ public class UserRESTController {
                 .email(createUserRequest.getEmail())
                 .fullName(createUserRequest.getFullName())
                 .phoneNumber(createUserRequest.getPhoneNumber())
-                .password(createUserRequest.getPassword()).build());
+                .password(createUserRequest.getPassword())
+                .role(createUserRequest.getRole()).build());
 
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -105,4 +106,6 @@ public class UserRESTController {
         //session.invalidate();
         return "Sesión cerrada";
     }
+
+
 }
