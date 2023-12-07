@@ -76,7 +76,7 @@ sonarqube-check:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       when: always
-    - if: $CI_COMMIT_TITLE =~ "Merge branch"
+    - if: $CI_COMMIT_TITLE =~ "Merge branch" && CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
       when: always
 
 
@@ -97,5 +97,5 @@ package-to-dockerHub:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
       when: always
-    - if: $CI_COMMIT_TITLE =~ "Merge branch"
+    - if: $CI_COMMIT_TITLE =~ "Merge branch" && CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
       when: always
