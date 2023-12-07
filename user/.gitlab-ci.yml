@@ -74,11 +74,7 @@ sonarqube-check:
     - mvn -f user/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_USER-" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
   allow_failure: true
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-      when: always
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_COMMIT_TITLE =~ "Merge branch" && CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
-      when: always
-
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_NAME == "main"'
 
 package-to-dockerHub:
   image: docker:latest
@@ -95,7 +91,4 @@ package-to-dockerHub:
     - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-      when: always
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_COMMIT_TITLE =~ "Merge branch" && CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
-      when: always
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_NAME == "main"'
