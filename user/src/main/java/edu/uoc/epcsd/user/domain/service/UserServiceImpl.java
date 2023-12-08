@@ -68,21 +68,25 @@ public class UserServiceImpl implements UserService {
     }
 
     public void resetPassword(String email) {
+    	Optional<User> userOptional = userRepository.findUserByEmail(email);
 
-        User user = userRepository.findUserByEmail(email).get();
-
-        if (user != null) {   // Verifica si se encontró un usuario con el email
-           log.trace("reseteando password...");
-           String newPassword = UUID.randomUUID().toString().substring(0, 8); // Genera contraseña aleatoria de longitud 8
-           user.setPassword(newPassword);
-           userRepository.save(user);
-
-            //envio por mail
-            String subject = "Your password has been reset";
-            String body = "Sending an email to user " + user.getEmail() + " to notify the new password: " + newPassword;
-            emailService.send(body,subject, user.getEmail());
-            log.info("Email has been sent to user " + user.getEmail());
-
+    	if (userOptional.isPresent()) {
+    	    User user = userOptional.get();
+	        if (user != null) {   // Verifica si se encontró un usuario con el email
+	           log.trace("reseteando password...");
+	           String newPassword = UUID.randomUUID().toString().substring(0, 8); // Genera contraseña aleatoria de longitud 8
+	           user.setPassword(newPassword);
+	           userRepository.save(user);
+	           System.out.println("newPassword");
+	            //envio por mail
+	            String subject = "Your password has been reset";
+	            String body = "Sending an email to user " + user.getEmail() + " to notify the new password: " + newPassword;
+	            emailService.send(body,subject, user.getEmail());
+	            log.info("Email has been sent to user " + user.getEmail());
+	        }
+        }else {
+        	// Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.
+            log.warn("No user found with email: {}", email);
         }
     }
 }
