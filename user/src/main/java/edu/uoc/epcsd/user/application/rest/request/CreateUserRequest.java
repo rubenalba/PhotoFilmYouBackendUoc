@@ -22,5 +22,5 @@ public final class CreateUserRequest {
     private final String phoneNumber;
 
     @NotBlank
-    private final String role;
+    private final String role="user";
 }
