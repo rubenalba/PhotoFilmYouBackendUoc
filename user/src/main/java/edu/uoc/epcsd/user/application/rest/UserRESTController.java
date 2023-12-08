@@ -66,7 +66,7 @@ public class UserRESTController {
                 .fullName(createUserRequest.getFullName())
                 .phoneNumber(createUserRequest.getPhoneNumber())
                 .password(createUserRequest.getPassword())
-                .role(createUserRequest.getRole()).build());
+                .role("user").build());
 
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
