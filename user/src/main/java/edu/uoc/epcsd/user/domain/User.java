@@ -29,4 +29,7 @@ public class User {
     @NotNull
     private String phoneNumber;
 
+    @NotNull
+    private String role;
+
 }
