@@ -15,6 +15,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import java.util.UUID;
+import edu.uoc.epcsd.user.infrastructure.email.EmailService;
 
 
 @Log4j2
@@ -24,6 +25,9 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final AlertRepository alertRepository;
+
+    private final EmailService emailService;
+
 
     public List<User> findAllUsers() {
         return userRepository.findAllUsers();
@@ -69,9 +73,16 @@ public class UserServiceImpl implements UserService {
 
         if (user != null) {   // Verifica si se encontró un usuario con el email
            log.trace("reseteando password...");
-           String newPassword = UUID.randomUUID().toString().substring(0, 8); // Nueva contraseña aleatoria de longitud 8
+           String newPassword = UUID.randomUUID().toString().substring(0, 8); // Genera contraseña aleatoria de longitud 8
            user.setPassword(newPassword);
            userRepository.save(user);
+
+            //envio por mail
+            String subject = "Your password has been reset";
+            String body = "Sending an email to user " + user.getEmail() + " to notify the new password: " + newPassword;
+            emailService.send(body,subject, user.getEmail());
+            log.info("Email has been sent to user " + user.getEmail());
+
         }
     }
 }
