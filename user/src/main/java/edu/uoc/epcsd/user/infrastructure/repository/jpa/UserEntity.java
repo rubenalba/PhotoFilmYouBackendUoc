@@ -38,7 +38,8 @@ public class UserEntity implements DomainTranslatable<User> {
     private String role;
 
     @JsonIgnore
-    @OneToMany(mappedBy = "user", orphanRemoval = true)
+   // @OneToMany(mappedBy = "user", orphanRemoval = true)
+    @OneToMany(mappedBy = "user")
     private List<AlertEntity> alerts;
 
     public static UserEntity fromDomain(User user) {

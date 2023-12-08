@@ -20,4 +20,6 @@ public interface UserService {
     Long createUser(User user);
     
     User authenticateUser(@NotNull String username, @NotNull String password);
+
+    void resetPassword(String email);
 }

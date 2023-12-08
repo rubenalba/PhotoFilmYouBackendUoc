@@ -108,4 +108,13 @@ public class UserRESTController {
     }
 
 
+
+
+    @PostMapping("/resetPassword")
+    public void resetPassword(@RequestParam @NotNull String email) {
+        log.trace("resetPassword");
+         userService.resetPassword(email);
+    }
+
+
 }

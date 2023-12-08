@@ -14,13 +14,15 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import java.util.UUID;
+
+
 @Log4j2
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @Service
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
-
     private final AlertRepository alertRepository;
 
     public List<User> findAllUsers() {
@@ -59,5 +61,17 @@ public class UserServiceImpl implements UserService {
 
     private boolean isPasswordValid(User user, String password) {
         return user.getPassword().equals(password);
+    }
+
+    public void resetPassword(String email) {
+
+        User user = userRepository.findUserByEmail(email).get();
+
+        if (user != null) {   // Verifica si se encontró un usuario con el email
+           log.trace("reseteando password...");
+           String newPassword = UUID.randomUUID().toString().substring(0, 8); // Nueva contraseña aleatoria de longitud 8
+           user.setPassword(newPassword);
+           userRepository.save(user);
+        }
     }
 }
