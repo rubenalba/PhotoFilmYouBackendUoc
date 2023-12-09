@@ -98,4 +98,16 @@ public class ProductRESTController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The specified product id " + productId + " does not exist.", e);
         }
     }
+
+    @PutMapping("/{productId}")
+    public ResponseEntity<Void> updateProduct(@PathVariable @NotNull Long productId, @RequestBody @NotNull @Valid Product product) {
+        log.trace("updateProduct");
+
+        product.setId(productId);
+
+        productService.updateProduct(product);
+
+        return ResponseEntity.noContent().build();
+    }
+
 }

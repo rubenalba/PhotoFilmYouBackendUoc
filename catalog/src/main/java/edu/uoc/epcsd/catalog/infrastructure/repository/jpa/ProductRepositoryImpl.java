@@ -61,4 +61,32 @@ public class ProductRepositoryImpl implements ProductRepository {
     public void deleteProduct(Product product) {
         jpaRepository.delete(ProductEntity.fromDomain(product));
     }
+
+    @Override
+    public void updateProduct(Product product) {
+        Optional<ProductEntity> optionalProductEntity = jpaRepository.findById(product.getId());
+
+        if (optionalProductEntity.isPresent()) {
+            ProductEntity existingProductEntity = optionalProductEntity.get();
+
+
+            existingProductEntity.setName(product.getName());
+            existingProductEntity.setDescription(product.getDescription());
+            existingProductEntity.setDailyPrice(product.getDailyPrice());
+            existingProductEntity.setModel(product.getModel());
+            existingProductEntity.setBrand(product.getBrand());
+
+
+            if (product.getCategoryId() != null) {
+                existingProductEntity.setCategory(jpaCategoryRepository.findById(product.getCategoryId())
+                        .orElseThrow(() -> new IllegalArgumentException("Category not found")));
+            }
+
+            jpaRepository.save(existingProductEntity);
+        } else {
+            throw new IllegalArgumentException("Product not found");
+        }
+    }
+
+
 }
