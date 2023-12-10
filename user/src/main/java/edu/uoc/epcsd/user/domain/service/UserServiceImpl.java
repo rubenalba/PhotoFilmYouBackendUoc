@@ -79,9 +79,9 @@ public class UserServiceImpl implements UserService {
 	           userRepository.save(user);
 	           System.out.println("newPassword");
 	            //envio por mail
-	            String subject = "Your password has been reset";
-	            String body = "Sending an email to user " + user.getEmail() + " to notify the new password: " + newPassword;
-	            emailService.send(body,subject, user.getEmail());
+	            String subject = "photoFilmYou user updated";
+	            String body = "Your new key is: "+newPassword;
+                emailService.send(body,subject, user.getEmail());
 	            log.info("Email has been sent to user " + user.getEmail());
 	        }
         }else {
