@@ -46,22 +46,6 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public void updateProduct(Product product) {
-        Optional<Product> existingProduct = productRepository.findProductById(product.getId());
-
-        if (existingProduct.isPresent()) {
-            Product currentProduct = existingProduct.get();
-
-            currentProduct.setName(product.getName());
-            currentProduct.setDescription(product.getDescription());
-            currentProduct.setDailyPrice(product.getDailyPrice());
-            currentProduct.setModel(product.getModel());
-            currentProduct.setBrand(product.getBrand());
-            currentProduct.setCategoryId(product.getCategoryId());
-
-
-            productRepository.updateProduct(currentProduct);
-        } else {
-            throw new IllegalArgumentException("Product not found");
-        }
+        productRepository.updateProduct(product);
     }
 }

@@ -19,6 +19,7 @@ import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import java.net.URI;
 import java.util.List;
+import java.util.Optional;
 
 @Log4j2
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
@@ -103,11 +104,20 @@ public class ProductRESTController {
     public ResponseEntity<Void> updateProduct(@PathVariable @NotNull Long productId, @RequestBody @NotNull @Valid Product product) {
         log.trace("updateProduct");
 
-        product.setId(productId);
+        Optional<Product> productData = productService.findProductById(productId);
 
-        productService.updateProduct(product);
-
-        return ResponseEntity.noContent().build();
+        if (productData.isPresent()) {
+                Product p = productData.get();
+                p.setName(product.getName());
+                p.setDescription(product.getDescription());
+                p.setBrand(product.getBrand());
+                p.setModel(product.getModel());
+                p.setDailyPrice(product.getDailyPrice());
+                productService.updateProduct(p);
+                return ResponseEntity.noContent().build();
+        } else{
+            return ResponseEntity.notFound().build();
+        }
     }
-
 }
+
