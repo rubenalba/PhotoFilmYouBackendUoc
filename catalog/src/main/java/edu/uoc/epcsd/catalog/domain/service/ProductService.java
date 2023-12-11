@@ -16,6 +16,7 @@ public interface ProductService {
     Long createProduct(Product product);
 
     void deleteProduct(Long id);
+
     void updateProduct(Product product);
 
 }
