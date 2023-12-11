@@ -38,4 +38,9 @@ public class CategoryServiceImpl implements CategoryService {
     public Long createCategory(Category category) {
         return categoryRepository.createCategory(category);
     }
+
+    @Override
+    public void updateCategory(Category category) {
+        categoryRepository.updateCategory(category);
+    }
 }

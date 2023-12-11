@@ -5,20 +5,25 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.uoc.epcsd.catalog.application.rest.CategoryRESTController;
 import edu.uoc.epcsd.catalog.domain.Category;
 import edu.uoc.epcsd.catalog.domain.service.CategoryService;
+import net.bytebuddy.matcher.ElementMatchers;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
+import static net.bytebuddy.matcher.ElementMatchers.any;
 import static org.hamcrest.Matchers.hasSize;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
+import static org.postgresql.hostchooser.HostRequirement.any;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -66,5 +71,68 @@ public class CategoryControllerUnitTest {
 		// Verify the result with simulated categories
 		assertTrue(actual.containsAll(categories));
 		assertTrue(categories.containsAll(actual));
+	}
+
+	@Test
+	public void updateCategory_updatesProperly_OnCall(){
+		//Arrange
+		Long categoryId = 1L;
+		Category categoryToUpdate = new Category();
+		categoryToUpdate.setName("test");
+		categoryToUpdate.setDescription("test");
+
+		Category category = new Category();
+		category.setId(categoryId);
+
+		//Act
+		when(categoryService.findCategoryById(categoryId)).thenReturn(Optional.of(category));
+
+		//Assert
+		assertEquals(categoryToUpdate.getName(), category.getName());
+
+		// Verify
+		verify(categoryService, times(1)).updateCategory(category);
+	}
+
+	@Test
+	public void updateCategory_ReturnsNoContent_OnCall(){
+		// Arrange
+		Long categoryId = 1L;
+		Category categoryToUpdate = new Category();
+		categoryToUpdate.setName("test");
+		categoryToUpdate.setDescription("test");
+
+		Category category = new Category();
+		category.setId(categoryId);
+
+		when(categoryService.findCategoryById(categoryId)).thenReturn(Optional.of(category));
+
+		// Act
+		ResponseEntity<Void> responseEntity = categoryRESTController.updateCategory(categoryId, categoryToUpdate);
+
+		// Assert
+		assertEquals(ResponseEntity.noContent().build(), responseEntity);
+		assertEquals(categoryToUpdate.getName(), category.getName());
+		assertEquals(categoryToUpdate.getDescription(), category.getDescription());
+
+		// Verify
+		verify(categoryService, times(1)).updateCategory(category);
+	}
+
+	@Test
+	public void updateCategory_ReturnsNotFound_WhenCategoryDoesNotExist() {
+		// Arrange
+		Long categoryId = 99L;
+		Category categoryToUpdate = new Category();
+		when(categoryService.findCategoryById(categoryId)).thenReturn(Optional.empty());
+
+		// Act
+		ResponseEntity<Void> responseEntity = categoryRESTController.updateCategory(categoryId, categoryToUpdate);
+
+		// Assert
+		assertEquals(ResponseEntity.notFound().build(), responseEntity);
+
+		// Verify
+		verify(categoryService, never()).updateCategory(categoryToUpdate);
 	}
 }
