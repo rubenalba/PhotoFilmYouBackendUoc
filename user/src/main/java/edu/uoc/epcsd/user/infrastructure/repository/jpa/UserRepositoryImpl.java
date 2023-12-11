@@ -40,8 +40,16 @@ public class UserRepositoryImpl implements UserRepository {
 	@Override
 	public Optional<User> findUserByEmail(String username) {
 		// TODO Auto-generated method stub
-		return null;
+		return jpaRepository.findTopByEmail(username).map(UserEntity::toDomain);
 	}
+
+
+    public User save(User user) {
+        UserEntity userEntity = UserEntity.fromDomain(user);
+        return jpaRepository.save(userEntity).toDomain();
+    }
+
+
 
 //    @Query("select a from Alert a where a.productId = ?1 and a.from <= ?2 and a.to >= ?2")
 //    List<Alert> findAlertsByProductIdAndInterval(Long productId, LocalDate availableOnDate);

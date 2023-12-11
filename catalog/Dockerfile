@@ -1,13 +1,49 @@
-# Usa una imagen base de Java con maven
-FROM adoptopenjdk/maven-openjdk11
+# Dockerfile 5 stages: build -> run-mvn -> test -> test-export -> production
 
-WORKDIR /app
+# Stage: build
+# Usa una imagen base de Java
+FROM adoptopenjdk/maven-openjdk11 as build
 
-#Copia el código del proyecto
-COPY . /app
+# Establece el directorio de trabajo dentro del contenedor
+WORKDIR /app/catalog
 
-#genera el jar
-RUN mvn clean package -DskipTests
+COPY pom.xml ./
 
-#levanta la aplicacion
+# Descargar dependencias
+RUN mvn -B dependency:resolve
+
+# Copia el archivo JAR de la aplicación a la imagen
+COPY ./src ./src
+
+# Compilación sin tests
+RUN mvn clean package -Dmaven.test.skip
+
+# Stage: run-mvn
+FROM build as run-mvn
+
+# Levanta la aplicacion
 CMD ["mvn", "spring-boot:run"]
+
+# Stage: test
+FROM build as test
+
+# Ejecuta los tests
+RUN mvn verify -DfailIfNoTests=false
+
+# Stage: test-export    (exporta los test reports obtenidos)
+FROM scratch as test-export
+COPY --from=test /app/catalog/target/site/jacoco/jacoco.xml ./target/site/jacoco-it/
+COPY --from=test /app/catalog/target/surefire-reports/*.xml ./target/surefire-reports/
+COPY --from=test /app/catalog/target/failsafe-reports/*.xml ./target/failsafe-reports/
+
+# Stage: production / run
+FROM eclipse-temurin:17-jre-jammy as production
+
+# Expone el puerto en el que se ejecutará la aplicación
+# EXPOSE 8080
+
+# Copia el jar del estado build
+COPY --from=build /app/catalog/*.jar catalog.jar
+
+# Comando para acceder a la aplicación
+ENTRYPOINT ["java", "-jar", "catalog.jar"]

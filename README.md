@@ -40,7 +40,7 @@ If there is a need for removal of the containers
  **Production Environment** 
  Open a terminal and run the next command to run all microservices with all dependencies:
  ```
- docker-compose up -d
+ docker-compose up --build -d
  ```
 This command builds the project and starts all containers.
 
@@ -74,4 +74,3 @@ If there is a need for removal of the containers
  - [Postgres](https://www.postgresql.org/)
  - [Kafka](https://www.confluent.io/lp/apache-kafka/)
  - [Docker](https://www.docker.com/)
-

@@ -39,6 +39,11 @@ public class AlertRepositoryImpl implements AlertRepository {
     public List<Alert> findAlertsByUserAndInterval(Long userId, LocalDate fromDate, LocalDate toDate) {
         return jpaRepository.findAlertsByUserAndInterval(userId, fromDate, toDate).stream().map(AlertEntity::toDomain).collect(Collectors.toList());
     }
+    
+    @Override
+    public List<Alert> findAlertsByUserId(Long userId) {
+        return jpaRepository.findAlertsByUserId(userId).stream().map(AlertEntity::toDomain).collect(Collectors.toList());
+    }
 
     @Override
     public Long createAlert(Alert alert) {
@@ -49,5 +54,10 @@ public class AlertRepositoryImpl implements AlertRepository {
         alertEntity.setUser(userEntity);
 
         return jpaRepository.save(alertEntity).getId();
+    }
+    
+    @Override
+    public void deleteAlertById(Long id) {
+        jpaRepository.deleteById(id);
     }
 }
