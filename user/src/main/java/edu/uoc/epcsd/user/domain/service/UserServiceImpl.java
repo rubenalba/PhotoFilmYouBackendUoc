@@ -90,7 +90,7 @@ public class UserServiceImpl implements UserService {
         }
     }
 
-    public void updateUserData(String email, String password, String newPassword, String fullName,String phoneNumber, String address) {
+    public User updateUserData(String email, String password, String newPassword, String fullName,String phoneNumber, String address) {
         Optional<User> userOptional = userRepository.findUserByEmail(email);
 
         if (userOptional.isPresent()) {
@@ -103,14 +103,19 @@ public class UserServiceImpl implements UserService {
                 if(newPassword!=""){ //comprueba si el usuario ha introducido una contraseña nueva
                     user.setPassword(newPassword);
                 }
-                userRepository.save(user);
                 System.out.println("Usuario actualizado");
+
+                userRepository.save(user);
+                return user;
             }else {  // la contraseña no es correcta
                 log.warn("contraseña incorrecta");
+                return null;
+
             }
         }else {
             // Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.
             log.warn("No user found with email: {}", email);
+            return null;
         }
     }
 }

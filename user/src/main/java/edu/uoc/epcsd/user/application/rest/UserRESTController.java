@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -118,9 +119,16 @@ public class UserRESTController {
     }
 
     @PostMapping("/updateUserData")
-    public void updateUserData(@RequestParam @NotNull String email, @RequestParam @NotNull String password, @RequestParam String newPassword, @RequestParam @NotNull String fullname, @RequestParam @NotNull String phoneNumber,@RequestParam @NotNull String address) {
-        log.trace("user updated");
-        userService.updateUserData(email,password,newPassword,fullname,phoneNumber,address);
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<Boolean> updateUserData(@RequestParam @NotNull String email, @RequestParam @NotNull String password, @RequestParam String newPassword, @RequestParam @NotNull String fullname, @RequestParam @NotNull String phoneNumber,@RequestParam @NotNull String address) {
+        User updatedUser = userService.updateUserData(email,password,newPassword,fullname,phoneNumber,address);
+        try {
+            updatedUser.getEmail();
+            return new ResponseEntity<>(true, HttpStatus.OK);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Wrong password.", e);
+        }
+
     }
 
 
