@@ -15,4 +15,6 @@ public interface CategoryService {
 
     Long createCategory(Category category);
 
+    void updateCategory(Category category);
+
 }

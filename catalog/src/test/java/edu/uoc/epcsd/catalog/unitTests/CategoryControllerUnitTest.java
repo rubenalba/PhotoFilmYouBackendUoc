@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.uoc.epcsd.catalog.application.rest.CategoryRESTController;
 import edu.uoc.epcsd.catalog.domain.Category;
 import edu.uoc.epcsd.catalog.domain.service.CategoryService;
-import net.bytebuddy.matcher.ElementMatchers;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
@@ -18,12 +17,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-import static net.bytebuddy.matcher.ElementMatchers.any;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
-import static org.postgresql.hostchooser.HostRequirement.any;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -75,23 +72,29 @@ public class CategoryControllerUnitTest {
 
 	@Test
 	public void updateCategory_updatesProperly_OnCall(){
-		//Arrange
+		// Arrange
 		Long categoryId = 1L;
 		Category categoryToUpdate = new Category();
 		categoryToUpdate.setName("test");
 		categoryToUpdate.setDescription("test");
 
-		Category category = new Category();
-		category.setId(categoryId);
+		Category existingCategory = new Category();
+		existingCategory.setId(categoryId);
+		existingCategory.setName("name");
+		existingCategory.setDescription("description");
 
-		//Act
-		when(categoryService.findCategoryById(categoryId)).thenReturn(Optional.of(category));
+		when(categoryService.findCategoryById(categoryId)).thenReturn(Optional.of(existingCategory));
 
-		//Assert
-		assertEquals(categoryToUpdate.getName(), category.getName());
+		// Act
+		ResponseEntity<Void> responseEntity = categoryRESTController.updateCategory(categoryId, categoryToUpdate);
+
+		// Assert
+		assertEquals(ResponseEntity.noContent().build(), responseEntity);
+		assertEquals("test", existingCategory.getName());
+		assertEquals("test", existingCategory.getDescription());
 
 		// Verify
-		verify(categoryService, times(1)).updateCategory(category);
+		verify(categoryService, times(1)).updateCategory(existingCategory);
 	}
 
 	@Test
