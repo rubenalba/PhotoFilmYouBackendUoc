@@ -37,8 +37,12 @@ public class UserEntity implements DomainTranslatable<User> {
     @Column(name = "role", nullable = false)
     private String role;
 
+    @Column(name = "address", nullable = false)
+    private String address;
+
     @JsonIgnore
-    @OneToMany(mappedBy = "user", orphanRemoval = true)
+   // @OneToMany(mappedBy = "user", orphanRemoval = true)
+    @OneToMany(mappedBy = "user")
     private List<AlertEntity> alerts;
 
     public static UserEntity fromDomain(User user) {
@@ -53,6 +57,7 @@ public class UserEntity implements DomainTranslatable<User> {
                 .password(user.getPassword())
                 .phoneNumber(user.getPhoneNumber())
                 .role(user.getRole())
+                .address(user.getAddress())
                 .build();
     }
 
@@ -65,6 +70,7 @@ public class UserEntity implements DomainTranslatable<User> {
                 .password(this.getPassword())
                 .phoneNumber(this.getPhoneNumber())
                 .role(this.getRole())
+                .address(this.getAddress())
                 .build();
     }
 }

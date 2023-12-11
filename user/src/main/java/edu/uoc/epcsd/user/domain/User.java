@@ -32,4 +32,7 @@ public class User {
     @NotNull
     private String role;
 
+    @NotNull
+    private String address;
+
 }

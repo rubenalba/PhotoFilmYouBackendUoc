@@ -66,7 +66,8 @@ public class UserRESTController {
                 .fullName(createUserRequest.getFullName())
                 .phoneNumber(createUserRequest.getPhoneNumber())
                 .password(createUserRequest.getPassword())
-                .role("user").build());
+                .role("user")
+                .address("X").build());
 
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -105,6 +106,15 @@ public class UserRESTController {
         // Cierra la sesión
         //session.invalidate();
         return "Sesión cerrada";
+    }
+
+
+
+
+    @PostMapping("/resetPassword")
+    public void resetPassword(@RequestParam @NotNull String email) {
+        log.trace("resetPassword");
+         userService.resetPassword(email);
     }
 
 
