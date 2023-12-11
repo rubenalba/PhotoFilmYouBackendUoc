@@ -117,5 +117,11 @@ public class UserRESTController {
          userService.resetPassword(email);
     }
 
+    @PostMapping("/updateUserData")
+    public void updateUserData(@RequestParam @NotNull String email, @RequestParam @NotNull String password, @RequestParam String newPassword, @RequestParam @NotNull String fullname, @RequestParam @NotNull String phoneNumber,@RequestParam @NotNull String address) {
+        log.trace("user updated");
+        userService.updateUserData(email,password,newPassword,fullname,phoneNumber,address);
+    }
+
 
 }
