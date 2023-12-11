@@ -61,11 +61,4 @@ public class CategoryRepositoryImpl implements CategoryRepository {
 
         return jpaRepository.save(categoryEntity).getId();
     }
-
-    @Override
-    public void updateCategory(Category category) {
-        CategoryEntity categoryEntity = CategoryEntity.fromDomain(category);
-        categoryEntity.setId(jpaRepository.getById(category.getId()).getId());
-        jpaRepository.save(categoryEntity);
-    }
 }
