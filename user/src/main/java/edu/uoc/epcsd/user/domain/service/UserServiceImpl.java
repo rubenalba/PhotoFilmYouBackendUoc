@@ -14,14 +14,20 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import java.util.UUID;
+import edu.uoc.epcsd.user.infrastructure.email.EmailService;
+
+
 @Log4j2
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @Service
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
-
     private final AlertRepository alertRepository;
+
+    private final EmailService emailService;
+
 
     public List<User> findAllUsers() {
         return userRepository.findAllUsers();
@@ -59,5 +65,28 @@ public class UserServiceImpl implements UserService {
 
     private boolean isPasswordValid(User user, String password) {
         return user.getPassword().equals(password);
+    }
+
+    public void resetPassword(String email) {
+    	Optional<User> userOptional = userRepository.findUserByEmail(email);
+
+    	if (userOptional.isPresent()) {
+    	    User user = userOptional.get();
+	        if (user != null) {   // Verifica si se encontró un usuario con el email
+	           log.trace("reseteando password...");
+	           String newPassword = UUID.randomUUID().toString().substring(0, 8); // Genera contraseña aleatoria de longitud 8
+	           user.setPassword(newPassword);
+	           userRepository.save(user);
+	           System.out.println("newPassword");
+	            //envio por mail
+	            String subject = "photoFilmYou user updated";
+	            String body = "Your new key is: "+newPassword;
+                emailService.send(body,subject, user.getEmail());
+	            log.info("Email has been sent to user " + user.getEmail());
+	        }
+        }else {
+        	// Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.
+            log.warn("No user found with email: {}", email);
+        }
     }
 }

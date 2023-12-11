@@ -14,4 +14,6 @@ public interface UserRepository {
     Long createUser(User user);
 
 	Optional<User> findUserByEmail(String username);
+
+    User save(User user);
 }
