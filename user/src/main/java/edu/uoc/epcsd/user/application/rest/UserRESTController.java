@@ -120,8 +120,21 @@ public class UserRESTController {
 
     @PostMapping("/updateUserData")
     @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<Boolean> updateUserData(@RequestParam @NotNull String email, @RequestParam @NotNull String password, @RequestParam String newPassword, @RequestParam @NotNull String fullname, @RequestParam @NotNull String phoneNumber,@RequestParam @NotNull String address) {
-        User updatedUser = userService.updateUserData(email,password,newPassword,fullname,phoneNumber,address);
+    public ResponseEntity<Boolean> updateUserData(@RequestParam @NotNull String email, @RequestParam @NotNull String fullname, @RequestParam @NotNull String phoneNumber,@RequestParam @NotNull String address) {
+        User updatedUser = userService.updateUserData(email,fullname,phoneNumber,address);
+        try {
+            updatedUser.getEmail();
+            return new ResponseEntity<>(true, HttpStatus.OK);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Error", e);
+        }
+
+    }
+
+    @PostMapping("/updateUserPassword")
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<Boolean> updatePassword(@RequestParam @NotNull String email, @RequestParam @NotNull String password, @RequestParam @NotNull String newPassword) {
+        User updatedUser = userService.updateUserPassword(email,password,newPassword);
         try {
             updatedUser.getEmail();
             return new ResponseEntity<>(true, HttpStatus.OK);
@@ -130,6 +143,5 @@ public class UserRESTController {
         }
 
     }
-
 
 }

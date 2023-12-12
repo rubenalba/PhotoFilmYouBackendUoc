@@ -90,27 +90,39 @@ public class UserServiceImpl implements UserService {
         }
     }
 
-    public User updateUserData(String email, String password, String newPassword, String fullName,String phoneNumber, String address) {
+    public User updateUserData(String email, String fullName,String phoneNumber, String address) {
+        Optional<User> userOptional = userRepository.findUserByEmail(email);
+
+        if (userOptional.isPresent()) {
+            User user = userOptional.get();
+            log.trace("actualizando datos usuario: "+user.getEmail());
+            user.setFullName(fullName);
+            user.setPhoneNumber(phoneNumber);
+            user.setAddress(address);
+            System.out.println("Usuario actualizado");
+            userRepository.save(user);
+            return user;
+        }else {
+            // Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.
+            log.warn("No user found with email: {}", email);
+            return null;
+        }
+    }
+
+    public User updateUserPassword(String email, String password, String newPassword) {
         Optional<User> userOptional = userRepository.findUserByEmail(email);
 
         if (userOptional.isPresent()) {
             User user = userOptional.get();
             if (user != null && isPasswordValid(user,password)) {   // Verifica si la pass es correcta
-                log.trace("actualizando datos usuario: "+user.getEmail());
-                user.setFullName(fullName);
-                user.setPhoneNumber(phoneNumber);
-                user.setAddress(address);
-                if(newPassword!=""){ //comprueba si el usuario ha introducido una contraseña nueva
-                    user.setPassword(newPassword);
-                }
+                log.trace("actualizando contraseña usuario: "+user.getEmail());
+                user.setPassword(newPassword);
                 System.out.println("Usuario actualizado");
-
                 userRepository.save(user);
                 return user;
             }else {  // la contraseña no es correcta
                 log.warn("contraseña incorrecta");
                 return null;
-
             }
         }else {
             // Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.

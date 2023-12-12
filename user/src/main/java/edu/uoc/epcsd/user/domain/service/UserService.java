@@ -23,6 +23,8 @@ public interface UserService {
 
     void resetPassword(String email);
 
-    User updateUserData(@NotNull String email, @NotNull String password, String newPassword, @NotNull String fullname, @NotNull String phoneNumber, @NotNull String address);
+    User updateUserData(@NotNull String email, @NotNull String fullname, @NotNull String phoneNumber, @NotNull String address);
+
+    User updateUserPassword(@NotNull String email, @NotNull String password, @NotNull String newPassword);
 
 }
