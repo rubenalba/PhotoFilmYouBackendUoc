@@ -17,6 +17,8 @@ build-job:
     paths:
       - ./*
     expire_in: 2 hours
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "parent_pipeline"
 
 
 sonarqube-check:
@@ -38,6 +40,8 @@ sonarqube-check:
   script:
     - mvn -f catalog/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_CATALOG-${CI_JOB_ID}" -Dsonar.projectName="PDS_2023_A1_CATALOG" -Dsonar.projectVersion=${CI_COMMIT_SHORT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
   allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "parent_pipeline"
 
 
 unit-test:
@@ -51,7 +55,8 @@ unit-test:
       - ./catalog/target/site/jacoco/*.html
       - ./catalog/target/surefire-reports/
     expire_in: 2 hours
-
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "parent_pipeline"
 
 
 integration-test:
@@ -72,7 +77,7 @@ integration-test:
       - $IMAGE_TAG
     expire_in: 2 hours
   rules: # only when MR merged to main
-    - if: $CI_COMMIT_BRANCH == "feature/fix-int-test"
+    - if: $CI_PIPELINE_SOURCE == "parent_pipeline" && $CI_COMMIT_BRANCH == "feature/fix-int-test"
       when: on_success
 
 
@@ -92,5 +97,5 @@ dockerHub-push:
     - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
   rules: # only when MR merged to main
-    - if: $CI_COMMIT_BRANCH == "feature/fix-int-test"
+    - if: $CI_PIPELINE_SOURCE == "parent_pipeline" && $CI_COMMIT_BRANCH == "feature/fix-int-test"
       when: on_success
