@@ -79,7 +79,7 @@ integration-test:
       - $IMAGE_TAG
     expire_in: 2 hours
   rules: # only when MR merged to main
-    - if: $CI_PIPELINE_SOURCE == "parent_pipeline" && $CI_COMMIT_BRANCH == "feature/fix-int-test"
+    - if: $CI_PIPELINE_SOURCE == "parent_pipeline" && $CI_COMMIT_BRANCH == "main"
       when: on_success
 
 
@@ -99,5 +99,5 @@ dockerHub-push:
     - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
   rules: # only when MR merged to main
-    - if: $CI_PIPELINE_SOURCE == "parent_pipeline" && $CI_COMMIT_BRANCH == "feature/fix-int-test"
+    - if: $CI_PIPELINE_SOURCE == "parent_pipeline" && $CI_COMMIT_BRANCH == "main"
       when: on_success

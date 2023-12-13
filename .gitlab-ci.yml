@@ -16,7 +16,7 @@ microservice_catalog:
         - catalog/*
         - docker-compose.yml
         - stack.yml
-    - if: $CI_COMMIT_BRANCH == "feature/fix-int-test"               # MR merged to main
+    - if: $CI_COMMIT_BRANCH == "main"               # MR merged to main
       changes:
         - catalog/*
         - docker-compose.yml
@@ -36,7 +36,7 @@ microservice_notification:
         - notification/*
         - docker-compose.yml
         - stack.yml
-    - if: $CI_COMMIT_BRANCH == "feature/fix-int-test"               # MR merged to main
+    - if: $CI_COMMIT_BRANCH == "main"               # MR merged to main
       changes:
         - notification/*
         - docker-compose.yml
@@ -57,7 +57,7 @@ microservice_user:
         - user/*
         - docker-compose.yml
         - stack.yml
-    - if: $CI_COMMIT_BRANCH == "feature/fix-int-test"               # MR merged to main
+    - if: $CI_COMMIT_BRANCH == "main"               # MR merged to main
       changes:
         - user/*
         - docker-compose.yml
