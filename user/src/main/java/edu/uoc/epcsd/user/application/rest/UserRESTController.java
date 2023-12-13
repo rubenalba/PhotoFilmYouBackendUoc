@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -66,7 +67,8 @@ public class UserRESTController {
                 .fullName(createUserRequest.getFullName())
                 .phoneNumber(createUserRequest.getPhoneNumber())
                 .password(createUserRequest.getPassword())
-                .role("user").build());
+                .role("user")
+                .address("X").build());
 
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -116,5 +118,30 @@ public class UserRESTController {
          userService.resetPassword(email);
     }
 
+    @PostMapping("/updateUserData")
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<Boolean> updateUserData(@RequestParam @NotNull String email, @RequestParam @NotNull String fullname, @RequestParam @NotNull String phoneNumber,@RequestParam @NotNull String address) {
+        User updatedUser = userService.updateUserData(email,fullname,phoneNumber,address);
+        try {
+            updatedUser.getEmail();
+            return new ResponseEntity<>(true, HttpStatus.OK);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Error", e);
+        }
+
+    }
+
+    @PostMapping("/updateUserPassword")
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<Boolean> updatePassword(@RequestParam @NotNull String email, @RequestParam @NotNull String password, @RequestParam @NotNull String newPassword) {
+        User updatedUser = userService.updateUserPassword(email,password,newPassword);
+        try {
+            updatedUser.getEmail();
+            return new ResponseEntity<>(true, HttpStatus.OK);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Wrong password.", e);
+        }
+
+    }
 
 }
