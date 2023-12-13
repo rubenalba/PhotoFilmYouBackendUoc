@@ -1,6 +1,13 @@
 stages:
   - microservices
 
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS      # don't trigger branch and MR pipeline if it has open MR
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"      # MR created
+    - if: $CI_COMMIT_BRANCH == "main"               # MR merged to main
+
 
 microservice_catalog:
   stage: microservices
@@ -9,18 +16,12 @@ microservice_catalog:
       - local: catalog/.gitlab-ci.yml
     strategy: depend
   rules: # only trigger pipeline when MR created and MR merged to main
-    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS      # don't trigger branch and MR pipeline if it has open MR
-      when: never
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"      # MR created
-      changes:
-        - catalog/*
-        - docker-compose.yml
-        - stack.yml
-    - if: $CI_COMMIT_BRANCH == "main"               # MR merged to main
-      changes:
-        - catalog/*
-        - docker-compose.yml
-        - stack.yml
+    - changes:
+        paths:
+          - catalog/*
+          - docker-compose.yml
+          - stack.yml
+
 
 microservice_notification:
   stage: microservices
@@ -29,18 +30,11 @@ microservice_notification:
       - local: notification/.gitlab-ci.yml
     strategy: depend
   rules: # only trigger pipeline when MR created and MR merged to main
-    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS      # don't trigger branch and MR pipeline if it has open MR
-      when: never
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"      # MR created
-      changes:
-        - notification/*
-        - docker-compose.yml
-        - stack.yml
-    - if: $CI_COMMIT_BRANCH == "main"               # MR merged to main
-      changes:
-        - notification/*
-        - docker-compose.yml
-        - stack.yml
+    - changes:
+        paths:
+          - notification/*
+          - docker-compose.yml
+          - stack.yml
 
 
 microservice_user:
@@ -50,15 +44,8 @@ microservice_user:
       - local: user/.gitlab-ci.yml
     strategy: depend
   rules: # only trigger pipeline when MR created and MR merged to main
-    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS      # don't trigger branch and MR pipeline if it has open MR
-      when: never
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"      # MR created
-      changes:
-        - user/*
-        - docker-compose.yml
-        - stack.yml
-    - if: $CI_COMMIT_BRANCH == "main"               # MR merged to main
-      changes:
-        - user/*
-        - docker-compose.yml
-        - stack.yml
+    - changes:
+        paths:
+          - user/*
+          - docker-compose.yml
+          - stack.yml
