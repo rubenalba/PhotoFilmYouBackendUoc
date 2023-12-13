@@ -60,7 +60,7 @@ integration-test:
   needs:            # Esperar a que termine unit-test
     - job: unit-test
       artifacts: false
-  before_script:      # Crear imagen del microservicio (--target build del Dockerfile) y levantar todos los servicios
+  before_script:      # Levantar todos los servicios
     - docker-compose down
     - docker-compose up --build -d
   script:       # Testear el microservicio (--target test-export) y exportar los test reports
