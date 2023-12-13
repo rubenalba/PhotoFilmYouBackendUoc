@@ -32,8 +32,9 @@ sonarqube-check:
     key: "${CI_JOB_NAME}"
     paths:
       - .sonar/cache
-  dependencies:
-    - build-job
+  needs:
+    - job: build-job
+      artifacts: true
   script:
     - mvn -f notification/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_NOTIFICATION-${CI_JOB_ID}" -Dsonar.projectName="PDS_2023_A1_NOTIFICATION" -Dsonar.projectVersion=${CI_COMMIT_SHORT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
   allow_failure: true
