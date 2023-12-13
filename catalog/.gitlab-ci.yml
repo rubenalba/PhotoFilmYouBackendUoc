@@ -47,7 +47,8 @@ unit-test:
     - mvn -f catalog/ clean test -Dtest=edu.uoc.epcsd.catalog.unitTests.** -DfailIfNoTests=false
   artifacts:
     paths:
-      - ./catalog/target/site/
+      - ./catalog/target/site/jacoco/*.xml
+      - ./catalog/target/site/jacoco/*.html
       - ./catalog/target/surefire-reports/
     expire_in: 2 hours
 

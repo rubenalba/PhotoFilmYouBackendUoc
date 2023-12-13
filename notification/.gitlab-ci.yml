@@ -44,7 +44,8 @@ unit-test:
     - mvn -f notification/ clean test -Dtest=edu.uoc.epcsd.notification.unitTests.** -DfailIfNoTests=false
   artifacts:
     paths:
-      - ./notification/target/site/
+      - ./notification/target/site/jacoco/*.xml
+      - ./notification/target/site/jacoco/*.html
       - ./notification/target/surefire-reports/
     expire_in: 2 hours
 

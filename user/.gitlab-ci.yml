@@ -46,7 +46,8 @@ unit-test:
     - mvn -f user/ clean test -Dtest=edu.uoc.epcsd.user.unitTests.** -DfailIfNoTests=false
   artifacts:
     paths:
-      - ./user/target/site/
+      - ./user/target/site/jacoco/*.xml
+      - ./user/target/site/jacoco/*.html
       - ./user/target/surefire-reports/
     expire_in: 2 hours
 
