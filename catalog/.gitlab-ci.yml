@@ -47,6 +47,11 @@ sonarqube-check:
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
   stage: commit
+  needs:
+    - job: build-job
+      artifacts: true
+    - job: sonarqube-check
+      artifacts: false
   script:
     - mvn -f catalog/ clean test -Dtest=edu.uoc.epcsd.catalog.unitTests.** -DfailIfNoTests=false
   artifacts:
