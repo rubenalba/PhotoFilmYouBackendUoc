@@ -1,8 +1,7 @@
 stages:
-  - build
-  - test
-  - code-quality
-  - package
+  - commit
+  - integration
+  - deploy
 
 
 variables:
@@ -10,7 +9,7 @@ variables:
 
 build-job:
   image: adoptopenjdk/maven-openjdk11:latest
-  stage: build
+  stage: commit
   script:
     - mvn -f user/ clean package -Dmaven.test.skip
   artifacts:
@@ -19,9 +18,30 @@ build-job:
     expire_in: 2 hours
 
 
+sonarqube-check:
+  image: maven:3.9.3-eclipse-temurin-17
+  stage: commit
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
+    GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
+    SONAR_HOST_URL: "http://pdp-pds-sq.uoclabs.uoc.es/"
+    SONAR_TOKEN: "598b8018cef9e2873da27b9566f0114f545c0449"
+    MAVEN_OPTS: "--add-opens java.base/java.lang=ALL-UNNAMED"
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+  needs:
+    - job: build-job
+      artifacts: true
+  script:
+    - mvn -f user/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_USER-${CI_JOB_ID}" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHORT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
+  allow_failure: true
+
+
 unit-test:
   image: adoptopenjdk/maven-openjdk11:latest
-  stage: test
+  stage: commit
   script:
     - mvn -f user/ clean test -Dtest=edu.uoc.epcsd.user.unitTests.** -DfailIfNoTests=false
   artifacts:
@@ -31,9 +51,10 @@ unit-test:
     expire_in: 2 hours
 
 
+
 integration-test:
   image: docker:latest
-  stage: test
+  stage: integration
   services:
     - docker:dind
   needs:            # Esperar a que termine unit-test
@@ -51,38 +72,19 @@ integration-test:
       - ./user/target/*
       - $IMAGE_TAG
     expire_in: 2 hours
+  rules: # only when MR merged to main
+    - if: $CI_COMMIT_BRANCH == "feature/fix-int-test"
+      when: on_success
 
 
-sonarqube-check:
-  image: maven:3.9.3-eclipse-temurin-17
-  stage: code-quality
-  variables:
-    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
-    GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
-    SONAR_HOST_URL: "http://pdp-pds-sq.uoclabs.uoc.es/"
-    SONAR_TOKEN: "598b8018cef9e2873da27b9566f0114f545c0449"
-    MAVEN_OPTS: "--add-opens java.base/java.lang=ALL-UNNAMED"
-  cache:
-    key: "${CI_JOB_NAME}"
-    paths:
-      - .sonar/cache
-  dependencies:
-    - build-job
-    - unit-test
-    - integration-test
-  script:
-    - mvn -f user/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_USER-" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
-  allow_failure: true
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_NAME == "main"'
-
-package-to-dockerHub:
+dockerHub-push:
   image: docker:latest
-  stage: package
+  stage: deploy
   services:
     - docker:dind
-  dependencies:
-    - integration-test          # Recupera la imagen docker guardada
+  needs:
+    - job: integration-test
+      artifacts: true        # Recupera la imagen docker guardada
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   before_script:
@@ -90,5 +92,6 @@ package-to-dockerHub:
   script:
     - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_NAME == "main"'
+  rules: # only when MR merged to main
+    - if: $CI_COMMIT_BRANCH == "feature/fix-int-test"
+      when: on_success

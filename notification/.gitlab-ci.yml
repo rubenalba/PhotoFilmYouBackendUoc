@@ -1,15 +1,14 @@
 stages:
-  - build
-  - test
-  - code-quality
-  - package
+  - commit
+  - integration
+  - deploy
 
 variables:
   IMAGE_TAG: "notification-0.0.0"
 
 build-job:
   image: adoptopenjdk/maven-openjdk11:latest
-  stage: build
+  stage: commit
   script:
     - mvn -f notification/ clean package -Dmaven.test.skip
   artifacts:
@@ -18,45 +17,9 @@ build-job:
     expire_in: 2 hours
 
 
-unit-test:
-  image: adoptopenjdk/maven-openjdk11:latest
-  stage: test
-  script:
-    - mvn -f notification/ clean test -Dtest=edu.uoc.epcsd.notification.unitTests.** -DfailIfNoTests=false
-  artifacts:
-    paths:
-      - ./notification/target/site/
-      - ./notification/target/surefire-reports/
-    expire_in: 2 hours
-
-
-
-integration-test:
-  image: docker:latest
-  stage: test
-  services:
-    - docker:dind
-  needs:            # Esperar a que termine unit-test
-    - job: unit-test
-      artifacts: false
-  before_script:      # Crear imagen del microservicio (--target build del Dockerfile) y levantar todos los servicios
-    - docker-compose down
-    - docker-compose up --build -d
-  script:       # Testear el microservicio (--target test-export) y exportar los test reports
-    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./notification/ --network=host ./notification
-    - docker image tag docker.io/library/photofilmyoubackend-notification grupoa1/grupoa1:$IMAGE_TAG      # Renombrar imagen
-    - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
-  artifacts:
-    paths:
-      - ./notification/target/*
-      - $IMAGE_TAG
-    expire_in: 2 hours
-
-
-
 sonarqube-check:
   image: maven:3.9.3-eclipse-temurin-17
-  stage: code-quality
+  stage: commit
   variables:
     SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
     GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
@@ -69,22 +32,53 @@ sonarqube-check:
       - .sonar/cache
   dependencies:
     - build-job
-    - unit-test
-    - integration-test
   script:
-    - mvn -f notification/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_NOTIFICATION-" -Dsonar.projectName="PDS_2023_A1_NOTIFICATION" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
+    - mvn -f notification/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_NOTIFICATION-${CI_JOB_ID}" -Dsonar.projectName="PDS_2023_A1_NOTIFICATION" -Dsonar.projectVersion=${CI_COMMIT_SHORT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
   allow_failure: true
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_NAME == "main"'
 
 
-package-to-dockerHub:
+unit-test:
+  image: adoptopenjdk/maven-openjdk11:latest
+  stage: commit
+  script:
+    - mvn -f notification/ clean test -Dtest=edu.uoc.epcsd.notification.unitTests.** -DfailIfNoTests=false
+  artifacts:
+    paths:
+      - ./notification/target/site/
+      - ./notification/target/surefire-reports/
+    expire_in: 2 hours
+
+
+integration-test:
   image: docker:latest
-  stage: package
+  stage: integration
   services:
     - docker:dind
-  dependencies:
-    - integration-test          # Recupera la imagen docker guardada
+  before_script:      # Crear imagen del microservicio (--target build del Dockerfile) y levantar todos los servicios
+    - docker-compose down
+    - docker-compose up --build -d
+  script:       # Testear el microservicio (--target test-export) y exportar los test reports
+    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./notification/ --network=host ./notification
+    - docker image tag docker.io/library/photofilmyoubackend-notification grupoa1/grupoa1:$IMAGE_TAG      # Renombrar imagen
+    - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
+  artifacts:
+    paths:
+      - ./notification/target/*
+      - $IMAGE_TAG
+    expire_in: 2 hours
+  rules: # only when MR merged to main
+    - if: $CI_COMMIT_BRANCH == "feature/fix-int-test"
+      when: on_success
+
+
+dockerHub-push:
+  image: docker:latest
+  stage: deploy
+  services:
+    - docker:dind
+  needs:
+    - job: integration-test
+      artifacts: true        # Recupera la imagen docker guardada
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   before_script:
@@ -92,5 +86,6 @@ package-to-dockerHub:
   script:
     - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_NAME == "main"'
+  rules: # only when MR merged to main
+    - if: $CI_COMMIT_BRANCH == "feature/fix-int-test"
+      when: on_success
