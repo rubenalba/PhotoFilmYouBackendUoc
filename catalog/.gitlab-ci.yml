@@ -55,7 +55,7 @@ unit-test:
 
 integration-test:
   image: docker:latest
-  stage: test
+  stage: integration
   services:
     - docker:dind
   before_script:      # Levantar todos los servicios
