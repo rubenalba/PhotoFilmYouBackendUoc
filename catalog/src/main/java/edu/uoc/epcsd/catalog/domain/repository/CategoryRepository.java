@@ -15,4 +15,6 @@ public interface CategoryRepository {
 
     Long createCategory(Category category);
 
+    void updateCategory(Category category);
+
 }
