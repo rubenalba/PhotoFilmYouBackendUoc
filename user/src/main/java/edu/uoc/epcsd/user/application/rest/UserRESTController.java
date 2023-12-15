@@ -58,7 +58,7 @@ public class UserRESTController {
 
     
     @PostMapping
-    public ResponseEntity<Long> createUser(@RequestBody @Valid CreateUserRequest createUserRequest) {
+    public ResponseEntity<GetUserResponse> createUser(@RequestBody @Valid CreateUserRequest createUserRequest) {
         log.trace("createUser");
 
         log.trace("Creating user " + createUserRequest);
@@ -68,14 +68,16 @@ public class UserRESTController {
                 .phoneNumber(createUserRequest.getPhoneNumber())
                 .password(createUserRequest.getPassword())
                 .role("user")
-                .address("X").build());
+                .address("").build());
 
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(userId)
                 .toUri();
 
-        return ResponseEntity.created(uri).body(userId);
+        return userService.findUserById(userId).map(user -> ResponseEntity.ok().body(GetUserResponse.fromDomain(user)))
+                .orElse(ResponseEntity.notFound().build());
+
     }
     
     
@@ -83,22 +85,10 @@ public class UserRESTController {
     public ResponseEntity<User> authenticateUser(@RequestParam @NotNull String username, @RequestParam @NotNull String password) {
         log.trace("authenticateUser");
 
-        
         User authenticatedUser = userService.authenticateUser(username, password);
-
 
         return ResponseEntity.ok(authenticatedUser);
 
-
-/*        if (authenticatedUser != null) {
-        	
-            // Autenticación exitosa
-            return ResponseEntity.ok("Autenticación exitosa");
-
-        } else {
-            // La autenticación falló
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("La autenticación ha fallado");
-        }*/
     }
     
    
@@ -120,11 +110,10 @@ public class UserRESTController {
 
     @PostMapping("/updateUserData")
     @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<Boolean> updateUserData(@RequestParam @NotNull Long id, @RequestParam @NotNull String fullname, @RequestParam @NotNull String phoneNumber,@RequestParam @NotNull String address) {
+    public ResponseEntity<User> updateUserData(@RequestParam @NotNull Long id, @RequestParam @NotNull String fullname, @RequestParam @NotNull String phoneNumber,@RequestParam @NotNull String address) {
         User updatedUser = userService.updateUserData(id,fullname,phoneNumber,address);
         try {
-            updatedUser.getEmail();
-            return new ResponseEntity<>(true, HttpStatus.OK);
+            return ResponseEntity.ok(updatedUser);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Error", e);
         }
@@ -133,10 +122,9 @@ public class UserRESTController {
 
     @PostMapping("/updateUserPassword")
     @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<Boolean> updatePassword(@RequestParam @NotNull Long id, @RequestParam @NotNull String password, @RequestParam @NotNull String newPassword) {
-        User updatedUser = userService.updateUserPassword(id,password,newPassword);
+    public ResponseEntity<Boolean> updatePassword(@RequestParam @NotNull Long id, @RequestParam @NotNull String password, @RequestParam @NotNull String newPassword) throws Exception {
+        userService.updateUserPassword(id,password,newPassword);
         try {
-            updatedUser.getEmail();
             return new ResponseEntity<>(true, HttpStatus.OK);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Wrong password.", e);
