@@ -90,8 +90,8 @@ public class UserServiceImpl implements UserService {
         }
     }
 
-    public User updateUserData(String email, String fullName,String phoneNumber, String address) {
-        Optional<User> userOptional = userRepository.findUserByEmail(email);
+    public User updateUserData(Long id, String fullName,String phoneNumber, String address) {
+        Optional<User> userOptional = findUserById(id);;
 
         if (userOptional.isPresent()) {
             User user = userOptional.get();
@@ -104,13 +104,13 @@ public class UserServiceImpl implements UserService {
             return user;
         }else {
             // Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.
-            log.warn("No user found with email: {}", email);
+            log.warn("No user found with id: {}", id);
             return null;
         }
     }
 
-    public User updateUserPassword(String email, String password, String newPassword) {
-        Optional<User> userOptional = userRepository.findUserByEmail(email);
+    public User updateUserPassword(Long id, String password, String newPassword) {
+        Optional<User> userOptional = findUserById(id);
 
         if (userOptional.isPresent()) {
             User user = userOptional.get();
@@ -126,7 +126,7 @@ public class UserServiceImpl implements UserService {
             }
         }else {
             // Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.
-            log.warn("No user found with email: {}", email);
+            log.warn("No user found with id: {}", id);
             return null;
         }
     }

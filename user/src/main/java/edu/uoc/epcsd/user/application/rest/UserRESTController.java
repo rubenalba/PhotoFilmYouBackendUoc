@@ -120,8 +120,8 @@ public class UserRESTController {
 
     @PostMapping("/updateUserData")
     @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<Boolean> updateUserData(@RequestParam @NotNull String email, @RequestParam @NotNull String fullname, @RequestParam @NotNull String phoneNumber,@RequestParam @NotNull String address) {
-        User updatedUser = userService.updateUserData(email,fullname,phoneNumber,address);
+    public ResponseEntity<Boolean> updateUserData(@RequestParam @NotNull Long id, @RequestParam @NotNull String fullname, @RequestParam @NotNull String phoneNumber,@RequestParam @NotNull String address) {
+        User updatedUser = userService.updateUserData(id,fullname,phoneNumber,address);
         try {
             updatedUser.getEmail();
             return new ResponseEntity<>(true, HttpStatus.OK);
@@ -133,8 +133,8 @@ public class UserRESTController {
 
     @PostMapping("/updateUserPassword")
     @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<Boolean> updatePassword(@RequestParam @NotNull String email, @RequestParam @NotNull String password, @RequestParam @NotNull String newPassword) {
-        User updatedUser = userService.updateUserPassword(email,password,newPassword);
+    public ResponseEntity<Boolean> updatePassword(@RequestParam @NotNull Long id, @RequestParam @NotNull String password, @RequestParam @NotNull String newPassword) {
+        User updatedUser = userService.updateUserPassword(id,password,newPassword);
         try {
             updatedUser.getEmail();
             return new ResponseEntity<>(true, HttpStatus.OK);
