@@ -49,9 +49,7 @@ public class UserServiceImpl implements UserService {
     }
     
     public User authenticateUser(String username, String password) {
-        
 
-        
     	User user = userRepository.findUserByEmail(username).get();
 
         if(user == null){
