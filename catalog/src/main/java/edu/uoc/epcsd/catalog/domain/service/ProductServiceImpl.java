@@ -43,4 +43,9 @@ public class ProductServiceImpl implements ProductService {
 
         productRepository.deleteProduct(product);
     }
+
+    @Override
+    public void updateProduct(Product product) {
+        productRepository.updateProduct(product);
+    }
 }

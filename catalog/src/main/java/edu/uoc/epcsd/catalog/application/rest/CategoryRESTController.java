@@ -91,6 +91,7 @@ public class CategoryRESTController {
             Category c = categoryData.get();
             c.setName(category.getName());
             c.setDescription(category.getDescription());
+            c.setParentId(category.getParentId());
             categoryService.updateCategory(c);
             return ResponseEntity.noContent().build();
         }else{
