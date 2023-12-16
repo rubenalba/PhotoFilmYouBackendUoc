@@ -33,7 +33,7 @@ RUN mvn verify -DfailIfNoTests=false
 # Stage: test-export    (exporta los test reports obtenidos)
 FROM scratch as test-export
 COPY --from=test /app/user/target/site/jacoco/jacoco.xml ./target/site/jacoco-it/
-COPY --from=test /app/catalog/target/site/jacoco/*.html ./target/site/jacoco-it/
+COPY --from=test /app/user/target/site/jacoco/*.html ./target/site/jacoco-it/
 COPY --from=test /app/user/target/surefire-reports/*.xml ./target/surefire-reports/
 COPY --from=test /app/user/target/failsafe-reports/*.xml ./target/failsafe-reports/
 
