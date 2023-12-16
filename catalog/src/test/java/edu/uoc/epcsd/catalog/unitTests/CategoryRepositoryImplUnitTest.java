@@ -14,7 +14,6 @@ import edu.uoc.epcsd.catalog.infrastructure.repository.jpa.CategoryRepositoryImp
 import edu.uoc.epcsd.catalog.infrastructure.repository.jpa.SpringDataCategoryRepository;
 import java.util.List;
 import java.util.Optional;
-import org.apache.zookeeper.Op;
 import org.junit.jupiter.api.Test;
 
 public class CategoryRepositoryImplUnitTest {
