@@ -1,27 +1,14 @@
 stages:
   - microservices
 
-workflow:
-  rules:
-    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS      # don't trigger branch and MR pipeline if it has open MR
-      when: never
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"      # MR created
-    - if: $CI_COMMIT_BRANCH == "main"               # MR merged to main
-
-
 microservice_catalog:
   stage: microservices
   trigger:
     include:
       - local: catalog/.gitlab-ci.yml
     strategy: depend
-  rules: # only trigger pipeline when MR created and MR merged to main
-    - changes:
-        paths:
-          - catalog/*
-          - docker-compose.yml
-          - stack.yml
-
+  rules:
+    - changes: [catalog/*]
 
 microservice_notification:
   stage: microservices
@@ -29,13 +16,8 @@ microservice_notification:
     include:
       - local: notification/.gitlab-ci.yml
     strategy: depend
-  rules: # only trigger pipeline when MR created and MR merged to main
-    - changes:
-        paths:
-          - notification/*
-          - docker-compose.yml
-          - stack.yml
-
+  rules:
+    - changes: [notification/*]
 
 microservice_user:
   stage: microservices
@@ -43,9 +25,5 @@ microservice_user:
     include:
       - local: user/.gitlab-ci.yml
     strategy: depend
-  rules: # only trigger pipeline when MR created and MR merged to main
-    - changes:
-        paths:
-          - user/*
-          - docker-compose.yml
-          - stack.yml
+  rules:
+    - changes: [user/*]
