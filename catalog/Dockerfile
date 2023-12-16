@@ -33,6 +33,7 @@ RUN mvn verify -DfailIfNoTests=false
 # Stage: test-export    (exporta los test reports obtenidos)
 FROM scratch as test-export
 COPY --from=test /app/catalog/target/site/jacoco/jacoco.xml ./target/site/jacoco-it/
+COPY --from=test /app/catalog/target/site/jacoco/*.html ./target/site/jacoco-it/
 COPY --from=test /app/catalog/target/surefire-reports/*.xml ./target/surefire-reports/
 COPY --from=test /app/catalog/target/failsafe-reports/*.xml ./target/failsafe-reports/
 
@@ -43,7 +44,7 @@ FROM eclipse-temurin:17-jre-jammy as production
 # EXPOSE 8080
 
 # Copia el jar del estado build
-COPY --from=build /app/catalog/*.jar catalog.jar
+COPY --from=build /app/catalog/target/*.jar catalog.jar
 
 # Comando para acceder a la aplicación
 ENTRYPOINT ["java", "-jar", "catalog.jar"]

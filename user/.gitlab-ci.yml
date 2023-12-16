@@ -1,60 +1,28 @@
 stages:
-  - build
-  - test
-  - code-quality
-  - package
+  - commit
+  - integration
+  - deploy
+
 
 variables:
   IMAGE_TAG: "user-0.0.0"
 
 build-job:
   image: adoptopenjdk/maven-openjdk11:latest
-  stage: build
+  stage: commit
   script:
     - mvn -f user/ clean package -Dmaven.test.skip
   artifacts:
     paths:
       - ./*
     expire_in: 2 hours
-
-
-unit-test:
-  image: adoptopenjdk/maven-openjdk11:latest
-  stage: test
-  script:
-    - mvn -f user/ clean test -Dtest=edu.uoc.epcsd.user.unitTests.** -DfailIfNoTests=false
-  artifacts:
-    paths:
-      - ./user/target/site/
-      - ./user/target/surefire-reports/
-    expire_in: 2 hours
-
-
-integration-test:
-  image: docker:latest
-  stage: test
-  services:
-    - docker:dind
-  needs:            # Esperar a que termine unit-test
-    - job: unit-test
-      artifacts: false
-  before_script:      # Crear imagen del microservicio (--target build del Dockerfile) y levantar stack
-    - docker-compose down
-    - docker build -t grupoa1/grupoa1:$IMAGE_TAG --target build ./user
-    - docker-compose -f stack.yml up -d
-  script:       # Testear el microservicio (--target test-export) y exportar los test reports
-    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./user/ --network=host ./user
-    - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
-  artifacts:
-    paths:
-      - ./user/target/*
-      - $IMAGE_TAG
-    expire_in: 2 hours
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "parent_pipeline"
 
 
 sonarqube-check:
   image: maven:3.9.3-eclipse-temurin-17
-  stage: code-quality
+  stage: commit
   variables:
     SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
     GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
@@ -65,23 +33,69 @@ sonarqube-check:
     key: "${CI_JOB_NAME}"
     paths:
       - .sonar/cache
-  dependencies:
-    - build-job
-    - unit-test
-    - integration-test
+  needs:
+    - job: build-job
+      artifacts: true
   script:
-    - mvn -f user/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_USER-${CI_COMMIT_BRANCH}" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
+    - mvn -f user/ sonar:sonar -Dsonar.qualitygate.wait=true -Dsonar.projectKey="PDS_2023_A1_USER-${CI_JOB_ID}" -Dsonar.projectName="PDS_2023_A1_USER" -Dsonar.projectVersion=${CI_COMMIT_SHORT_SHA} -Dsonar.core.codeCoveragePlugin=jacoco -Dsonar.java.jdkHome=/Library/Java/JavaVirtualMachines/jdk1.8.0_301.jdk/Contents/Home -Dsonar.sources=./src/main -Dsonar.tests=./src/test
   allow_failure: true
-  only:
-    - main
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "parent_pipeline"
 
-package-to-dockerHub:
+
+unit-test:
+  image: adoptopenjdk/maven-openjdk11:latest
+  stage: commit
+  needs:
+    - job: build-job
+      artifacts: true
+    - job: sonarqube-check
+      artifacts: false
+  script:
+    - mvn -f user/ clean test -Dtest=edu.uoc.epcsd.user.unitTests.** -DfailIfNoTests=false
+  artifacts:
+    paths:
+      - ./user/target/site/jacoco/*.xml
+      - ./user/target/site/jacoco/*.html
+      - ./user/target/surefire-reports/
+    expire_in: 2 hours
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "parent_pipeline"
+
+
+integration-test:
   image: docker:latest
-  stage: package
+  stage: integration
   services:
     - docker:dind
-  dependencies:
-    - integration-test          # Recupera la imagen docker guardada
+  needs:            # Esperar a que termine unit-test
+    - job: unit-test
+      artifacts: false
+  before_script:      # Levantar todos los servicios
+    - docker-compose down
+    - docker-compose up --build -d
+  script:       # Testear el microservicio (--target test-export) y exportar los test reports
+    - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./user/ --network=host ./user
+    - docker image tag docker.io/library/photofilmyoubackend-user grupoa1/grupoa1:$IMAGE_TAG       # Renombrar imagen
+    - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
+  artifacts:
+    paths:
+      - ./user/target/*
+      - $IMAGE_TAG
+    expire_in: 2 hours
+  rules: # only when MR merged to main
+    - if:  $CI_PIPELINE_SOURCE == "parent_pipeline" && $CI_COMMIT_BRANCH == "main"
+      when: on_success
+
+
+dockerHub-push:
+  image: docker:latest
+  stage: deploy
+  services:
+    - docker:dind
+  needs:
+    - job: integration-test
+      artifacts: true        # Recupera la imagen docker guardada
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   before_script:
@@ -89,6 +103,6 @@ package-to-dockerHub:
   script:
     - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-      when: always
+  rules: # only when MR merged to main
+    - if:  $CI_PIPELINE_SOURCE == "parent_pipeline" && $CI_COMMIT_BRANCH == "main"
+      when: on_success
