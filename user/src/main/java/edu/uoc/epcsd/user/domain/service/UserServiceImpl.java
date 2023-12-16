@@ -6,6 +6,7 @@ import edu.uoc.epcsd.user.domain.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -16,6 +17,7 @@ import java.util.stream.Collectors;
 
 import java.util.UUID;
 import edu.uoc.epcsd.user.infrastructure.email.EmailService;
+import org.springframework.web.server.ResponseStatusException;
 
 
 @Log4j2
@@ -47,20 +49,17 @@ public class UserServiceImpl implements UserService {
     }
     
     public User authenticateUser(String username, String password) {
-        
 
-        
-    	User user = userRepository.findUserByEmail(username).get(); 
+    	User user = userRepository.findUserByEmail(username).get();
 
-        
-        
-
-        // Verifica si se encontró un usuario con el nombre de usuario y si la contraseña coincide
-        if (user != null && isPasswordValid(user, password)) {
+        if(user == null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found. ");
+        }else if(!(isPasswordValid(user, password))){
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Wrong password. ");
+        }else{ // Verifica que se encontró un usuario con el email del usuario y que la contraseña coincide
             return user; // Autenticación exitosa
         }
 
-        return null; // La autenticación falló
     }
 
     private boolean isPasswordValid(User user, String password) {
@@ -87,6 +86,46 @@ public class UserServiceImpl implements UserService {
         }else {
         	// Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.
             log.warn("No user found with email: {}", email);
+        }
+    }
+
+    public User updateUserData(Long id, String fullName,String phoneNumber, String address) {
+        Optional<User> userOptional = findUserById(id);;
+
+        if (userOptional.isPresent()) {
+            User user = userOptional.get();
+            log.trace("actualizando datos usuario: "+user.getEmail());
+            user.setFullName(fullName);
+            user.setPhoneNumber(phoneNumber);
+            user.setAddress(address);
+            System.out.println("Usuario actualizado");
+            userRepository.save(user);
+            return user;
+        }else {
+            // Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.
+            log.warn("No user found with id: {}", id);
+            return null;
+        }
+    }
+
+    public User updateUserPassword(Long id, String password, String newPassword) throws Exception {
+        Optional<User> userOptional = findUserById(id);
+
+        if (userOptional.isPresent()) {
+            User user = userOptional.get();
+            if (user != null && isPasswordValid(user,password)) {   // Verifica si la pass es correcta
+                log.trace("actualizando contraseña usuario: "+user.getEmail());
+                user.setPassword(newPassword);
+                userRepository.save(user);
+                return user;
+            }else {  // la contraseña no es correcta
+                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Wrong password. ");
+
+            }
+        }else {
+            // Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found. ");
+
         }
     }
 }
