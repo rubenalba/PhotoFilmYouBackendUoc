@@ -22,6 +22,8 @@ public final class GetUserResponse {
 
     private final String role;
 
+    private final String address;
+
     public static GetUserResponse fromDomain(User user) {
         return GetUserResponse.builder()
                 .id(user.getId())
@@ -29,6 +31,7 @@ public final class GetUserResponse {
                 .email(user.getEmail())
                 .phoneNumber(user.getPhoneNumber())
                 .role(user.getRole())
+                .address(user.getAddress())
                 .build();
     }
 }
