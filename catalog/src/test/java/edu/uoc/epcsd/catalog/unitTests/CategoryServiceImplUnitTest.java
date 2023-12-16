@@ -2,8 +2,7 @@ package edu.uoc.epcsd.catalog.unitTests;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 import edu.uoc.epcsd.catalog.domain.Category;
 import edu.uoc.epcsd.catalog.domain.repository.CategoryRepository;
