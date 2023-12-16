@@ -19,6 +19,7 @@ import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import java.net.URI;
 import java.util.List;
+import java.util.Optional;
 
 @Log4j2
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
@@ -112,4 +113,25 @@ public class ProductRESTController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The specified product id " + productId + " does not exist.", e);
         }
     }
+
+    @PutMapping("/{productId}")
+    public ResponseEntity<Void> updateProduct(@PathVariable @NotNull Long productId, @RequestBody @NotNull @Valid Product product) {
+        log.trace("updateProduct");
+
+        Optional<Product> productData = productService.findProductById(productId);
+
+        if (productData.isPresent()) {
+                Product p = productData.get();
+                p.setName(product.getName());
+                p.setDescription(product.getDescription());
+                p.setBrand(product.getBrand());
+                p.setModel(product.getModel());
+                p.setDailyPrice(product.getDailyPrice());
+                productService.updateProduct(p);
+                return ResponseEntity.noContent().build();
+        } else{
+            return ResponseEntity.notFound().build();
+        }
+    }
 }
+

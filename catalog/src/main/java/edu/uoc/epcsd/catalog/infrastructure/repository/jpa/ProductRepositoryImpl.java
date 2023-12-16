@@ -61,4 +61,11 @@ public class ProductRepositoryImpl implements ProductRepository {
     public void deleteProduct(Product product) {
         jpaRepository.delete(ProductEntity.fromDomain(product));
     }
+
+    @Override
+    public void updateProduct(Product product) {
+        ProductEntity productEntity = ProductEntity.fromDomain(product);
+        productEntity.setCategory(jpaCategoryRepository.getById(product.getCategoryId()));
+        jpaRepository.save(productEntity);
+    }
 }

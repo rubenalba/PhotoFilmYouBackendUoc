@@ -17,6 +17,7 @@ import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import java.net.URI;
 import java.util.List;
+import java.util.Optional;
 
 @Log4j2
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
@@ -80,4 +81,22 @@ public class CategoryRESTController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The specified parent category " + createCategoryRequest.getParentCategoryId() + " does not exist.", e);
         }
     }
+
+    @PutMapping("/{categoryId}")
+    public ResponseEntity<Void>updateCategory(@PathVariable @NotNull Long categoryId, @RequestBody @NotNull @Valid Category category){
+        log.trace("updateCategory");
+        Optional<Category> categoryData = categoryService.findCategoryById(categoryId);
+
+        if(categoryData.isPresent()){
+            Category c = categoryData.get();
+            c.setName(category.getName());
+            c.setDescription(category.getDescription());
+            c.setParentId(category.getParentId());
+            categoryService.updateCategory(c);
+            return ResponseEntity.noContent().build();
+        }else{
+            return ResponseEntity.notFound().build();
+        }
+    }
+
 }

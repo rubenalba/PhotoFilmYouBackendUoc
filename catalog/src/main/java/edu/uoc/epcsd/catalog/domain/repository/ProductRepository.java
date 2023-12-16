@@ -16,4 +16,6 @@ public interface ProductRepository {
     Long createProduct(Product product);
 
     void deleteProduct(Product product);
+
+    void updateProduct(Product product);
 }

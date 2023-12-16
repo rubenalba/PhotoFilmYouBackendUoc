@@ -20,4 +20,5 @@ public final class CreateUserRequest {
 
     @NotBlank
     private final String phoneNumber;
+
 }
