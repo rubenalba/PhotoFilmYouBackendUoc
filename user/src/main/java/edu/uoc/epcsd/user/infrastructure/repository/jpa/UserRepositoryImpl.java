@@ -27,11 +27,6 @@ public class UserRepositoryImpl implements UserRepository {
         return jpaRepository.findById(id).map(UserEntity::toDomain);
     }
 
-//    @Override
-//    public List<User> findAlertsByProductIdAndDate(Long productId, LocalDate availableOnDate) {
-//        return null;
-//    }
-
     @Override
     public Long createUser(User user) {
         return jpaRepository.save(UserEntity.fromDomain(user)).getId();
@@ -39,19 +34,18 @@ public class UserRepositoryImpl implements UserRepository {
 
 	@Override
 	public Optional<User> findUserByEmail(String username) {
-		// TODO Auto-generated method stub
 		return jpaRepository.findTopByEmail(username).map(UserEntity::toDomain);
 	}
 
-
-    public User save(User user) {
+    public void save(User user) {
         UserEntity userEntity = UserEntity.fromDomain(user);
-        return jpaRepository.save(userEntity).toDomain();
+        jpaRepository.save(userEntity).toDomain();
     }
 
-
-
-//    @Query("select a from Alert a where a.productId = ?1 and a.from <= ?2 and a.to >= ?2")
-//    List<Alert> findAlertsByProductIdAndInterval(Long productId, LocalDate availableOnDate);
-
+    @Override
+    public void updateUser(User user) {
+        UserEntity userEntity = UserEntity.fromDomain(user);
+        userEntity.setId(jpaRepository.getById(user.getId()).getId());
+        jpaRepository.save(userEntity);
+    }
 }

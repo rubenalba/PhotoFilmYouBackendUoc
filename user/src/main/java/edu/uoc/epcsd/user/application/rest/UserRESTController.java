@@ -19,6 +19,7 @@ import javax.validation.constraints.NotNull;
 import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Log4j2
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
@@ -37,7 +38,6 @@ public class UserRESTController {
         return userService.findAllUsers();
     }
 
-    
     @GetMapping("/{userId}")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<GetUserResponse> getUserById(@PathVariable @NotNull Long userId) {
@@ -47,7 +47,6 @@ public class UserRESTController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-   
     @GetMapping("/toAlert")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<GetUserResponse[]> getUsersToAlert(@RequestParam @NotNull Long productId, @RequestParam @NotNull @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate availableOnDate) {
@@ -56,7 +55,6 @@ public class UserRESTController {
         return ResponseEntity.ok().body(userService.getUsersToAlert(productId, availableOnDate).stream().map(user -> GetUserResponse.fromDomain(user)).toArray(GetUserResponse[]::new));
     }
 
-    
     @PostMapping
     public ResponseEntity<GetUserResponse> createUser(@RequestBody @Valid CreateUserRequest createUserRequest) {
         log.trace("createUser");
@@ -79,8 +77,7 @@ public class UserRESTController {
                 .orElse(ResponseEntity.notFound().build());
 
     }
-    
-    
+
     @PostMapping("/authenticate")
     public ResponseEntity<User> authenticateUser(@RequestParam @NotNull String username, @RequestParam @NotNull String password) {
         log.trace("authenticateUser");
@@ -88,19 +85,13 @@ public class UserRESTController {
         User authenticatedUser = userService.authenticateUser(username, password);
 
         return ResponseEntity.ok(authenticatedUser);
-
     }
     
    
     @RequestMapping(value = "/logout", method = RequestMethod.POST)
     public String logout() {
-        // Cierra la sesión
-        //session.invalidate();
         return "Sesión cerrada";
     }
-
-
-
 
     @PostMapping("/resetPassword")
     public void resetPassword(@RequestParam @NotNull String email) {
@@ -108,16 +99,25 @@ public class UserRESTController {
          userService.resetPassword(email);
     }
 
-    @PostMapping("/updateUserData")
+    @PutMapping("/{userId}")
     @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<User> updateUserData(@RequestParam @NotNull Long id, @RequestParam @NotNull String fullname, @RequestParam @NotNull String phoneNumber,@RequestParam @NotNull String address) {
-        User updatedUser = userService.updateUserData(id,fullname,phoneNumber,address);
-        try {
-            return ResponseEntity.ok(updatedUser);
-        } catch (IllegalArgumentException e) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Error", e);
-        }
+    public ResponseEntity<User> updateUser(@PathVariable @NotNull Long userId, @RequestBody @NotNull @Valid User user) {
+        log.trace("Update User");
+        Optional<User> userData = userService.findUserById(userId);
 
+        if(userData.isPresent()){
+            User u = userData.get();
+            u.setFullName(user.getFullName());
+            u.setEmail(user.getEmail());
+            u.setAddress(user.getAddress());
+            u.setRole(user.getRole());
+            u.setPhoneNumber(user.getPhoneNumber());
+
+            userService.updateUser(u);
+            return ResponseEntity.noContent().build();
+        }else{
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @PostMapping("/updateUserPassword")
@@ -129,7 +129,5 @@ public class UserRESTController {
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Wrong password.", e);
         }
-
     }
-
 }

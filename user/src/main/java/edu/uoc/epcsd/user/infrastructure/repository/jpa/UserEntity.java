@@ -41,7 +41,6 @@ public class UserEntity implements DomainTranslatable<User> {
     private String address;
 
     @JsonIgnore
-   // @OneToMany(mappedBy = "user", orphanRemoval = true)
     @OneToMany(mappedBy = "user")
     private List<AlertEntity> alerts;
 

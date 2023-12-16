@@ -28,7 +28,6 @@ public class AlertRESTController {
 
     private final AlertService alertService;
 
-    
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public List<Alert> getAllAlerts() {
@@ -37,7 +36,6 @@ public class AlertRESTController {
         return alertService.findAllAlerts();
     }
 
-    
     @GetMapping("/{alertId}")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<Alert> getAlertById(@PathVariable @NotNull Long alertId) {
@@ -47,7 +45,6 @@ public class AlertRESTController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    
     @GetMapping("/byProductAndDate")
     @ResponseStatus(HttpStatus.OK)
     public List<Alert> getAlertsByProductAndDate(@RequestParam @NotNull Long productId, @RequestParam @NotNull @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate availableOnDate) {
@@ -56,7 +53,6 @@ public class AlertRESTController {
         return alertService.findAlertsByProductAndDate(productId, availableOnDate);
     }
 
-    
     @GetMapping("/byUserAndInterval")
     @ResponseStatus(HttpStatus.OK)
     public List<Alert> getAlertsByUserAndInterval(@RequestParam @NotNull Long userId, @RequestParam @NotNull @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate, @RequestParam @NotNull @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate toDate) {
@@ -72,8 +68,7 @@ public class AlertRESTController {
 
         return alertService.findAlertsByUserId(userId);
     }
-    
-    
+
     @PostMapping
     public ResponseEntity<Long> createAlert(@RequestBody @Valid CreateAlertRequest createAlertRequest) {
         log.trace("createAlert");
@@ -104,10 +99,10 @@ public class AlertRESTController {
         log.trace("deleteAlert");
 
         try {
-            // Lógica para borrar la alerta con el ID proporcionado
-            alertService.deleteAlert(id);
 
+            alertService.deleteAlert(id);
             return ResponseEntity.ok("Alerta eliminada con éxito");
+
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Alerta no encontrada", e);
         } catch (RestClientException e) {

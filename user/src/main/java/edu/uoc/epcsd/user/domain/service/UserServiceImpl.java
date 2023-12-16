@@ -71,61 +71,44 @@ public class UserServiceImpl implements UserService {
 
     	if (userOptional.isPresent()) {
     	    User user = userOptional.get();
-	        if (user != null) {   // Verifica si se encontró un usuario con el email
+	        if (user != null) {
 	           log.trace("reseteando password...");
-	           String newPassword = UUID.randomUUID().toString().substring(0, 8); // Genera contraseña aleatoria de longitud 8
+	           String newPassword = UUID.randomUUID().toString().substring(0, 8);
 	           user.setPassword(newPassword);
 	           userRepository.save(user);
 	           System.out.println("newPassword");
-	            //envio por mail
-	            String subject = "photoFilmYou user updated";
-	            String body = "Your new key is: "+newPassword;
-                emailService.send(body,subject, user.getEmail());
-	            log.info("Email has been sent to user " + user.getEmail());
-	        }
+               SendEmail(newPassword, user);
+            }
         }else {
-        	// Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.
             log.warn("No user found with email: {}", email);
         }
     }
 
-    public User updateUserData(Long id, String fullName,String phoneNumber, String address) {
-        Optional<User> userOptional = findUserById(id);;
-
-        if (userOptional.isPresent()) {
-            User user = userOptional.get();
-            log.trace("actualizando datos usuario: "+user.getEmail());
-            user.setFullName(fullName);
-            user.setPhoneNumber(phoneNumber);
-            user.setAddress(address);
-            System.out.println("Usuario actualizado");
-            userRepository.save(user);
-            return user;
-        }else {
-            // Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.
-            log.warn("No user found with id: {}", id);
-            return null;
-        }
+    private void SendEmail(String newPassword, User user) {
+        String subject = "photoFilmYou user updated";
+        String body = "Your new key is: "+ newPassword;
+        emailService.send(body,subject, user.getEmail());
+        log.info("Email has been sent to user " + user.getEmail());
     }
 
-    public User updateUserPassword(Long id, String password, String newPassword) throws Exception {
+    public void updateUser(User user) {
+      userRepository.updateUser(user);
+    }
+
+    public void updateUserPassword(Long id, String password, String newPassword) {
         Optional<User> userOptional = findUserById(id);
 
         if (userOptional.isPresent()) {
             User user = userOptional.get();
-            if (user != null && isPasswordValid(user,password)) {   // Verifica si la pass es correcta
+            if (isPasswordValid(user,password)) {
                 log.trace("actualizando contraseña usuario: "+user.getEmail());
                 user.setPassword(newPassword);
                 userRepository.save(user);
-                return user;
-            }else {  // la contraseña no es correcta
+            }else {
                 throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Wrong password. ");
-
             }
         }else {
-            // Manejar el caso en el que no se encuentra ningún usuario con el correo electrónico proporcionado.
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found. ");
-
         }
     }
 }

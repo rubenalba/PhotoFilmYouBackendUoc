@@ -52,15 +52,13 @@ public class AlertServiceImpl implements AlertService {
 
     public Long createAlert(Alert alert) {
 
-        // check that the product exists
         new RestTemplate().getForEntity(productServiceUrl, GetProductResponse.class, alert.getProductId()).getBody();
 
         return alertRepository.createAlert(alert);
     }
     
     public void deleteAlert(Long id) {
-        // Verificar si la alerta existe antes de intentar eliminarla
-        if (alertRepository.findAlertById(id) != null) {
+        if (alertRepository.findAlertById(id).isPresent()) {
             alertRepository.deleteAlertById(id);
         } else {
         	throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Alerta no encontrada");

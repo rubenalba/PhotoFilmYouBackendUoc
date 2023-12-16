@@ -15,5 +15,7 @@ public interface UserRepository {
 
 	Optional<User> findUserByEmail(String username);
 
-    User save(User user);
+    void save(User user);
+
+    void updateUser(User user);
 }
