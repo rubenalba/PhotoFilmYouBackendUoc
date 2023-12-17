@@ -78,8 +78,13 @@ integration-test:
       - ./catalog/target/*
       - $IMAGE_TAG
     expire_in: 2 hours
+  cache:
+    key: "sonar"
+    paths:
+      - ./catalog/target/*
+    policy: pull-push
   rules: # only when MR merged to main
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH
       when: on_success
 
 
