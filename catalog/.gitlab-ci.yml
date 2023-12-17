@@ -32,7 +32,7 @@ sonarqube-check:
     SONAR_TOKEN: "598b8018cef9e2873da27b9566f0114f545c0449"
     MAVEN_OPTS: "--add-opens java.base/java.lang=ALL-UNNAMED"
   cache:
-    key: "sonar"
+    key: "sonar-catalog"
     paths:
       - ./catalog/target/*
     policy: pull
@@ -80,12 +80,12 @@ integration-test:
       - $IMAGE_TAG
     expire_in: 2 hours
   cache:
-    key: "sonar"
+    key: "sonar-catalog"
     paths:
       - ./catalog/target/*
     policy: pull-push
   rules: # only when MR merged to main
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH
       when: on_success
 
 
