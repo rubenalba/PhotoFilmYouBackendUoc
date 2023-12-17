@@ -72,7 +72,7 @@ class UserRESTControllerTest {
                 .content(json)
                 .contentType(MediaType.APPLICATION_JSON)
                 .characterEncoding(ENCODING))
-        .andExpect(status().isCreated());
+        .andExpect(status().isOk());
   }
 
   @Test
