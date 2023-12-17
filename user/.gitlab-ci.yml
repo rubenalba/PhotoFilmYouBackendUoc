@@ -7,7 +7,7 @@ variables:
   IMAGE_TAG: "user-0.0.0"
 
 workflow:
-  rules:
+  rules:    # Run all jobs if triggered by parent pipeline
     - if: $CI_PIPELINE_SOURCE == "parent_pipeline"
 
 
