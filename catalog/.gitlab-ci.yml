@@ -1,8 +1,7 @@
 stages:
-  - commit
-  - integration
-  - deploy
-
+  - commit        # build-job -> sonar -> unit-test
+  - integration   # integration-test
+  - deploy        # dockerHub-push
 
 variables:
   IMAGE_TAG: "catalog-0.0.0"
@@ -10,6 +9,7 @@ variables:
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "parent_pipeline"
+
 
 build-job:
   image: adoptopenjdk/maven-openjdk11:latest
