@@ -3,10 +3,10 @@ stages:
 
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS   # don't trigger branch if it has open MR
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_OPEN_MERGE_REQUESTS   # don't trigger branch if it has open MR
       when: never
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"      # MR created/updated
-    - if: $CI_COMMIT_BRANCH == "main"               # MR merged to main
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"            # MR created/updated
+    - if: $CI_COMMIT_BRANCH == "main"                             # MR merged to main
 
 
 microservice_catalog:
