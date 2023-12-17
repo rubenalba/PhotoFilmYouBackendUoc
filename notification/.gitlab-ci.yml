@@ -31,7 +31,7 @@ sonarqube-check:
     SONAR_HOST_URL: "http://pdp-pds-sq.uoclabs.uoc.es/"
     SONAR_TOKEN: "598b8018cef9e2873da27b9566f0114f545c0449"
     MAVEN_OPTS: "--add-opens java.base/java.lang=ALL-UNNAMED"
-  cache:
+  cache:    # pull test reports
     key: "sonar"
     paths:
       - ./notification/target/*
