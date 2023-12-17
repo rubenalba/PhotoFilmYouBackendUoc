@@ -1,7 +1,7 @@
 stages:
-  - commit
-  - integration
-  - deploy
+  - commit        # build-job -> sonar -> unit-test
+  - integration   # integration-test
+  - deploy        # dockerHub-push
 
 variables:
   IMAGE_TAG: "notification-0.0.0"
