@@ -45,7 +45,7 @@ public class ItemRESTController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/product/{id}")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<List<Item>> getItemsByProductId(@PathVariable @NotBlank Long id) {
         log.trace("getItemsByProductId");
