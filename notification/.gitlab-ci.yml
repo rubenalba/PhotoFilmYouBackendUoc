@@ -33,6 +33,8 @@ sonarqube-check:
     MAVEN_OPTS: "--add-opens java.base/java.lang=ALL-UNNAMED"
   cache:    # pull test reports
     key: "sonar-notification"
+    fallback_keys:
+      - "sonar-notification-protected"
     paths:
       - ./notification/target/*
     policy: pull

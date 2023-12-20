@@ -33,6 +33,8 @@ sonarqube-check:
     MAVEN_OPTS: "--add-opens java.base/java.lang=ALL-UNNAMED"
   cache:
     key: "sonar-user"
+    fallback_keys:
+      - "sonar-user-protected"
     paths:
       - ./user/target/*
     policy: pull
