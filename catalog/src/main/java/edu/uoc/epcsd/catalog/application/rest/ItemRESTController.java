@@ -45,6 +45,24 @@ public class ItemRESTController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @GetMapping("/product/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<List<Item>> getItemsByProductId(@PathVariable @NotBlank Long id) {
+        log.trace("getItemsByProductId");
+        try {
+            List<Item> items = itemService.findByProductId(id);
+
+            if (items.isEmpty()) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No items found with the specified product id");
+            }
+
+            return ResponseEntity.ok(items);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid product id");
+        }
+    }
+
+
     @PatchMapping("/{serialNumber}")
     public ResponseEntity<Item> setOperational(@PathVariable @NotBlank String serialNumber, @RequestBody @NotNull boolean operational) {
 
