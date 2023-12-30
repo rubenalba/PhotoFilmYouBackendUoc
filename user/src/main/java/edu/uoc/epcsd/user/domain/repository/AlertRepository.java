@@ -2,7 +2,7 @@ package edu.uoc.epcsd.user.domain.repository;
 
 
 import edu.uoc.epcsd.user.domain.Alert;
-
+import edu.uoc.epcsd.user.infrastructure.repository.jpa.AlertEntity;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -19,7 +19,11 @@ public interface AlertRepository {
 
     Long createAlert(Alert alert);
 
-	void deleteAlertById(Long id);
+    void deleteAlertById(Long id);
 
-	List<Alert> findAlertsByUserId(Long userId);
+    List<Alert> findAlertsByUserId(Long userId);
+
+    List<Alert> findAlertsByUserIds(List<Long> ids);
+
+    void deleteAlerts(List<AlertEntity> alerts);
 }

@@ -132,4 +132,13 @@ public class UserRESTController {
 
     }
 
+
+    @DeleteMapping("{idAdministrator}/{ids}")
+    public ResponseEntity<Boolean> deleteUsers(@PathVariable @NotNull Long idAdministrator, @PathVariable @NotNull   List<Long>ids) {
+        if(!userService.deleteUsers(idAdministrator,ids)){
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        }
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+
 }

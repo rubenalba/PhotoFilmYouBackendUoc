@@ -42,4 +42,12 @@ public class UserRepositoryImpl implements UserRepository {
         return jpaRepository.save(userEntity).toDomain();
     }
 
+    @Override
+    public void deleteUsers(List<Long> ids) {
+        jpaRepository.deleteAllById(ids);
+    }
+    @Override
+    public Optional<List<User>> findUsersById(List<Long> ids) {
+        return Optional.of(jpaRepository.findAllById(ids).stream().map(UserEntity::toDomain).collect(Collectors.toList()));
+    }
 }

@@ -1,8 +1,10 @@
 package edu.uoc.epcsd.user.domain.service;
 
+import edu.uoc.epcsd.user.domain.Alert;
 import edu.uoc.epcsd.user.domain.User;
 import edu.uoc.epcsd.user.domain.repository.AlertRepository;
 import edu.uoc.epcsd.user.domain.repository.UserRepository;
+import edu.uoc.epcsd.user.infrastructure.repository.jpa.AlertEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -127,5 +129,24 @@ public class UserServiceImpl implements UserService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found. ");
 
         }
+    }
+
+    @Override
+    public boolean deleteUsers(Long idAdministrator, List<Long> usersId) {
+        Optional<User> user = userRepository.findUserById(idAdministrator);
+        if(user.isPresent()){
+            if(user.get().getRole().equals("admin")){
+                List<Alert> alerts = alertRepository.findAlertsByUserIds(usersId);
+                if(!alerts.isEmpty()){
+                    alertRepository.deleteAlerts(alerts.stream().map(AlertEntity::fromDomain).collect(Collectors.toList()));
+                }
+                Optional<List<User>> users = userRepository.findUsersById(usersId);
+                if(users.isPresent()){
+                    userRepository.deleteUsers(users.get().stream().map(User::getId).collect(Collectors.toList()));
+                }
+                return true;
+            }
+        }
+        return false;
     }
 }
