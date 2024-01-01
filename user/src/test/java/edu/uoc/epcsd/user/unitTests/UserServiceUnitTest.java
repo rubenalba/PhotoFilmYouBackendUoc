@@ -2,9 +2,15 @@ package edu.uoc.epcsd.user.unitTests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import edu.uoc.epcsd.user.domain.Alert;
+import edu.uoc.epcsd.user.domain.repository.AlertRepository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -23,6 +29,9 @@ public class UserServiceUnitTest {
 
     @Mock
     private UserRepository userRepository;
+
+    @Mock
+    private AlertRepository alertRepository;
 
     @InjectMocks
     private UserServiceImpl userService;
@@ -116,6 +125,41 @@ public class UserServiceUnitTest {
         assertEquals("user1@email.com", result.get().getEmail());
     }
 
+    @Test
+    public void testDeleteUsers() {
+        // Arrange
+        Long idAdministrator = 1L;
+        List<Long> usersId = List.of(2L, 3L);
 
+        User admin = new User();
+        admin.setId(idAdministrator);
+        admin.setRole("admin");
+
+        User user = new User();
+        user.setId(8L);
+        user.setRole("user");
+
+
+        Alert alert = new Alert();
+        alert.setId(1L);
+        Alert alert2 = new Alert();
+        alert.setId(2L);
+
+        when(userRepository.findUserById(idAdministrator)).thenReturn(Optional.of(admin));
+
+        List<Alert> alerts = List.of(alert, alert2);
+        when(alertRepository.findAlertsByUserIds(usersId)).thenReturn(alerts);
+
+        List<User> usersToDelete = List.of(user);
+        when(userRepository.findUsersById(usersId)).thenReturn(Optional.of(usersToDelete));
+
+        // Act
+        boolean result = userService.deleteUsers(idAdministrator, usersId);
+
+        // Assert
+        assertTrue(result);
+        verify(alertRepository, times(1)).deleteAlerts(anyList());
+        verify(userRepository, times(1)).deleteUsers(anyList());
+    }
 
 }

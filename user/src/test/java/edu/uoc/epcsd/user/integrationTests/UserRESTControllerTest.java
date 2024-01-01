@@ -90,11 +90,46 @@ class UserRESTControllerTest {
 
   @Test
   void resetPassword() throws Exception {
+    String json = "{\n" +
+        "    \"email\": \"test@example.com\",\n" +
+        "    \"fullName\": \"user will delete\",\n" +
+        "    \"phoneNumber\": \"123456789\",\n" +
+        "    \"password\": \"1234\"\n" +
+        "}";
     mockMvc.perform(
-            MockMvcRequestBuilders.post("/users/resetPassword")
-                .param("email", "newuser@example.com")
+            MockMvcRequestBuilders.post("/users")
+                .content(json)
                 .contentType(MediaType.APPLICATION_JSON)
                 .characterEncoding(ENCODING))
         .andExpect(status().isOk());
+
+
+    mockMvc.perform(
+            MockMvcRequestBuilders.post("/6/8")
+                .characterEncoding(ENCODING))
+        .andExpect(status().isOk());
   }
+
+
+  @Test
+  void deleteUser() throws Exception {
+    String json = "{\n" +
+        "    \"email\": \"test@example.com\",\n" +
+        "    \"fullName\": \"user will delete\",\n" +
+        "    \"phoneNumber\": \"123456789\",\n" +
+        "    \"password\": \"1234\"\n" +
+        "}";
+    mockMvc.perform(
+            MockMvcRequestBuilders.post("/users")
+                .content(json)
+                .contentType(MediaType.APPLICATION_JSON)
+                .characterEncoding(ENCODING))
+        .andExpect(status().isOk());
+
+    mockMvc.perform(
+            MockMvcRequestBuilders.delete("/users/6/8")
+                .characterEncoding(ENCODING))
+        .andExpect(status().isNoContent());
+  }
+
 }
