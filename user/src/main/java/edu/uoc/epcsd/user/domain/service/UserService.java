@@ -27,4 +27,5 @@ public interface UserService {
 
     User updateUserPassword(@NotNull Long id, @NotNull String password, @NotNull String newPassword) throws Exception;
 
+    boolean deleteUsers(Long idAdministrator, List<Long> ids);
 }

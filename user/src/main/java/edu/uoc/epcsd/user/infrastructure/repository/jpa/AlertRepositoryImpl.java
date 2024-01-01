@@ -55,9 +55,20 @@ public class AlertRepositoryImpl implements AlertRepository {
 
         return jpaRepository.save(alertEntity).getId();
     }
-    
+
+    @Override
+    public List<Alert> findAlertsByUserIds(List<Long> usersId) {
+        return jpaRepository.findAlertsByUsersId(usersId).
+            stream().map(AlertEntity::toDomain).collect(Collectors.toList());
+    }
+
     @Override
     public void deleteAlertById(Long id) {
         jpaRepository.deleteById(id);
+    }
+
+    @Override
+    public void deleteAlerts(List<AlertEntity> alerts) {
+        jpaRepository.deleteAll(alerts);
     }
 }
