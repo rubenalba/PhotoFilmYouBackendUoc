@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
@@ -25,7 +26,7 @@ public class CategoryEntity extends CatalogElement implements DomainTranslatable
     private CategoryEntity parent;
 
     @JsonIgnore
-    @OneToMany(mappedBy = "parent")
+    @OneToMany(mappedBy = "parent",  cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CategoryEntity> children;
 
     public static CategoryEntity fromDomain(Category category) {

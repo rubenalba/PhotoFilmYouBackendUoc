@@ -3,6 +3,7 @@ package edu.uoc.epcsd.catalog.domain.service;
 
 import edu.uoc.epcsd.catalog.domain.Category;
 import edu.uoc.epcsd.catalog.domain.repository.CategoryRepository;
+import edu.uoc.epcsd.catalog.domain.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,5 +43,11 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public void updateCategory(Category category){
         categoryRepository.updateCategory(category);
+    }
+
+    @Override
+    public void deleteCategory(Long categoryId) {
+        Category category = categoryRepository.findCategoryById(categoryId).orElseThrow(IllegalArgumentException::new);
+        categoryRepository.deleteCategory(category);
     }
 }

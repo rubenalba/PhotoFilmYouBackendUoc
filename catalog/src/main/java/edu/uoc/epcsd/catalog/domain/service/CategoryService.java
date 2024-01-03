@@ -17,4 +17,5 @@ public interface CategoryService {
 
     void updateCategory(Category category);
 
+    void deleteCategory(Long categoryId);
 }

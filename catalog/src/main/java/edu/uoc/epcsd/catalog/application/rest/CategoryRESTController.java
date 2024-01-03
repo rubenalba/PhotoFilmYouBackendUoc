@@ -99,4 +99,14 @@ public class CategoryRESTController {
         }
     }
 
+    @DeleteMapping("/{categoryId}")
+    public ResponseEntity<Boolean>deleteCategory(@PathVariable @NotNull Long categoryId){
+        log.trace("deleteCategory");
+        try{
+            categoryService.deleteCategory(categoryId);
+            return new ResponseEntity<>(true, HttpStatus.OK);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The specified category " + categoryId + " does not exist.", e);
+        }
+    }
 }
