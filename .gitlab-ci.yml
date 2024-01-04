@@ -16,7 +16,7 @@ microservice_catalog:
   rules: # only trigger pipeline when MR created and MR merged to main
     - changes:
         paths:
-          - catalog/*
+          - catalog/**/*
           - docker-compose.yml
           - stack.yml
 
@@ -30,7 +30,7 @@ microservice_notification:
   rules: # only trigger pipeline when MR created and MR merged to main
     - changes:
         paths:
-          - notification/*
+          - notification/**/*
           - docker-compose.yml
           - stack.yml
 
@@ -44,6 +44,6 @@ microservice_user:
   rules: # only trigger pipeline when MR created and MR merged to main
     - changes:
         paths:
-          - user/*
+          - user/**/*
           - docker-compose.yml
           - stack.yml
