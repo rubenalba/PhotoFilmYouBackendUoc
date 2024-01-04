@@ -61,7 +61,7 @@ public class ProductEntity extends CatalogElement implements DomainTranslatable<
                 .dailyPrice(this.getDailyPrice())
                 .brand(this.getBrand())
                 .model(this.getModel())
-                .categoryId(this.getCategory().getId())
+                .categoryId(this.getCategory() == null?null:this.getCategory().getId())
                 .build();
     }
 }
