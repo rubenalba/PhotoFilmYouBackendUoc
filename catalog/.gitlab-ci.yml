@@ -70,9 +70,9 @@ integration-test:
   before_script:      # Compose and run all the services
     - docker-compose down
     - docker-compose up --build -d
-  script:       # Testear el microservicio (--target test-export) y exportar los test reports
+  script:       # Test microservice (--target test-export) and export test reports
     - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./catalog/ --network=host ./catalog
-    - docker image tag docker.io/library/photofilmyoubackend-catalog grupoa1/grupoa1:$IMAGE_TAG       # Renombrar imagen
+    - docker image tag docker.io/library/photofilmyoubackend-catalog grupoa1/grupoa1:$IMAGE_TAG       # Rename image
     - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Save docker image
   artifacts:
     paths:
@@ -84,7 +84,7 @@ integration-test:
     paths:
       - ./catalog/target/*
     policy: pull-push
-  rules:      # only when MR merged to main
+  rules:          # only when MR merged to main
     - if: $CI_COMMIT_BRANCH == "main"
       when: on_success
 
