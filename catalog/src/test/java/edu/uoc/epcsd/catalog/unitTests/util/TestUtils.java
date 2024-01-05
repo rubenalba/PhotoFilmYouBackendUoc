@@ -3,7 +3,6 @@ package edu.uoc.epcsd.catalog.unitTests.util;
 import edu.uoc.epcsd.catalog.domain.ItemStatus;
 
 public class TestUtils {
-
 		public static class ItemUnitTest{						
 			public static final String SERIAL_NUMBER = "string1";
 			public static final ItemStatus STATUS = ItemStatus.NON_OPERATIONAL;		    
@@ -20,5 +19,4 @@ public class TestUtils {
 			public static final Long CATEGORY_ID = (long) 2;
 			public static final long NON_EXISTENT_ID = -999L;
 		}
-
 }
