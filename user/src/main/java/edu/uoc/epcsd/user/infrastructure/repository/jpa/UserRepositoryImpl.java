@@ -19,7 +19,7 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public List<User> findAllUsers() {
-        return jpaRepository.findAll().stream().map(UserEntity::toDomain).collect(Collectors.toList());
+        return jpaRepository.findAllUsers().stream().map(UserEntity::toDomain).collect(Collectors.toList());
     }
 
     @Override
