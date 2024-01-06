@@ -67,13 +67,13 @@ integration-test:
   stage: integration
   services:
     - docker:dind
-  before_script:      # Levantar todos los servicios
+  before_script:      # Compose and run all the services
     - docker-compose down
     - docker-compose up --build -d
-  script:       # Testear el microservicio (--target test-export) y exportar los test reports
+  script:       # Test microservice (--target test-export) and export test reports
     - DOCKER_BUILDKIT=1 docker build -t grupoa1/grupoa1:$IMAGE_TAG --target test-export --output ./notification/ --network=host ./notification
-    - docker image tag docker.io/library/photofilmyoubackend-notification grupoa1/grupoa1:$IMAGE_TAG      # Renombrar imagen
-    - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Guardar imagen docker en pipeline
+    - docker image tag docker.io/library/photofilmyoubackend-notification grupoa1/grupoa1:$IMAGE_TAG      # Rename image
+    - docker save grupoa1/grupoa1:$IMAGE_TAG > $IMAGE_TAG       # Save docker image
   artifacts:
     paths:
       - ./notification/target/*
@@ -96,7 +96,7 @@ dockerHub-push:
     - docker:dind
   needs:
     - job: integration-test
-      artifacts: true        # Recupera la imagen docker guardada
+      artifacts: true        # Get previously saved docker image
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   before_script:
@@ -104,6 +104,6 @@ dockerHub-push:
   script:
     - docker load -i $IMAGE_TAG
     - docker push grupoa1/grupoa1:$IMAGE_TAG
-  rules: # only when MR merged to main
+  rules:              # only when MR merged to main
     - if: $CI_COMMIT_BRANCH == "main"
       when: on_success
