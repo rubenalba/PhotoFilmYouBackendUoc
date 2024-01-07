@@ -98,7 +98,7 @@ class CategoryRESTControllerTest {
     createCategory();
 
     mockMvc.perform(
-                    MockMvcRequestBuilders.delete("/categories/1")
+                    MockMvcRequestBuilders.delete("/categories/4")
                             .contentType(MediaType.APPLICATION_JSON)
                             .characterEncoding(ENCODING))
             .andExpect(status().isOk());
