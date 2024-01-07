@@ -84,9 +84,9 @@ integration-test:
     paths:
       - ./catalog/target/*
     policy: pull-push
-  rules: # only when MR merged to main
-    - if: $CI_COMMIT_BRANCH == "main"
-      when: on_success
+  #rules: # only when MR merged to main
+   # - if: $CI_COMMIT_BRANCH == "main"
+    #  when: on_success
 
 
 dockerHub-push:
