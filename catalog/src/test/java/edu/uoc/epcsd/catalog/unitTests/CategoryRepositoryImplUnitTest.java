@@ -9,7 +9,6 @@ import edu.uoc.epcsd.catalog.domain.Category;
 import edu.uoc.epcsd.catalog.infrastructure.repository.jpa.*;
 import java.util.List;
 import java.util.Optional;
-
 import org.junit.jupiter.api.Test;
 
 public class CategoryRepositoryImplUnitTest {
