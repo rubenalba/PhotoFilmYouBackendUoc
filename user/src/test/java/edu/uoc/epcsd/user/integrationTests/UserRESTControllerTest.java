@@ -37,7 +37,7 @@ class UserRESTControllerTest {
 
   @Test
   void getUserById() throws Exception {
-    createUser();
+
     mockMvc.perform(
             MockMvcRequestBuilders.get("/users/1")
                 .contentType(MediaType.APPLICATION_JSON)
