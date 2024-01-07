@@ -26,7 +26,7 @@ public class CategoryEntity extends CatalogElement implements DomainTranslatable
     private CategoryEntity parent;
 
     @JsonIgnore
-    @OneToMany(mappedBy = "parent",  cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "parent")
     private List<CategoryEntity> children;
 
     public static CategoryEntity fromDomain(Category category) {
