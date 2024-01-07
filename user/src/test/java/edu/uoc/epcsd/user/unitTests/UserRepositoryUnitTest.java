@@ -34,11 +34,11 @@ public class UserRepositoryUnitTest {
 
     @Test
     public void testFindAllUsers() {
-        when(jpaRepository.findAll()).thenReturn(List.of(userEntity));
+        when(jpaRepository.findAllUsers()).thenReturn(List.of(userEntity));
 
         List<User> users = userRepository.findAllUsers();
 
-        verify(jpaRepository, times(1)).findAll();
+        verify(jpaRepository, times(1)).findAllUsers();
         assertTrue(users.size() == 1);
     }
 
