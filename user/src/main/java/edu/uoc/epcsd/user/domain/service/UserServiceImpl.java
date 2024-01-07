@@ -1,8 +1,10 @@
 package edu.uoc.epcsd.user.domain.service;
 
+import edu.uoc.epcsd.user.domain.Alert;
 import edu.uoc.epcsd.user.domain.User;
 import edu.uoc.epcsd.user.domain.repository.AlertRepository;
 import edu.uoc.epcsd.user.domain.repository.UserRepository;
+import edu.uoc.epcsd.user.infrastructure.repository.jpa.AlertEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,7 +42,15 @@ public class UserServiceImpl implements UserService {
     }
 
     public Long createUser(User user) {
-        return userRepository.createUser(user);
+        Optional<User> existingUser= this.findUserByEmail(user.getEmail());
+        if(existingUser.isPresent()){
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "User already exists ");
+        }
+    return userRepository.createUser(user);
+    }
+
+    public Optional<User> findUserByEmail(String email) {
+        return userRepository.findUserByEmail(email);
     }
 
     public Set<User> getUsersToAlert(Long productId, LocalDate availableOnDate) {
@@ -48,16 +58,16 @@ public class UserServiceImpl implements UserService {
                 .stream().map(alert -> userRepository.findUserById(alert.getUserId()).get()).collect(Collectors.toSet());
     }
     
-    public User authenticateUser(String username, String password) {
+    public User authenticateUser(String email, String password) {
 
-    	User user = userRepository.findUserByEmail(username).get();
+        Optional<User> existingUser= this.findUserByEmail(email);
 
-        if(user == null){
+        if(existingUser.isEmpty()){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found. ");
-        }else if(!(isPasswordValid(user, password))){
+        }else if(!(isPasswordValid(existingUser.get(), password))){
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Wrong password. ");
         }else{ // Verifica que se encontró un usuario con el email del usuario y que la contraseña coincide
-            return user; // Autenticación exitosa
+            return existingUser.get(); // Autenticación exitosa
         }
 
     }
@@ -127,5 +137,24 @@ public class UserServiceImpl implements UserService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found. ");
 
         }
+    }
+
+    @Override
+    public boolean deleteUsers(Long idAdministrator, List<Long> usersId) {
+        Optional<User> user = userRepository.findUserById(idAdministrator);
+        if(user.isPresent()){
+            if(user.get().getRole().equals("admin")){
+                List<Alert> alerts = alertRepository.findAlertsByUserIds(usersId);
+                if(!alerts.isEmpty()){
+                    alertRepository.deleteAlerts(alerts.stream().map(AlertEntity::fromDomain).collect(Collectors.toList()));
+                }
+                Optional<List<User>> users = userRepository.findUsersById(usersId);
+                if(users.isPresent()){
+                    userRepository.deleteUsers(users.get().stream().map(User::getId).collect(Collectors.toList()));
+                }
+                return true;
+            }
+        }
+        return false;
     }
 }

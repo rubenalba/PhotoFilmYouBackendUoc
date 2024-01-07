@@ -13,7 +13,11 @@ public interface UserRepository {
 
     Long createUser(User user);
 
-	Optional<User> findUserByEmail(String username);
+    Optional<User> findUserByEmail(String username);
 
     User save(User user);
+
+    void deleteUsers(List<Long> ids);
+
+    Optional<List<User>> findUsersById(List<Long> ids);
 }
