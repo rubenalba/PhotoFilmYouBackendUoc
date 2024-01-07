@@ -42,7 +42,15 @@ public class UserServiceImpl implements UserService {
     }
 
     public Long createUser(User user) {
-        return userRepository.createUser(user);
+        Optional<User> existingUser= this.findUserByEmail(user.getEmail());
+        if(existingUser.isPresent()){
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "User already exists ");
+        }
+    return userRepository.createUser(user);
+    }
+
+    public Optional<User> findUserByEmail(String email) {
+        return userRepository.findUserByEmail(email);
     }
 
     public Set<User> getUsersToAlert(Long productId, LocalDate availableOnDate) {
@@ -50,16 +58,16 @@ public class UserServiceImpl implements UserService {
                 .stream().map(alert -> userRepository.findUserById(alert.getUserId()).get()).collect(Collectors.toSet());
     }
     
-    public User authenticateUser(String username, String password) {
+    public User authenticateUser(String email, String password) {
 
-    	User user = userRepository.findUserByEmail(username).get();
+        Optional<User> existingUser= this.findUserByEmail(email);
 
-        if(user == null){
+        if(existingUser.isEmpty()){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found. ");
-        }else if(!(isPasswordValid(user, password))){
+        }else if(!(isPasswordValid(existingUser.get(), password))){
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Wrong password. ");
         }else{ // Verifica que se encontró un usuario con el email del usuario y que la contraseña coincide
-            return user; // Autenticación exitosa
+            return existingUser.get(); // Autenticación exitosa
         }
 
     }
