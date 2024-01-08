@@ -5,6 +5,7 @@ import edu.uoc.epcsd.catalog.domain.repository.CategoryRepository;
 import edu.uoc.epcsd.catalog.infrastructure.repository.jpa.CategoryEntity;
 import edu.uoc.epcsd.catalog.infrastructure.repository.jpa.CategoryRepositoryImpl;
 import edu.uoc.epcsd.catalog.infrastructure.repository.jpa.SpringDataCategoryRepository;
+import edu.uoc.epcsd.catalog.infrastructure.repository.jpa.SpringDataProductRepository;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,17 +21,19 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @RunWith(SpringRunner.class)
 @DataJpaTest
-@EntityScan
+@EntityScan("edu.uoc.epcsd.catalog.infrastructure.repository.jpa")
 @AutoConfigureTestDatabase(replace= AutoConfigureTestDatabase.Replace.NONE)
 public class CatalogRepositoryIntegrationTest {
     @Autowired
     private TestEntityManager entityManager;
     @Autowired
     private SpringDataCategoryRepository springDataCategoryRepository;
+    @Autowired
+    private SpringDataProductRepository jpaProductRepository;
     private CategoryRepository categoryRepository;
     @Test
     public void whenFindCategoryById_thenReturnCategory() {
-    	 categoryRepository = new CategoryRepositoryImpl(springDataCategoryRepository);
+    	 categoryRepository = new CategoryRepositoryImpl(springDataCategoryRepository, jpaProductRepository);
          Category categoria1 = new Category();
          categoria1.setName("Cámaras");
          categoria1.setDescription("Cámaras");

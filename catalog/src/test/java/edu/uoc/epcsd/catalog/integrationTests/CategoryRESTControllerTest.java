@@ -92,4 +92,16 @@ class CategoryRESTControllerTest {
                 .characterEncoding(ENCODING))
         .andExpect(status().isNoContent());
   }
+
+  @Test
+  void deleteCategory() throws Exception {
+    createCategory();
+
+    mockMvc.perform(
+                    MockMvcRequestBuilders.delete("/categories/4")
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .characterEncoding(ENCODING))
+            .andExpect(status().isOk());
+  }
+
 }

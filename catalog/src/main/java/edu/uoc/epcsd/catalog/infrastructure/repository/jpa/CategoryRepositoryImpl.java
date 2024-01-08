@@ -20,6 +20,7 @@ import static org.springframework.data.domain.ExampleMatcher.GenericPropertyMatc
 public class CategoryRepositoryImpl implements CategoryRepository {
 
     private final SpringDataCategoryRepository jpaRepository;
+    private final SpringDataProductRepository jpaProductRepository;
 
     @Override
     public List<Category> findAllCategories() {
@@ -68,5 +69,31 @@ public class CategoryRepositoryImpl implements CategoryRepository {
         categoryEntity.setId(jpaRepository.getById(category.getId()).getId());
         categoryEntity.setParent(jpaRepository.getById(category.getParentId()));
         jpaRepository.save(categoryEntity);
+    }
+
+    @Override
+    public void deleteCategory(Category category) {
+        UnlinkProductInCategory(category);
+        deleteCategoryChildren(category);
+
+        jpaRepository.deleteById(jpaRepository.getById(category.getId()).getId());
+    }
+
+    private void deleteCategoryChildren(Category category) {
+        CategoryEntity categoryEntity = CategoryEntity.fromDomain(category);
+        categoryEntity.setChildren(jpaRepository.getById(category.getId()).getChildren());
+        if(categoryEntity.getChildren() != null ){
+            for (CategoryEntity child: categoryEntity.getChildren()) {
+                deleteCategory(child.toDomain());
+            }
+        }
+    }
+
+    private void UnlinkProductInCategory(Category category) {
+        List<ProductEntity> products = jpaProductRepository.findProductsByCategoryId(category.getId());
+        for(ProductEntity p : products){
+            p.setCategory(null);
+            jpaProductRepository.save(p);
+        }
     }
 }

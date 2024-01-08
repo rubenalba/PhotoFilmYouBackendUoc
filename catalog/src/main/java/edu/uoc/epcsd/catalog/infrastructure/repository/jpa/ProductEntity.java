@@ -5,10 +5,7 @@ import edu.uoc.epcsd.catalog.domain.Product;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
+import javax.persistence.*;
 import java.util.Collections;
 import java.util.List;
 
@@ -31,7 +28,8 @@ public class ProductEntity extends CatalogElement implements DomainTranslatable<
     @Column(name = "model", nullable = false)
     private String model;
 
-    @ManyToOne(optional = false)
+    @ManyToOne
+    @JoinColumn(name = "category_id")
     private CategoryEntity category;
 
     @JsonIgnore
@@ -63,7 +61,7 @@ public class ProductEntity extends CatalogElement implements DomainTranslatable<
                 .dailyPrice(this.getDailyPrice())
                 .brand(this.getBrand())
                 .model(this.getModel())
-                .categoryId(this.getCategory().getId())
+                .categoryId(this.getCategory() == null?null:this.getCategory().getId())
                 .build();
     }
 }
